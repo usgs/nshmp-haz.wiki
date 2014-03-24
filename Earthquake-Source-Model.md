@@ -1,6 +1,6 @@
 PSHA earthquake sources commonly include in varying amounts crustal faults, grid or area sources, and subduction-zone megathrusts. The broad categories named here reflect the source makeup historically included in the NSHMP.
 
-An earthquake source model, hereafter called a [Forecast] (/blob/master/src/org/opensha/eq/forecast/Forecast.java), is specified using XML files grouped in folders named by source type. The currently allowed source types are: `[Fault, Grid, Interface, Slab, Cluster]`. Every source folder also contains an XML file named `gmm.xml` that specifies the ground motion models (GMMs) to be used with the sources contained therein.
+An earthquake source model, hereafter called a [Forecast] (/pmpowers-usgs/nshmp-sha/blob/master/src/org/opensha/eq/forecast/Forecast.java), is specified using XML files grouped in folders named by source type. The currently allowed source types are: `[Fault, Grid, Interface, Slab, Cluster]`. Every source folder also contains an XML file named `gmm.xml` that specifies the ground motion models (GMMs) to be used with the sources contained therein.
 
 ### File Structure
 For example:
