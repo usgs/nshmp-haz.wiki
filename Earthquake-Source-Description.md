@@ -2,5 +2,5 @@ PSHA earthquake sources commonly include in varying amounts crustal faults, grid
 
 Magnitude-frequency distributions (MFDs)
 
-# Fault Sources
+### Fault Sources
 Fault sources are 
