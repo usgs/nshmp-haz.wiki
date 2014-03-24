@@ -39,7 +39,8 @@ Fault sources are
 		 <!-- default MFDs do not require a-value; throw error if not supplied by node -->
 	<Defaults>
 		<MagFreqDist type="GR" a="1.0" b="1.0" mMin="5.0" mMax="7.0" dMag="0.1" weight="1.0"/>
-		<SourceParams depthMap="6.5" depths="[5.0, 1.0]" mechs="STRIKE_SLIP:1.0,NORMAL:0.0,REVERSE:0.0" strike="-47.0" weightMag="0.0"/>
+		<SourceParams depthMap="6.5" depths="[5.0, 1.0]" strike="-47.0" weightMag="0.0"
+			mechs="STRIKE_SLIP:1.0,NORMAL:0.0,REVERSE:0.0"/>
 	</Defaults>
 	<Nodes>
 		<Node a="1.0" b="1.0" mMin="5.0" mMax="7.2">lon,lat,depth</Node>
