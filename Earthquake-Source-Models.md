@@ -247,7 +247,7 @@ TODO
 
 ##### Indexed Fault Sources
 
-Indexed fault sources require two files: `sections.xml` and `sources.xml` and are generally placed together within a _source group_ folder.
+Indexed sources require two files: `sections.xml` and `sources.xml` that are generally placed together within a _source group_ folder.
 
 `sections.xml` defines the geometry of a fault network as a set of indexed fault sections:
 ```XML
@@ -277,7 +277,7 @@ Indexed fault sources require two files: `sections.xml` and `sources.xml` and ar
 </IndexedFaultSourceSet>
 ```
 
-`sources.xml` defines the geomtery of fault sources, referencing the participating fault sections by index:
+`sources.xml` defines the geometry of fault sources, referencing the participating fault sections by index:
 ```XML
 <?xml version="1.0" encoding="UTF-8"?>
 <IndexedFaultSections name="Source Set Name">
