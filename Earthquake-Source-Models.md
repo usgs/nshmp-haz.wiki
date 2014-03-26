@@ -1,9 +1,14 @@
-PSHA earthquake sources commonly include crustal faults, grid or area sources, and subduction-zone megathrusts and intraslab earthquakes. The broad categories named here reflect the source makeup historically included in the NSHMP.
+Sources are models of earthquakes that occur with some rate. They can be well defined faults with a specific geometry or point sources derived from historic earthquake catalogs for which planar fault representations are used. In either case, there may be multiple possible earthquake sizes associated with a given source.
 
-#### Source File Structure
-An earthquake source model, or [Forecast] (/pmpowers-usgs/nshmp-sha/blob/master/src/org/opensha/eq/forecast/Forecast.java), is specified using XML files grouped in folders by _source type_. The currently allowed source types are: `[Fault, Grid, Interface, Slab, Cluster]`. One level of nested folders is permitted to facilitate logical _source groups_ and the use of different ground motion models (GMM). Every _source type_ and _source group_ that contains source data must also contain a `gmm.xml` file that specifies the (GMMs) to be used with the sources contained therein. Exception: if a _source group_ does not contain `gmm.xml`, there must be a `gmm.xml` in the parent _source type_ folder.
+### Outline
+* [Source File Structure](#source -file-structure)
+* [Source File Description](#source-file-description)
 
-###### Example:
+
+### Source File Structure
+An earthquake source model, or [Forecast] (/pmpowers-usgs/nshmp-sha/blob/master/src/org/opensha/eq/forecast/Forecast.java), is specified using XML files grouped in folders by _source type_. The currently allowed source types are: `[Fault, Grid, Interface, Slab, Cluster]`. One level of nested folders is permitted to facilitate logical _source groups_ and the use of different ground motion models (GMM). Every _source type_ and _source group_ that contains source data must also contain a `gmm.xml` file that specifies the (GMMs) to be used with the sources contained therein. __Exception:__ if a _source group_ does not contain `gmm.xml`, there must be a `gmm.xml` in the parent _source type_ folder.
+
+##### Sample file structure:
 ```
 /ModelDirectory
     /Fault                         <------- source type
@@ -23,19 +28,49 @@ An earthquake source model, or [Forecast] (/pmpowers-usgs/nshmp-sha/blob/master/
         /GridGroup2
             otherGridSources.xml
             gmm.xml
-    ...    
+    ...
 ```
 
-
 ### Source File Description
+Source files are written in [plain old XML](http://en.wikipedia.org/wiki/Plain_Old_XML); the examples below should provide sufficent guidance for creating one's own source models. All attributes are required. __Exception:__ MFD's for specific sources may omit those attributes for which a default value has been supplied; see examples below.
 
-ultra-explicit (no defaults or substitutions) all attributes required
-Magnitude-frequency distributions (MFDs)
+A note on value types: Most attribute values or element content are parsed as a `String`, `Double`, `Double[]` (array) or `Boolean`; those attribute values in all caps are parsed as `enum` types and are case sensitive.
 
-#### Fault Sources
+##### Magnitude-Frequency Distributions (MFDs)
+ All sources require a description of their size and rate of occurrence, otherwise known as a magnitude-frequency distribution, so a bit about how those first. For conciseness, all source files may supply default MFDs, the fully-specified attributes of which will be referenced when reading sources that omit repeated attributes. Types:
+
+ * Single
+ * [Gutenberg-Richter](http://en.wikipedia.org/wiki/Gutenberg–Richter_law)
+ * Tapered Gutenberg-Richter
+ * Incremental
+
+```XML
+<!-- Single magnitude MFD
+        - Can float or fill source. -->
+<MagFreqDist type="SINGLE"
+    a="1.0" floats="[true | false]" m="6.5" weight="0.25" />
+
+<!-- Gutenberg-Richter MFD 
+        - Always floats when used for a fault source.
+        - 'a' is the incremental log10(number of M=0 events) -->
+<MagFreqDist type="GR"
+    a="1.0" b="1.0" dMag="0.1" mMin="5.0" mMax="7.0" weight="0.25" />
+
+<!-- Tapered Gutenberg-Richter MFD -->
+<MagFreqDist type="GR_TAPER"
+    a="1.0" b="1.0" dMag="0.1" mCut="6.5" mMin="5.0" mMax="7.0" weight="0.25" />
+
+<!-- Incremental MFD  -->
+<MagFreqDist type="INCR" 
+    floats="[true | false]" mags="[5.05, 5.15, ...]" rates="[1.0e-2, 0.9e-2, 0.8e-2, ...]" 
+    weight="0.25" />
+```
+
+##### Fault Sources
 Fault sources are 
 
-#### Grid Sources
+##### Grid Sources
+
 ```XML
 <GridSource reference="source file" weight="0.5 (optional)">
     <!-- how to deal with split depths -->
@@ -75,3 +110,4 @@ Fault sources are
     </Nodes>
     <MagFreqDist type="INCR" wt="0.25" mags="[5.0,5.1,5.2, ...]" rates="[1.0e-2, 0.9e-2, 0.8e-2, ...]" />
 </GridSource>
+```
