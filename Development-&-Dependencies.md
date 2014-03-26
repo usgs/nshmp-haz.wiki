@@ -1,4 +1,4 @@
-This project loosely adheres to [Google Java Style](http://google-styleguide.googlecode.com/svn/trunk/javaguide.html) and is informed by [Effective Java](http://en.wikipedia.org/wiki/Joshua_Bloch#Effective_Java).
+This project loosely adheres to [Google Java Style](http://google-styleguide.googlecode.com/svn/trunk/javaguide.html) and is informed by [Effective Java](http://en.wikipedia.org/wiki/Joshua_Bloch#Effective_Java).  
 Code accordingly.
 
 #### Dependencies
