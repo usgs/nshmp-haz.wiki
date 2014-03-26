@@ -1,22 +1,29 @@
-Sources are models of earthquakes that occur with some rate. They can be well defined faults with a specific geometry or point sources derived from historic earthquake catalogs for which planar fault representations are used. In either case, there may be multiple possible earthquake sizes associated with a given source.
+Sources are representations of earthquakes that occur with some rate. They can be well defined faults with a specific geometry, or point sources derived from historic earthquake catalogs for which planar fault representations are used. In either case, there may be multiple earthquake sizes associated with a given source.
 
 ### Outline
-* [Source File Structure](#source -file-structure)
+* [Source File Structure](#source-file-structure)
+    - [Sample file structure](#sample-file-structure)
 * [Source File Description](#source-file-description)
-
+    - [Magnitude-Frequency Distributions (MFDs)](#magnitude-frequency-distributions-mfds)
+    - [Fault Sources](#fault-sources)
+    - [Grid Sources](#grid-sources)
+    - [Subduction Interface Sources](#subduction-interface-sources)
+    - [Subduction Intraslab Sources](#subduction-intraslab-sources)
+    - [Cluster Sources](#cluster-sources)
+    - [Indexed Fault Sources](#indexed-fault-sources)
 
 ### Source File Structure
-An earthquake source model, or [Forecast] (/pmpowers-usgs/nshmp-sha/blob/master/src/org/opensha/eq/forecast/Forecast.java), is specified using XML files grouped in folders by _source type_. The currently allowed source types are: `[Fault, Grid, Interface, Slab, Cluster]`. One level of nested folders is permitted to facilitate logical _source groups_ and the use of different ground motion models (GMM). Every _source type_ and _source group_ that contains source data must also contain a `gmm.xml` file that specifies the (GMMs) to be used with the sources contained therein. __Exception:__ if a _source group_ does not contain `gmm.xml`, there must be a `gmm.xml` in the parent _source type_ folder.
+An earthquake source model, or [Forecast] (/pmpowers-usgs/nshmp-sha/blob/master/src/org/opensha/eq/forecast/Forecast.java), is specified using XML files grouped in folders by _source type_. The currently allowed source types are: `[Fault, IndexedFault, Grid, Interface, Slab, Cluster]`. One level of nested folders is permitted to facilitate logical _source groups_ and the use of different ground motion models (GMM). Source files, except those for [Indexed Fault Sources](#indexed-fault-sources), and nested _source group_ folders may be given any name. Every _source type_ and _source group_ that contains source files must also contain a `gmm.xml` file that specifies the (GMMs) to be used with the sources contained therein. __Exception:__ if a _source group_ does not contain `gmm.xml`, there must be a `gmm.xml` in the parent _source type_ folder.
 
 ##### Sample file structure:
 ```
 /ModelDirectory
-    /Fault                         <------- source type
+    /Fault                         <---------- source type
         faultSources1.xml
         faultSources2.xml
         ...
         gmm.xml
-        /FaultGroup                <------- source group
+        /FaultGroup                <--------- source group
             otherFaultSources.xml
             gmm.xml
     /Grid
@@ -32,12 +39,12 @@ An earthquake source model, or [Forecast] (/pmpowers-usgs/nshmp-sha/blob/master/
 ```
 
 ### Source File Description
-Source files are written in [plain old XML](http://en.wikipedia.org/wiki/Plain_Old_XML); the examples below should provide sufficent guidance for creating one's own source models. All attributes are required. __Exception:__ MFD's for specific sources may omit those attributes for which a default value has been supplied; see examples below.
+Source files are written in [plain old XML](http://en.wikipedia.org/wiki/Plain_Old_XML); the examples below should provide sufficent guidance for creating one's own source models. All attributes are required. __Exception:__ MFD's for specific sources may omit those attributes for which a reference value has been supplied; see examples below.
 
 A note on value types: Most attribute values or element content are parsed as a `String`, `Double`, `Double[]` (array) or `Boolean`; those attribute values in all caps are parsed as `enum` types and are case sensitive.
 
 ##### Magnitude-Frequency Distributions (MFDs)
- All sources require a description of their size and rate of occurrence, otherwise known as a magnitude-frequency distribution, so a bit about how those first. For conciseness, all source files may supply default MFDs, the fully-specified attributes of which will be referenced when reading sources that omit repeated attributes. Types:
+ All sources require a description of their possible sizes and rates of occurrence, otherwise known as a magnitude-frequency distribution. For conciseness, all source files may supply reference MFDs, the fully-specified attributes of which will be referenced when reading sources that omit oft-repeated attributes. Types:
 
  * Single
  * [Gutenberg-Richter](http://en.wikipedia.org/wiki/Gutenberg–Richter_law)
@@ -46,68 +53,253 @@ A note on value types: Most attribute values or element content are parsed as a 
 
 ```XML
 <!-- Single magnitude MFD
-        - Can float or fill source. -->
+        - Can float or fill source.
+        - 'magScaling' is ignored if floats="false". -->
 <MagFreqDist type="SINGLE"
-    a="1.0" floats="[true | false]" m="6.5" weight="0.25" />
+    a="1.0" floats="[true | false]" m="6.5" magScaling="WC_94" weight="0.25" />
 
 <!-- Gutenberg-Richter MFD 
         - Always floats when used for a fault source.
-        - 'a' is the incremental log10(number of M=0 events) -->
+        - 'a' is the incremental log10(number of M=0 events). -->
 <MagFreqDist type="GR"
-    a="1.0" b="1.0" dMag="0.1" mMin="5.0" mMax="7.0" weight="0.25" />
+    a="1.0" b="1.0" dMag="0.1" mMin="5.0" mMax="7.0" magScaling="WC_94" weight="0.25" />
 
-<!-- Tapered Gutenberg-Richter MFD -->
+<!-- Tapered Gutenberg-Richter MFD
+        - Only used for grid sources; no 'float' or 'magScaling' attributes. -->
 <MagFreqDist type="GR_TAPER"
     a="1.0" b="1.0" dMag="0.1" mCut="6.5" mMin="5.0" mMax="7.0" weight="0.25" />
 
-<!-- Incremental MFD  -->
+<!-- Incremental MFD
+        - 'magScaling' is ignored if floats="false". -->
 <MagFreqDist type="INCR" 
-    floats="[true | false]" mags="[5.05, 5.15, ...]" rates="[1.0e-2, 0.9e-2, 0.8e-2, ...]" 
-    weight="0.25" />
+    mags="[5.05, 5.15, ...]" rates="[1.0e-2, 0.9e-2, 0.8e-2, ...]" 
+    floats="[true | false]" magScaling="WC_94" weight="0.25" />
 ```
 
 ##### Fault Sources
-Fault sources are 
+```XML
+<?xml version="1.0" encoding="UTF-8"?>
+<FaultSourceSet name="Source Set Name" weight="1.0">
+
+    <!-- (optional) Settings block for any data that applies to all sources. -->
+    <Settings>
+        
+        <!-- (optional) The reference MFDs to use. -->
+        <MagFreqDistRef>
+            <MagFreqDist type="SINGLE"
+                a="0.0" floats="false" magScaling="WC_94" m="0.0" weight="0.6667" />
+            <MagFreqDist type="GR"
+                a="0.0" b="0.8" dMag="0.1" magScaling="WC_94" mMin="5.0" mMax="7.0" weight="0.3333" />
+            ...
+        </MagFreqDistRef>
+
+        <!-- (optional) The magnitude uncertainty model that will be applied to every source:
+                - The model is only ever applied to SINGLE and GR MFDs.
+                - <Epistemic/> varies mMax and scales the rates by the supplied weights.
+                - 'cutoff' is magnitude below which uncertainty will be disabled.
+                - <Aleatory/> applies a moment-balanced ±2σ Gaussian distribution to mMax.
+                - 'count' is the number of magnitude bins spanned by the distribution.
+                - <Aleatory/> or '<Epistemic/>', or the entire block may be omitted. -->
+        <MagUncertainty>
+            <Epistemic cutoff="6.5" deltas="[-0.2, 0.0, 0.2]" weights="[0.2, 0.6, 0.2]" />
+            <Aleatory cutoff="6.5" sigma="0.12" count="11" />
+        </MagUncertainty>
+
+    </Settings>
+
+    <!-- Sources must follow Settings ... -->
+    <Source name="Fault Source Name">
+
+        <!-- Specify MFDs ... 
+                - at a minimum, 'type' must be defined, assuming reference MFDs are present. -->
+        <MagFreqDist type="SINGLE" a="1.0" m="7.4"/>
+        <MagFreqDist type="GR" a="1.0e-2" dMag="0.1" mMax="7.4"/>
+        
+        <!-- Then geometry ... -->
+        <Geometry dip="45.0" rake="0.0" width="14.0">
+            
+            <!-- Trace must follow right-hand rule. -->
+            <!-- Individual locations specified by whitespace separated tuples of
+                 longitude,latitude,depth (NO SPACES); same as KML <coordintes/> format. -->
+            <Trace>
+                -117.0,34.0,0.0
+                -117.1,34.1,0.0
+                -117.3,34.2,0.0
+                ...
+            </Trace>
+        </Geometry>
+    </Source>
+
+    <!-- Add more sources ... -->
+    <Source />
+    ...
+
+</FaultSourceSet>
+```
 
 ##### Grid Sources
 
 ```XML
-<GridSource reference="source file" weight="0.5 (optional)">
-    <!-- how to deal with split depths -->
-    <!-- fixed strike sources -->
-    <!-- default MFD -->
-    <!-- any attribute of default may be overriden by Node -->
-    <!-- a, b, or mMax supplied per node overrides -->
-    <!-- focal mech wts -->
+<?xml version="1.0" encoding="UTF-8"?>
+<GridSourceSet name="Source Set Name" weight="1.0">
 
-    <!-- Defaults can specify more than one type of MFD, however, Nodes must then specify
-         type that they reference -->
-         <!-- default MFDs do not require a-value; throw error if not supplied by node -->
-    <Defaults>
-        <MagFreqDist type="GR" a="1.0" b="1.0" mMin="5.0" mMax="7.0" dMag="0.1" weight="1.0"/>
-        <SourceParams depthMap="6.5" depths="[5.0, 1.0]" strike="-47.0" weightMag="0.0"
-            mechs="STRIKE_SLIP:1.0,NORMAL:0.0,REVERSE:0.0"/>
-    </Defaults>
+    <!-- (optional) Settings block for any data that applies to all sources. -->
+    <Settings>
+
+        <!-- (optional) The reference MFDs to use; although optional, using reference
+             MFDs greatly reduces grid source file sizes. -->
+        <MagFreqDistRef>
+            <MagFreqDist type="GR"
+                a="0.0" b="0.8" dMag="0.1" mMax="7.0" mMin="5.0" weight="1.0"/>
+            <MagFreqDist type="INCR"
+                mags="[5.05, 5.25, 5.45, 5.65, 5.85, 6.05, 6.25, 6.45, 6.65, 6.85, 7.05]"
+                rates="[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
+                weight="1.0"/>
+            ...
+        <MagFreqDistRef>
+
+        <!-- Grid sources require attitional information about the distribution of
+             focal mechanisms and depths to use:
+                - 'depthMap' is a ';' separated list cutoff magnitudes mapped to depths
+                  and associated weights. In the example below events of M<6.5 are located
+                  at a depth of 5 km, with a full weight of 1. The [depth:weight] mapping
+                  may contain multiple, ',' separated values, e.g. [6.5::[5.0:0.8,1.0,0.2],
+                  ...].
+                - 'mechMap' is a ',' separated list of focal mechanism identifiers and
+                  associated wieghts.
+                - In both maps, weights must sum to 1.
+                - Use 'NaN' for unknown strike. -->
+        <SourceAtts 
+            depthMap="[6.5::[5.0:1.0]; 10.0::[1.0:1.0]]"
+            mechsMap="[STRIKE_SLIP:0.5,NORMAL:0.0,REVERSE:0.5]"
+            strike="120.0" />
+
+    </Settings>
+
+    <!-- Nodes are specialized <MagFreqDist/> elements that specify the location of individual
+         grid sources and have the necessary attributes to define the MFD for the source. -->
     <Nodes>
-        <Node a="1.0" b="1.0" mMin="5.0" mMax="7.2">lon,lat,depth</Node>
-        <Node a="1.0" b="1.0" mMin="5.0" mMax="7.1">lon,lat,depth</Node>
-        <Node a="1.0" b="1.0" mMin="5.0" mMax="6.8">lon,lat,depth</Node>
-        <Node a="1.0" b="1.0" mMin="5.0" mMax="7.1">lon,lat,depth</Node>
+        <Node type="GR" a="0.0823" mMax="7.2">-119.0,34.0,0.0</Node>
+        <Node type="GR" a="0.0823" mMax="7.1">-119.1,34.0,0.0</Node>
+        <Node type="GR" a="0.0823" mMax="6.8">-119.2,34.0,0.0</Node>
+        <Node type="GR" a="0.0823" mMax="7.1">-119.3,34.0,0.0</Node>
+        <Node type="SINGLE" rates="[1.0e-2, 9.0e-3, 9.0e-3, ...]">-119.4,34.0,0.0</Node>
+        <Node type="SINGLE" rates="[1.0e-2, 9.0e-3, 9.0e-3, ...]">-119.5,34.0,0.0</Node>
+        <Node type="GR" a="0.0823" mMax="6.9">-119.3,34.0,0.0</Node>
         ...
     </Nodes>
     
+</GridSourceSet>
+```
 
-    <!-- for indexed fault sources (UC3 fault system solutions) -->
-    <Defaults>
-        <MagFreqDist type="INCR" mags="[5.05,5.15,5.25, ... ,7.85]" rates="[1.0,1.0,1.0, ...]" />
-    </Defaults>
-    <Nodes>
-        <Node rates="[1.0e-2, 0.9e-2, 0.8e-2, ...]">lon,lat,depth</Node>
-        <Node rates="[1.0e-2, 0.9e-2, 0.8e-2, ...]">lon,lat,depth</Node>
-        <Node rates="[1.0e-2, 0.9e-2, 0.8e-2, ...]">lon,lat,depth</Node>
-        <Node rates="[1.0e-2, 0.9e-2, 0.8e-2, ...]">lon,lat,depth</Node>
-        ...
-    </Nodes>
-    <MagFreqDist type="INCR" wt="0.25" mags="[5.0,5.1,5.2, ...]" rates="[1.0e-2, 0.9e-2, 0.8e-2, ...]" />
-</GridSource>
+##### Subduction Interface Sources
+```XML
+<?xml version="1.0" encoding="UTF-8"?>
+<SubductionSourceSet name="Source Set Name" weight="1.0">
+
+    <!-- <Settings/> block may be included; see Fault Sources. -->
+
+    <!-- Sources must follow Settings ... -->
+    <Source name="Subduction Source Name">
+
+        <!-- Specify MFDs ... -->
+        <MagFreqDist type="SINGLE" a="1.0" m="8.2" weight="1.0"/>
+        
+        <!-- Then geometry ... -->
+        <Geometry rake="90.0">
+            
+            <!-- As with Fault Sources, trace must follow right-hand rule. -->
+            <!-- Individual locations specified by whitespace separated tuples of
+                 longitude,latitude,depth (NO SPACES); same as KML <coordintes/> format. -->
+            <Trace>
+                -124.7,41.0,0.0
+                -124.6,44.0,0.0
+                -124.5,47.0,0.0
+                ...
+            </Trace>
+
+            <!-- Subduction sources require a lower trace to be defined, also following
+                 the right-hand-rule. -->
+            <LowerTrace>
+                -124.5,41.0,0.0
+                -124.4,44.0,0.0
+                -124.3,47.0,0.0
+                ...
+            </LowerTrace>
+        </Geometry>
+    </Source>
+
+    <!-- Add more sources ... -->
+    <SubductionSource />
+    ...
+
+</SubductionSourceSet>
+```
+
+##### Subduction Intraslab Sources
+
+Intraslab sources are specified the same way as [Grid Sources](#grid-sources).
+
+##### Cluster Sources
+```XML
+TODO
+```
+
+##### Indexed Fault Sources
+
+Indexed fault sources require two files: `sections.xml` and `sources.xml` and are generally placed together within a _source group_ folder.
+
+`sections.xml` defines the geometry of a fault network as a set of indexed fault sections:
+```XML
+<?xml version="1.0" encoding="UTF-8"?>
+<IndexedFaultSourceSet name="Source Set Name" weight="1.0">
+
+    <!-- <Settings/> block may be included; see Fault Sources. -->
+
+    <!-- Sources must follow Settings ...
+            - indexed fault sources do not require a name.-->
+    <Source>
+
+        <!-- Specify MFDs ... -->
+        <MagFreqDist a="1.0e-05" floats="false" m="6.58" type="SINGLE" weight="1.0"/>
+        
+        <!-- Then geometry ... 
+                - 'indices' is an array of index ranges, ordered from one end of the
+                  source to the other -->
+        <Geometry indices="[[0:5],[13:22],[104:106]" rake="0.0"/>
+            
+    </Source>
+
+    <!-- Add mnore sources ... -->
+    <Source />
+    ...
+
+</IndexedFaultSourceSet>
+```
+
+`sources.xml` defines the geomtery of fault sources, referencing the participating fault sections by index:
+```XML
+<?xml version="1.0" encoding="UTF-8"?>
+<IndexedFaultSections name="Source Set Name">
+
+    <!-- Specify section 'index' and 'name' -->
+    <Section index="0" name="Section Name">
+
+        <!-- Specify section geometry -->
+        <Geometry aseis="0.1" dip="50.0" dipDir="89.459" lowerDepth="13.0" upperDepth="0.0">
+
+            <!-- Unlike Fault Sources, trace does not need to follow right-hand rule as
+                 'dipDir' is supplied above. -->
+            <!-- Individual locations specified by whitespace separated tuples of
+                 longitude,latitude,depth (NO SPACES); same as KML <coordintes/> format. -->
+            <Trace>
+                -117.75,35.74,0.00
+                -117.76,35.81,0.00
+            </Trace>
+        </Geometry>
+    </Section>
+
+    <!-- Add mnore sections ... -->
+    <Section />
+</IndexedFaultSections>
 ```
