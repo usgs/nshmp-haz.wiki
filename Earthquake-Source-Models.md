@@ -41,7 +41,7 @@ An earthquake source model, or [Forecast] (/pmpowers-usgs/nshmp-sha/blob/master/
 ### Source File Description
 Source files are written in [plain old XML](http://en.wikipedia.org/wiki/Plain_Old_XML); the examples below should provide sufficent guidance for creating one's own source models. All attributes are required. __Exception:__ MFD's for specific sources may omit those attributes for which a reference value has been supplied; see examples below.
 
-A note on value types: Most attribute values or element content are parsed as a `String`, `Double`, `Double[]` (array) or `Boolean`; those attribute values in all caps are parsed as `enum` types and are case sensitive.
+_A note on value types:_ Most attribute values or element content are parsed as a `String`, `Double`, `Double[]` (array) or `Boolean`; those attribute values in all caps are parsed as `enum` types and are case sensitive.
 
 ##### Magnitude-Frequency Distributions (MFDs)
  All sources require a description of their possible sizes and rates of occurrence, otherwise known as a magnitude-frequency distribution. For conciseness, all source files may supply reference MFDs, the fully-specified attributes of which will be referenced when reading sources that omit oft-repeated attributes. Types:
