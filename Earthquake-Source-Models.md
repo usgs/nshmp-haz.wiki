@@ -97,12 +97,12 @@ _A note on value types:_ Most attribute values or element content are parsed as 
                 - The model is only ever applied to SINGLE and GR MFDs.
                 - <Epistemic/> varies mMax and scales the rates by the supplied weights.
                 - 'cutoff' is magnitude below which uncertainty will be disabled.
-                - <Aleatory/> applies a moment-balanced ±2σ Gaussian distribution to mMax.
+                - <Aleatory/> applies a (possibly moment-balanced) ±2σ Gaussian distribution to mMax.
                 - 'count' is the number of magnitude bins spanned by the distribution.
                 - <Aleatory/> or '<Epistemic/>', or the entire block may be omitted. -->
         <MagUncertainty>
             <Epistemic cutoff="6.5" deltas="[-0.2, 0.0, 0.2]" weights="[0.2, 0.6, 0.2]" />
-            <Aleatory cutoff="6.5" sigma="0.12" count="11" />
+            <Aleatory cutoff="6.5" moBalance="true" sigma="0.12" count="11" />
         </MagUncertainty>
 
     </Settings>
