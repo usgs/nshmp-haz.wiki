@@ -197,7 +197,8 @@ _A note on value types:_ Most attribute values or element content are parsed as 
 <?xml version="1.0" encoding="UTF-8"?>
 <SubductionSourceSet name="Source Set Name" weight="1.0">
 
-    <!-- <Settings/> block may be included; see Fault Sources. -->
+    <!-- <Settings/> block may be included; see Fault Sources and Grid Sources
+         for examples. -->
 
     <!-- Sources must follow Settings ... -->
     <Source name="Subduction Source Name">
@@ -254,7 +255,8 @@ Indexed sources require two files: `sections.xml` and `sources.xml` that are gen
 <?xml version="1.0" encoding="UTF-8"?>
 <IndexedFaultSourceSet name="Source Set Name" weight="1.0">
 
-    <!-- <Settings/> block may be included; see Fault Sources. -->
+    <!-- <Settings/> block may be included; see Fault Sources and Grid Sources
+         for examples. -->
 
     <!-- Sources must follow Settings ...
             - indexed fault sources do not require a name.-->
