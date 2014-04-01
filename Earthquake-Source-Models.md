@@ -54,7 +54,7 @@ _A note on value types:_ Most attribute values or element content are parsed as 
 ```XML
 <!-- Single magnitude MFD
         - Can float or fill source.
-        - 'magScaling' is ignored if floats="false". -->
+        - 'magScaling' may be omitted if floats="false". -->
 <MagFreqDist type="SINGLE"
     a="1.0" floats="[true | false]" m="6.5" magScaling="WC_94" weight="0.25" />
 
