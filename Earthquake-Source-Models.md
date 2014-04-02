@@ -94,17 +94,21 @@ _A note on value types:_ Most attribute values or element content are parsed as 
         <!-- (optional) The reference MFDs to use. -->
         <MagFreqDistRef>
             <MagFreqDist type="SINGLE"
-                a="0.0" floats="false" magScaling="WC_94" m="0.0" weight="0.6667" />
+                a="0.0" floats="false" magScaling="WC_94" m="0.0" 
+                weight="0.6667" />
             <MagFreqDist type="GR"
-                a="0.0" b="0.8" dMag="0.1" magScaling="WC_94" mMin="5.0" mMax="7.0" weight="0.3333" />
+                a="0.0" b="0.8" dMag="0.1" magScaling="WC_94" mMin="5.0" mMax="7.0" 
+                weight="0.3333" />
             ...
         </MagFreqDistRef>
 
-        <!-- (optional) The magnitude uncertainty model that will be applied to every source:
+        <!-- (optional) The magnitude uncertainty model that will be applied to
+             every source:
                 - The model is only ever applied to SINGLE and GR MFDs.
                 - <Epistemic/> varies mMax and scales the rates by the supplied weights.
                 - 'cutoff' is magnitude below which uncertainty will be disabled.
-                - <Aleatory/> applies a (possibly moment-balanced) ±2σ Gaussian distribution to mMax.
+                - <Aleatory/> applies a (possibly moment-balanced) ±2σ Gaussian distribution
+                  to mMax.
                 - 'count' is the number of magnitude bins spanned by the distribution.
                 - <Aleatory/> or '<Epistemic/>', or the entire block may be omitted. -->
         <MagUncertainty>
@@ -118,7 +122,8 @@ _A note on value types:_ Most attribute values or element content are parsed as 
     <Source name="Fault Source Name">
 
         <!-- Specify MFDs ... 
-                - at a minimum, 'type' must be defined, assuming reference MFDs are present. -->
+                - at a minimum, 'type' must be defined, assuming reference MFDs 
+                  are present. -->
         <MagFreqDist type="SINGLE" a="1.0" m="7.4"/>
         <MagFreqDist type="GR" a="1.0e-2" dMag="0.1" mMax="7.4"/>
         
@@ -127,7 +132,8 @@ _A note on value types:_ Most attribute values or element content are parsed as 
             
             <!-- Trace must follow right-hand rule. -->
             <!-- Individual locations specified by whitespace separated tuples of
-                 longitude,latitude,depth (NO SPACES); same as KML <coordintes/> format. -->
+                 longitude,latitude,depth (NO SPACES); same as KML <coordintes/>
+                 format. -->
             <Trace>
                 -117.0,34.0,0.0
                 -117.1,34.1,0.0
