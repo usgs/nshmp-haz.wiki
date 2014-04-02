@@ -14,7 +14,8 @@ Sources are representations of earthquakes that occur with some rate. They can b
 
 ### Source File Structure
 An earthquake source model, or [Forecast] (/pmpowers-usgs/nshmp-sha/blob/master/src/org/opensha/eq/forecast/Forecast.java), is specified using XML files grouped in folders by _source type_. The currently allowed source types are:
-```[Fault, IndexedFault, Grid, Interface, Slab*, Cluster, Area*]
+```
+[Fault, IndexedFault, Grid, Interface, Slab*, Cluster, Area*]
 ```
 One level of nested folders is permitted to facilitate logical _source groups_ and the use of different ground motion models (GMM). Source files, except those for [Indexed Fault Sources](#indexed-fault-sources), and nested _source group_ folders may be given any name. Every _source type_ and _source group_ that contains source files must also contain a `gmm.xml` file that specifies the (GMMs) to be used with the sources contained therein. __Exception:__ if a _source group_ does not contain `gmm.xml`, there must be a `gmm.xml` in the parent _source type_ folder.
 
