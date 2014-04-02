@@ -81,7 +81,9 @@ _A note on value types:_ Most attribute values or element content are parsed as 
     floats="[true | false]" magScaling="WC_94" weight="0.25" />
 ```
 
+
 ##### Fault Sources
+
 ```XML
 <?xml version="1.0" encoding="UTF-8"?>
 <FaultSourceSet name="Source Set Name" weight="1.0">
@@ -142,7 +144,9 @@ _A note on value types:_ Most attribute values or element content are parsed as 
 </FaultSourceSet>
 ```
 
+
 ##### Indexed Fault Sources
+
 Indexed sources require two files: `sections.xml` and `sources.xml` that are generally placed together within a _source group_ folder.
 
 `sections.xml` defines the geometry of a fault network as a set of indexed fault sections:
@@ -201,7 +205,9 @@ Indexed sources require two files: `sections.xml` and `sources.xml` that are gen
 </IndexedFaultSections>
 ```
 
+
 ##### Subduction Interface Sources
+
 ```XML
 <?xml version="1.0" encoding="UTF-8"?>
 <SubductionSourceSet name="Source Set Name" weight="1.0">
@@ -247,9 +253,12 @@ Indexed sources require two files: `sections.xml` and `sources.xml` that are gen
 ```
 
 ##### Subduction Intraslab Sources
+
 Intraslab sources are specified the same way as [Grid Sources](#grid-sources).
 
+
 ##### Grid Sources
+
 ```XML
 <?xml version="1.0" encoding="UTF-8"?>
 <GridSourceSet name="Source Set Name" weight="1.0">
@@ -302,6 +311,10 @@ Intraslab sources are specified the same way as [Grid Sources](#grid-sources).
     
 </GridSourceSet>
 ```
+
+##### Area Sources
+
+Area sources are currently specified the same way as [Grid Sources](#grid-sources). Define a default MFD with an appropriately scaled rate to use at all grid nodes.
 
 ##### Cluster Sources
 ```XML
