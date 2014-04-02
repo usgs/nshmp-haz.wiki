@@ -1,4 +1,4 @@
-## Contents
+Contents
 
 [Earthquake Source Models](Earthquake-Source-Models)
 [Ground Motion Models](Ground-Motion-Models)
