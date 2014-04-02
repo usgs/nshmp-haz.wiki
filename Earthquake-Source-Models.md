@@ -6,18 +6,19 @@ Sources are representations of earthquakes that occur with some rate. They can b
 * [Source File Description](#source-file-description)
     - [Magnitude-Frequency Distributions (MFDs)](#magnitude-frequency-distributions-mfds)
     - [Fault Sources](#fault-sources)
-    - [Grid Sources](#grid-sources)
+    - [Indexed Fault Sources](#indexed-fault-sources)
     - [Subduction Interface Sources](#subduction-interface-sources)
     - [Subduction Intraslab Sources](#subduction-intraslab-sources)
+    - [Grid Sources](#grid-sources)
+    - [Area Sources](#area-sources)
     - [Cluster Sources](#cluster-sources)
-    - [Indexed Fault Sources](#indexed-fault-sources)
 
 ### Source File Structure
 An earthquake source model, or [Forecast] (/pmpowers-usgs/nshmp-sha/blob/master/src/org/opensha/eq/forecast/Forecast.java), is specified using XML files grouped in folders by _source type_. The currently allowed source types are:
 ```
-[Fault, IndexedFault, Grid, Interface, Slab, Cluster, Area]
+[Fault, IndexedFault, Interface, Slab, Grid, Area, Cluster]
 ```
-One level of nested folders is permitted to facilitate logical _source groups_ and the use of different ground motion models (GMM). Source files, except those for [Indexed Fault Sources](#indexed-fault-sources), and nested _source group_ folders may be given any name. Ground motions are computed using the `gmm.xml` in each source directory. If a _source group_ does not contain `gmm.xml`, the one in the parent _source type_ folder will be used.
+One level of nested folders is permitted to facilitate logical _source groups_ and the use of different ground motion models (GMM). Source files, except those for [Indexed Fault Sources](#indexed-fault-sources), and nested _source group_ folders may be given any name. Ground motions are computed using the models defined in the `gmm.xml` file in each source directory. If a _source group_ does not contain `gmm.xml`, one is required in the parent _source type_ folder.
 
 ##### Sample file structure:
 ```
@@ -141,117 +142,7 @@ _A note on value types:_ Most attribute values or element content are parsed as 
 </FaultSourceSet>
 ```
 
-##### Grid Sources
-
-```XML
-<?xml version="1.0" encoding="UTF-8"?>
-<GridSourceSet name="Source Set Name" weight="1.0">
-
-    <!-- (optional) Settings block for any data that applies to all sources. -->
-    <Settings>
-
-        <!-- (optional) The reference MFDs to use; although optional, using reference
-             MFDs greatly reduces grid source file sizes. -->
-        <MagFreqDistRef>
-            <MagFreqDist type="GR"
-                a="0.0" b="0.8" dMag="0.1" mMax="7.0" mMin="5.0" weight="1.0"/>
-            <MagFreqDist type="INCR"
-                mags="[5.05, 5.25, 5.45, 5.65, 5.85, 6.05, 6.25, 6.45, 6.65, 6.85, 7.05]"
-                rates="[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
-                weight="1.0"/>
-            ...
-        <MagFreqDistRef>
-
-        <!-- Grid sources require attitional information about the distribution of
-             focal mechanisms and depths to use:
-                - 'depthMap' is a ';' separated list cutoff magnitudes mapped to depths
-                  and associated weights. In the example below events of M<6.5 are located
-                  at a depth of 5 km, with a full weight of 1. The [depth:weight] mapping
-                  may contain multiple, ',' separated values, e.g. [6.5::[5.0:0.8,1.0,0.2],
-                  ...].
-                - 'mechMap' is a ',' separated list of focal mechanism identifiers and
-                  associated wieghts.
-                - In both maps, weights must sum to 1.
-                - Use 'NaN' for unknown strike. -->
-        <SourceAtts 
-            depthMap="[6.5::[5.0:1.0]; 10.0::[1.0:1.0]]"
-            mechsMap="[STRIKE_SLIP:0.5,NORMAL:0.0,REVERSE:0.5]"
-            strike="120.0" />
-
-    </Settings>
-
-    <!-- Nodes are specialized <MagFreqDist/> elements that specify the location of individual
-         grid sources and have the necessary attributes to define the MFD for the source. -->
-    <Nodes>
-        <Node type="GR" a="0.0823" mMax="7.2">-119.0,34.0,0.0</Node>
-        <Node type="GR" a="0.0823" mMax="7.1">-119.1,34.0,0.0</Node>
-        <Node type="GR" a="0.0823" mMax="6.8">-119.2,34.0,0.0</Node>
-        <Node type="GR" a="0.0823" mMax="7.1">-119.3,34.0,0.0</Node>
-        <Node type="SINGLE" rates="[1.0e-2, 9.0e-3, 9.0e-3, ...]">-119.4,34.0,0.0</Node>
-        <Node type="SINGLE" rates="[1.0e-2, 9.0e-3, 9.0e-3, ...]">-119.5,34.0,0.0</Node>
-        <Node type="GR" a="0.0823" mMax="6.9">-119.3,34.0,0.0</Node>
-        ...
-    </Nodes>
-    
-</GridSourceSet>
-```
-
-##### Subduction Interface Sources
-```XML
-<?xml version="1.0" encoding="UTF-8"?>
-<SubductionSourceSet name="Source Set Name" weight="1.0">
-
-    <!-- <Settings/> block may be included; see Fault Sources and Grid Sources
-         for examples. -->
-
-    <!-- Sources must follow Settings ... -->
-    <Source name="Subduction Source Name">
-
-        <!-- Specify MFDs ... -->
-        <MagFreqDist type="SINGLE" a="1.0" m="8.2" weight="1.0"/>
-        
-        <!-- Then geometry ... -->
-        <Geometry rake="90.0">
-            
-            <!-- As with Fault Sources, trace must follow right-hand rule. -->
-            <!-- Individual locations specified by whitespace separated tuples of
-                 longitude,latitude,depth (NO SPACES); same as KML <coordintes/> format. -->
-            <Trace>
-                -124.7,41.0,0.0
-                -124.6,44.0,0.0
-                -124.5,47.0,0.0
-                ...
-            </Trace>
-
-            <!-- Subduction sources require a lower trace to be defined, also following
-                 the right-hand-rule. -->
-            <LowerTrace>
-                -124.5,41.0,0.0
-                -124.4,44.0,0.0
-                -124.3,47.0,0.0
-                ...
-            </LowerTrace>
-        </Geometry>
-    </Source>
-
-    <!-- Add more sources ... -->
-    <SubductionSource />
-    ...
-
-</SubductionSourceSet>
-```
-
-##### Subduction Intraslab Sources
-
-Intraslab sources are specified the same way as [Grid Sources](#grid-sources).
-
-##### Cluster Sources
-```XML
-TODO
-```
-
 ##### Indexed Fault Sources
-
 Indexed sources require two files: `sections.xml` and `sources.xml` that are generally placed together within a _source group_ folder.
 
 `sections.xml` defines the geometry of a fault network as a set of indexed fault sections:
@@ -308,4 +199,111 @@ Indexed sources require two files: `sections.xml` and `sources.xml` that are gen
     <!-- Add mnore sections ... -->
     <Section />
 </IndexedFaultSections>
+```
+
+##### Subduction Interface Sources
+```XML
+<?xml version="1.0" encoding="UTF-8"?>
+<SubductionSourceSet name="Source Set Name" weight="1.0">
+
+    <!-- <Settings/> block may be included; see Fault Sources and Grid Sources
+         for examples. -->
+
+    <!-- Sources must follow Settings ... -->
+    <Source name="Subduction Source Name">
+
+        <!-- Specify MFDs ... -->
+        <MagFreqDist type="SINGLE" a="1.0" m="8.2" weight="1.0"/>
+        
+        <!-- Then geometry ... -->
+        <Geometry rake="90.0">
+            
+            <!-- As with Fault Sources, trace must follow right-hand rule. -->
+            <!-- Individual locations specified by whitespace separated tuples of
+                 longitude,latitude,depth (NO SPACES); same as KML <coordintes/> format. -->
+            <Trace>
+                -124.7,41.0,0.0
+                -124.6,44.0,0.0
+                -124.5,47.0,0.0
+                ...
+            </Trace>
+
+            <!-- Subduction sources require a lower trace to be defined, also following
+                 the right-hand-rule. -->
+            <LowerTrace>
+                -124.5,41.0,0.0
+                -124.4,44.0,0.0
+                -124.3,47.0,0.0
+                ...
+            </LowerTrace>
+        </Geometry>
+    </Source>
+
+    <!-- Add more sources ... -->
+    <SubductionSource />
+    ...
+
+</SubductionSourceSet>
+```
+
+##### Subduction Intraslab Sources
+Intraslab sources are specified the same way as [Grid Sources](#grid-sources).
+
+##### Grid Sources
+```XML
+<?xml version="1.0" encoding="UTF-8"?>
+<GridSourceSet name="Source Set Name" weight="1.0">
+
+    <!-- (optional) Settings block for any data that applies to all sources. -->
+    <Settings>
+
+        <!-- (optional) The reference MFDs to use; although optional, using reference
+             MFDs greatly reduces grid source file sizes. -->
+        <MagFreqDistRef>
+            <MagFreqDist type="GR"
+                a="0.0" b="0.8" dMag="0.1" mMax="7.0" mMin="5.0" weight="1.0"/>
+            <MagFreqDist type="INCR"
+                mags="[5.05, 5.25, 5.45, 5.65, 5.85, 6.05, 6.25, 6.45, 6.65, 6.85, 7.05]"
+                rates="[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
+                weight="1.0"/>
+            ...
+        <MagFreqDistRef>
+
+        <!-- Grid sources require attitional information about the distribution of
+             focal mechanisms and depths to use:
+                - 'depthMap' is a ';' separated list cutoff magnitudes mapped to depths
+                  and associated weights. In the example below events of M<6.5 are located
+                  at a depth of 5 km, with a full weight of 1. The [depth:weight] mapping
+                  may contain multiple, ',' separated values, e.g. [6.5::[5.0:0.8,1.0,0.2],
+                  ...].
+                - 'mechMap' is a ',' separated list of focal mechanism identifiers and
+                  associated wieghts.
+                - In both maps, weights must sum to 1.
+                - Use 'NaN' for unknown strike. -->
+        <SourceAtts 
+            depthMap="[6.5::[5.0:1.0]; 10.0::[1.0:1.0]]"
+            mechsMap="[STRIKE_SLIP:0.5,NORMAL:0.0,REVERSE:0.5]"
+            strike="120.0" />
+
+    </Settings>
+
+    <!-- Nodes are specialized <MagFreqDist/> elements that specify the location of individual
+         grid sources and have the necessary attributes to define the MFD for the source. -->
+    <Nodes>
+        <Node type="GR" a="0.0823" mMax="7.2">-119.0,34.0,0.0</Node>
+        <Node type="GR" a="0.0823" mMax="7.1">-119.1,34.0,0.0</Node>
+        <Node type="GR" a="0.0823" mMax="6.8">-119.2,34.0,0.0</Node>
+        <Node type="GR" a="0.0823" mMax="7.1">-119.3,34.0,0.0</Node>
+        <Node type="SINGLE" rates="[1.0e-2, 9.0e-3, 9.0e-3, ...]">-119.4,34.0,0.0</Node>
+        <Node type="SINGLE" rates="[1.0e-2, 9.0e-3, 9.0e-3, ...]">-119.5,34.0,0.0</Node>
+        <Node type="GR" a="0.0823" mMax="6.9">-119.3,34.0,0.0</Node>
+        ...
+    </Nodes>
+    
+</GridSourceSet>
+```
+
+##### Cluster Sources
+```XML
+TODO
 ```
