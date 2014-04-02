@@ -279,27 +279,27 @@ Intraslab sources are specified the same way as [Grid Sources](#grid-sources).
     <!-- (optional) Settings block for any data that applies to all sources. -->
     <Settings>
 
-        <!-- (optional) The reference MFDs to use; although optional, using reference
-             MFDs greatly reduces grid source file sizes. -->
+        <!-- (optional) The reference MFDs to use; although optional, using
+             reference MFDs greatly reduces grid source file sizes. -->
         <MagFreqDistRef>
             <MagFreqDist type="GR"
                 a="0.0" b="0.8" dMag="0.1" mMax="7.0" mMin="5.0" weight="1.0"/>
             <MagFreqDist type="INCR"
-                mags="[5.05, 5.25, 5.45, 5.65, 5.85, 6.05, 6.25, 6.45, 6.65, 6.85, 7.05]"
-                rates="[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
+                mags="[5.05, 5.25, 5.45, 5.65, 5.85, 6.05, 6.25, 6.45, 6.65]"
+                rates="[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
                 weight="1.0"/>
             ...
         <MagFreqDistRef>
 
-        <!-- Grid sources require attitional information about the distribution of
-             focal mechanisms and depths to use:
-                - 'depthMap' is a ';' separated list cutoff magnitudes mapped to depths
-                  and associated weights. In the example below events of M<6.5 are located
-                  at a depth of 5 km, with a full weight of 1. The [depth:weight] mapping
-                  may contain multiple, ',' separated values, e.g. [6.5::[5.0:0.8,1.0,0.2],
-                  ...].
-                - 'mechMap' is a ',' separated list of focal mechanism identifiers and
-                  associated wieghts.
+        <!-- Grid sources require attitional information about the distribution
+             of focal mechanisms and depths to use:
+                - 'depthMap' is a ';' separated list cutoff magnitudes mapped to
+                  depths and associated weights. In the example below events of
+                  M<6.5 are located at a depth of 5 km, with a full weight of 1.
+                  The [depth:weight] mapping may contain multiple, ',' separated
+                  values, e.g. [6.5::[5.0:0.8,1.0,0.2], ...].
+                - 'mechMap' is a ',' separated list of focal mechanism identifiers
+                  and associated wieghts.
                 - In both maps, weights must sum to 1.
                 - Use 'NaN' for unknown strike. -->
         <SourceAtts 
@@ -309,15 +309,16 @@ Intraslab sources are specified the same way as [Grid Sources](#grid-sources).
 
     </Settings>
 
-    <!-- Nodes are specialized <MagFreqDist/> elements that specify the location of individual
-         grid sources and have the necessary attributes to define the MFD for the source. -->
+    <!-- Nodes are specialized <MagFreqDist/> elements that specify the location
+         of individual grid sources and have the necessary attributes to define
+         the MFD for the source. -->
     <Nodes>
         <Node type="GR" a="0.0823" mMax="7.2">-119.0,34.0,0.0</Node>
         <Node type="GR" a="0.0823" mMax="7.1">-119.1,34.0,0.0</Node>
         <Node type="GR" a="0.0823" mMax="6.8">-119.2,34.0,0.0</Node>
         <Node type="GR" a="0.0823" mMax="7.1">-119.3,34.0,0.0</Node>
-        <Node type="SINGLE" rates="[1.0e-2, 9.0e-3, 9.0e-3, ...]">-119.4,34.0,0.0</Node>
-        <Node type="SINGLE" rates="[1.0e-2, 9.0e-3, 9.0e-3, ...]">-119.5,34.0,0.0</Node>
+        <Node type="SINGLE" rates="[1.0e-2, 9.0e-3, ...]">-119.4,34.0,0.0</Node>
+        <Node type="SINGLE" rates="[1.0e-2, 9.0e-3, ...]">-119.5,34.0,0.0</Node>
         <Node type="GR" a="0.0823" mMax="6.9">-119.3,34.0,0.0</Node>
         ...
     </Nodes>
