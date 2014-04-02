@@ -4,8 +4,8 @@
 2. to support a variety of USGS web applications related to seismic hazards.
 
 ####Overview
-* [Earthquake Source Models] (Earthquake-Source-Models)
-* Ground Motion Models
-* Hazard Calculations
-* [Dependencies](Development-&-Dependencies)
+* [Earthquake Source Models](Earthquake-Source-Models)
+* [Ground Motion Models](Ground-Motion-Models)
+* [Hazard Calculations](Hazard-Calculations)
+* [Development & Dependencies](Development-&-Dependencies)
 
