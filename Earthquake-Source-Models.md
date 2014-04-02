@@ -200,11 +200,11 @@ Indexed sources require two files: `sections.xml` and `sources.xml` that are gen
         <Geometry aseis="0.1" dip="50.0" dipDir="89.459" 
                   lowerDepth="13.0" upperDepth="0.0">
 
-            <!-- Unlike Fault Sources, trace does not need to follow right-hand
-                 rule as 'dipDir' is supplied above. -->
-            <!-- Individual locations specified by whitespace separated tuples of
-                 longitude,latitude,depth (NO SPACES); same as KML <coordintes/>
-                 format. -->
+            <!-- Unlike Fault Sources, trace does not need to follow
+                 right-hand rule as 'dipDir' is supplied above. -->
+            <!-- Individual locations specified by whitespace separated
+                 tuples of longitude,latitude,depth (NO SPACES); same as 
+                 KML <coordintes/>format. -->
             <Trace>
                 -117.75,35.74,0.00
                 -117.76,35.81,0.00
@@ -224,8 +224,8 @@ Indexed sources require two files: `sections.xml` and `sources.xml` that are gen
 <?xml version="1.0" encoding="UTF-8"?>
 <SubductionSourceSet name="Source Set Name" weight="1.0">
 
-    <!-- <Settings/> block may be included; see Fault Sources and Grid Sources
-         for examples. -->
+    <!-- <Settings/> block may be included; see Fault Sources and
+         Grid Sources for examples. -->
 
     <!-- Sources must follow Settings ... -->
     <Source name="Subduction Source Name">
@@ -237,8 +237,9 @@ Indexed sources require two files: `sections.xml` and `sources.xml` that are gen
         <Geometry rake="90.0">
             
             <!-- As with Fault Sources, trace must follow right-hand rule. -->
-            <!-- Individual locations specified by whitespace separated tuples of
-                 longitude,latitude,depth (NO SPACES); same as KML <coordintes/> format. -->
+            <!-- Individual locations specified by whitespace separated 
+                 tuples of longitude,latitude,depth (NO SPACES); same as
+                 KML <coordintes/> format. -->
             <Trace>
                 -124.7,41.0,0.0
                 -124.6,44.0,0.0
@@ -246,8 +247,8 @@ Indexed sources require two files: `sections.xml` and `sources.xml` that are gen
                 ...
             </Trace>
 
-            <!-- Subduction sources require a lower trace to be defined, also following
-                 the right-hand-rule. -->
+            <!-- Subduction sources require a lower trace to be defined, also
+                 following the right-hand-rule. -->
             <LowerTrace>
                 -124.5,41.0,0.0
                 -124.4,44.0,0.0
