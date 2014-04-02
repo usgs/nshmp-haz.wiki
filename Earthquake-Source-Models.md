@@ -171,8 +171,8 @@ Indexed sources require two files: `sections.xml` and `sources.xml` that are gen
         <MagFreqDist a="1.0e-05" floats="false" m="6.58" type="SINGLE" weight="1.0"/>
         
         <!-- Then geometry ... 
-                - 'indices' is an array of index ranges, ordered from one end of the
-                  source to the other -->
+                - 'indices' is an array of index ranges, ordered from one end of
+                  the source to the other -->
         <Geometry indices="[[0:5],[13:22],[104:106]" rake="0.0"/>
             
     </Source>
@@ -184,7 +184,7 @@ Indexed sources require two files: `sections.xml` and `sources.xml` that are gen
 </IndexedFaultSourceSet>
 ```
 
-`sources.xml` defines the geometry of fault sources, referencing the participating fault sections by index:
+`sources.xml` defines the geometry of fault sources, referencing fault sections by index:
 ```XML
 <?xml version="1.0" encoding="UTF-8"?>
 <IndexedFaultSections name="Source Set Name">
@@ -193,12 +193,14 @@ Indexed sources require two files: `sections.xml` and `sources.xml` that are gen
     <Section index="0" name="Section Name">
 
         <!-- Specify section geometry -->
-        <Geometry aseis="0.1" dip="50.0" dipDir="89.459" lowerDepth="13.0" upperDepth="0.0">
+        <Geometry aseis="0.1" dip="50.0" dipDir="89.459" 
+                  lowerDepth="13.0" upperDepth="0.0">
 
-            <!-- Unlike Fault Sources, trace does not need to follow right-hand rule as
-                 'dipDir' is supplied above. -->
+            <!-- Unlike Fault Sources, trace does not need to follow right-hand
+                 rule as 'dipDir' is supplied above. -->
             <!-- Individual locations specified by whitespace separated tuples of
-                 longitude,latitude,depth (NO SPACES); same as KML <coordintes/> format. -->
+                 longitude,latitude,depth (NO SPACES); same as KML <coordintes/>
+                 format. -->
             <Trace>
                 -117.75,35.74,0.00
                 -117.76,35.81,0.00
