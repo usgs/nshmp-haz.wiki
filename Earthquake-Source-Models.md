@@ -267,7 +267,7 @@ Indexed sources require two files: `sections.xml` and `sources.xml` that are gen
 
 ##### Subduction Intraslab Sources
 
-Intraslab sources are specified the same way as [Grid Sources](#grid-sources).
+Intraslab sources are currently specified the same way as [Grid Sources](#grid-sources).
 
 
 ##### Grid Sources
