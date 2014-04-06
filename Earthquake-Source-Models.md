@@ -297,7 +297,7 @@ Intraslab sources are currently specified the same way as [Grid Sources](#grid-s
                   depths and associated weights. In the example below events of
                   M<6.5 are located at a depth of 5 km, with a full weight of 1.
                   The [depth:weight] mapping may contain multiple, ',' separated
-                  values, e.g. [6.5::[5.0:0.8,1.0,0.2], ...].
+                  values, e.g. [6.5::[5.0:0.8,1.0:0.2], ...].
                 - 'mechMap' is a ',' separated list of focal mechanism identifiers
                   and associated wieghts.
                 - In both maps, weights must sum to 1.
