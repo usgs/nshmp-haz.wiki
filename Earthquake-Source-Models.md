@@ -157,38 +157,9 @@ _A note on value types:_ Most attribute values or element content are parsed as 
 
 ##### Indexed Fault Sources
 
-Indexed sources require two files: `sections.xml` and `sources.xml` that are generally placed together within a _source group_ folder.
+Indexed sources require two files: `sections.xml` and `sources.xml` that are placed together within a _source group_ folder.
 
 `sections.xml` defines the geometry of a fault network as a set of indexed fault sections:
-```XML
-<?xml version="1.0" encoding="UTF-8"?>
-<IndexedFaultSourceSet name="Source Set Name" weight="1.0">
-
-    <!-- <Settings/> block may be included; see Fault Sources and Grid Sources
-         for examples. -->
-
-    <!-- Sources must follow Settings ...
-            - indexed fault sources do not require a name.-->
-    <Source>
-
-        <!-- Specify MFDs ... -->
-        <MagFreqDist a="1.0e-05" floats="false" m="6.58" type="SINGLE" weight="1.0"/>
-        
-        <!-- Then geometry ... 
-                - 'indices' is an array of index ranges, ordered from one end of
-                  the source to the other -->
-        <Geometry indices="[[0:5],[13:22],[104:106]" rake="0.0"/>
-            
-    </Source>
-
-    <!-- Add mnore sources ... -->
-    <Source />
-    ...
-
-</IndexedFaultSourceSet>
-```
-
-`sources.xml` defines the geometry of fault sources, referencing fault sections by index:
 ```XML
 <?xml version="1.0" encoding="UTF-8"?>
 <IndexedFaultSections name="Source Set Name">
@@ -215,6 +186,35 @@ Indexed sources require two files: `sections.xml` and `sources.xml` that are gen
     <!-- Add mnore sections ... -->
     <Section />
 </IndexedFaultSections>
+```
+
+`sources.xml` defines the geometry of fault sources, referencing fault sections by index:
+```XML
+<?xml version="1.0" encoding="UTF-8"?>
+<IndexedFaultSourceSet name="Source Set Name" weight="1.0">
+
+    <!-- <Settings/> block may be included; see Fault Sources and Grid Sources
+         for examples. -->
+
+    <!-- Sources must follow Settings ...
+            - indexed fault sources do not require a name.-->
+    <Source>
+
+        <!-- Specify MFDs ... -->
+        <MagFreqDist a="1.0e-05" floats="false" m="6.58" type="SINGLE" weight="1.0"/>
+        
+        <!-- Then geometry ... 
+                - 'indices' is an array of index ranges, ordered from one end of
+                  the source to the other -->
+        <Geometry indices="[[0:5],[13:22],[104:106]" rake="0.0"/>
+            
+    </Source>
+
+    <!-- Add mnore sources ... -->
+    <Source />
+    ...
+
+</IndexedFaultSourceSet>
 ```
 
 
