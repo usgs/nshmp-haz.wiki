@@ -1,6 +1,8 @@
 This project loosely adheres to [Google Java Style](http://google-styleguide.googlecode.com/svn/trunk/javaguide.html) and is informed by [Effective Java](http://en.wikipedia.org/wiki/Joshua_Bloch#Effective_Java).  
 Code accordingly.
 
+##### [API Docs](http://pmpowers-usgs.github.io/nshmp-sha/docs)
+
 #### Dependencies
 
 1. Java 7
