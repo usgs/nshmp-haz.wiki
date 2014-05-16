@@ -15,7 +15,7 @@ You will land on a system-appropriate page. If on Windows or Mac, it's easiest t
 Eclipse is code development application, or integrated development environment (IDE).  Although it supports a variety of languages via a plugin architecture, the version installed here is Java-centric. Eclipse provides automatic compilation, syntax highlighting, and integration with Git, among other useful features.
 
 ### Get a Project
-* Copy this url: `https://github.com/pmpowers-usgs/nshmp-sha/`.
+* Copy this url: [https://github.com/pmpowers-usgs/nshmp-sha/](https://github.com/pmpowers-usgs/nshmp-sha/).
 * In Eclipse, select `Window > Open Perspective > Other... > Git`.
 * In Eclipse, right-click in the `Git Repositories` tab and `Paste repository path...`.
 * Next. Next. Make sure the destination on your system is to your liking. Finish
