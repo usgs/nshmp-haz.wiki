@@ -12,7 +12,7 @@ Project uses built-in XML handling and Logging facilities.
 
 ### Getting Started (USGS)
 
-The instructions below provide guidance on how to properly set up the tools to use and develop NSHMP codes.
+The instructions below provide guidance on how to set up the tools to use and develop NSHMP codes.
 
 ##### [Install the Java 7 Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html)
 
@@ -37,11 +37,11 @@ Eclipse is code development application, or integrated development environment (
 * Ensure that `Import exisiting projects` is selected. Next. Finish.
 * Now, `Window > Open Perspective > Other... > Java`.
 
-There are many (perhaps too many) ways to view and interact with code in Eclipse. The `Java Perspective` should be set up with a `Navigator` on the left, a pane for `Editors` in the middle, and perhaps additional panels to the right and below the editor pane. All panels may be moved around via drag-n-drop. Other panels that are particularly helpful are `Window > Show View > Other...` `Outline` and `Package Explorer` (use the search box in the view selection dialog).
+There are many (perhaps too many) ways to view and interact with code in Eclipse. The `Java Perspective` should be set up with a `Navigator` on the left, a pane for `Editors` in the middle, and perhaps additional panels to the right and below the editor pane. All panels may be moved around via drag-n-drop. Other panels that are particularly helpful are `Window > Show View > Other...` `Outline` and `Package Explorer` (use the search box in the view selection dialog). It's an incredibly useful tool, but takes some getting used to.
 
 For an alternate view of the project repository (a view that might be more helpful for non-Java projects), launch the GitHub application and `File > Add a local repository'`.
 
 ##### Other Ways to Get a Project
-The approach above is but one of a myriad of ways to get a project. One can also navigate to [nshmp-sha](https://github.com/pmpowers-usgs/nshmp-sha/) and select `Clone in Desktop` (right side). The project could then be added to Eclipse by copying the local path of the repository and pasting as in the previous example.
+The approach above is but one of a myriad of ways to get a project. One can also navigate to [nshmp-sha](https://github.com/pmpowers-usgs/nshmp-sha/) and select `Clone in Desktop` (right side). This will trigger a download via your local GitHub application. The project could then be added to Eclipse by copying the local path of the repository and pasting as in the previous example.
 
 The command line version of Git is also very convenient.
