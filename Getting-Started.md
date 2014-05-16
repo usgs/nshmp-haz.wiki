@@ -2,7 +2,7 @@ The instructions below provide the most basic guidance on how to set up the tool
 
 #### [Install the Java 7 Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html)
 
-#### A Note on Git and GitHub
+##### A Note on Git and GitHub
 * __Git__ is a distributed version control system. The 'distributed' means that you always work and version code locally.
 * __GitHub__ is a public hosting service that facilitates sharing and collaborative development of code and provides a home on the web for documentation and other project resources.
 * Git repositories may be created anywhere on your system.
