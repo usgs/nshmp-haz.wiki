@@ -4,9 +4,9 @@
 2. to support a variety of USGS web applications related to seismic hazards.
 
 ####Overview
+* [Getting Started](Getting-Started)
 * [Earthquake Source Models](Earthquake-Source-Models)
 * [Ground Motion Models](Ground-Motion-Models)
 * [Hazard Calculations](Hazard-Calculations)
 * [Dependencies & Development](Dependencies-&-Development)
-* [Getting Started](Getting-Started)
 * [API Docs](http://pmpowers-usgs.github.io/nshmp-sha/docs)
