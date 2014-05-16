@@ -4,3 +4,4 @@ __Contents__
 [Ground Motion Models](Ground-Motion-Models)  
 [Hazard Calculations](Hazard-Calculations)  
 [Development & Dependencies](Development-&-Dependencies)  
+[API Docs](http://pmpowers-usgs.github.io/nshmp-sha/docs)  
