@@ -1,4 +1,4 @@
-The instructions below provide guidance on how to set up the tools to use and develop NSHMP codes.
+The instructions below provide the most basic guidance on how to set up the tools to use and develop NSHMP codes: Java, Git, GitHub, and Eclipse.
 
 #### [Install the Java 7 Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html)
 
