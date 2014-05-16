@@ -1,4 +1,4 @@
-The instructions below provide the most basic guidance on how to set up the tools to use and develop NSHMP codes: Java, Git, GitHub, and Eclipse.
+The instructions below provide basic guidance on how to set up the tools to use and develop NSHMP codes: Java, Git, GitHub, and Eclipse.
 
 ##### Git and GitHub
 * __Git__ is a distributed version control system. The 'distributed' means that you always work and version code locally.
