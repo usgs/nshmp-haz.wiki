@@ -6,12 +6,15 @@ The instructions below provide basic guidance on how to set up the tools to use 
 * Git repositories may be created anywhere on your system.
 * Git repositories may be created locally and pushed to Github for sharing, or they may be created on GitHub and pulled down to your local system for editing.
 
-### [Install the Java 7 Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html)
+### Install the Java 7 Development Kit
+Download and install the [Java 7 JDK](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html) for your system.
 
-### [Set Up Git](https://help.github.com/articles/set-up-git)
-You will land on a system-appropriate page. If on Windows or Mac, it's easiest to use the 'GitHub for Win/Mac' installer. This will install the components your system requires along with a helpful desktop application for interacting with GitHub. Launch the application and perform any configuration steps, using your USGS GitHub username and USGS email address. 
+### Set Up Git
+Follow the instructions on [GitHub](https://help.github.com/articles/set-up-git). If on Windows or Mac, it's easiest to use the 'GitHub for Win/Mac' installer. This will install the components your system requires along with a helpful desktop application for interacting with GitHub. Launch the application and perform any configuration steps, using your USGS GitHub username and USGS email address. 
 
-### [Install Eclipse for Java](http://www.eclipse.org/downloads/packages/eclipse-ide-java-ee-developers/keplersr2)
+### Install Eclipse for Java
+Download and install the [Eclipse IDE for Java developers](http://www.eclipse.org/downloads/packages/eclipse-ide-java-ee-developers/keplersr2) for your system.
+
 Eclipse is code development application, or integrated development environment (IDE).  Although it supports a variety of languages via a plugin architecture, the version installed here is Java-centric. Eclipse provides automatic compilation, syntax highlighting, and integration with Git, among other useful features.
 
 ### Get a Project
