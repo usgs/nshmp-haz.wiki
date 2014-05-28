@@ -33,4 +33,4 @@ For an alternate view of the project repository (a view that might be more helpf
 ### Other Ways to Get a Project
 The approach above is but one of a myriad of ways to get a project. One can also navigate to [nshmp-sha](https://github.com/pmpowers-usgs/nshmp-sha/) and select `Clone in Desktop` (right side). This will trigger a download via your local GitHub application. The project could then be added to Eclipse by copying the local path of the repository and pasting as in the previous example.
 
-The command line version of Git is also very convenient.
+The command line version of Git is also very convenient. If you want to forego using Eclipse, there is an [example script](pmpowers-usgs/nshmp-sha/blob/master/etc/compile.sh) detailing how to compile the Java source.
