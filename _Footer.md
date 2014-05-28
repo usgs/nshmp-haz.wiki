@@ -1,0 +1,1 @@
+![USGS logo](http://earthquake.usgs.gov/images/usgs.gif) The software and content of this repository are in the public domain.
