@@ -1,4 +1,4 @@
-Ground motion models (GMMs) forecast the range of ground motions that may be observed conditioned on the occurrence of various earthquakes. Internally, every earthquake in a `Forecast` is parameterized as a `GMM_Source`, for which ground motions can be calculated. See the source [javadocs](http://pmpowers-usgs.github.io/nshmp-sha/docs/) for implementation details.
+Ground motion models (GMMs) forecast the range of ground motions that may be observed conditioned on the occurrence of various earthquakes. Internally, every earthquake in a `Forecast` is parameterized as a `GMM_Input`, for which ground motions can be calculated. See the source [javadocs](http://pmpowers-usgs.github.io/nshmp-sha/docs/) for implementation details.
 
 ### Ground Motion Model File Structure
 
