@@ -8,7 +8,7 @@ Sources are representations of earthquakes that occur with some rate. They can b
 * [Common Source Elements](#common-source-elements)
     - [Magnitude-Frequency Distributions (MFDs)](#magnitude-frequency-distributions-mfds)
     - [Rupture-Scaling Relations](#rupture-scaling-relations)
-* [Source Files & Types](#source-files-types)
+* [Source Files & Types](#source-files--types)
     - [Area Sources](#area-sources)
     - [Cluster Sources](#cluster-sources)
     - [Fault Sources](#fault-sources)
@@ -158,9 +158,9 @@ Area sources are similar to [Grid Sources](#grid-sources) except that a single M
     <Source name="Area Source Name">
         
         <!-- Specify MFDs ... 
-                - at a minimum, 'type' must be defined, assuming reference MFDs 
-                  are present. -->
-        <IncrementalMfd type="GR" a="1.0e-2" dMag="0.1" mMax="7.4"/>
+                - at a minimum, 'type' must be defined, assuming a reference MFD 
+                  is present. -->
+        <IncrementalMfd type="GR" a="1.0e-2" dMag="0.1" mMax="7.4" />
 
         <Geometry>
 
@@ -192,7 +192,7 @@ Cluster sources are composed of two or more fault sources that rupture independe
 <?xml version="1.0" encoding="UTF-8"?>
 <ClusterSourceSet name="Source Set Name" weight="1.0">
 
-    <!-- (optional) Settings block for any data that applies to all sources. -->
+    <!-- Settings block for any data that applies to all sources. -->
     <Settings>
         
         <!-- (optional) The reference MFD to use. 
@@ -211,33 +211,31 @@ Cluster sources are composed of two or more fault sources that rupture independe
     <!-- Sources must follow Settings ... -->
     <Cluster name="Cluster Source Name" weight="0.2">
         <Source name="Fault Source Name">
-      <IncrementalMfd m="6.6" type="SINGLE" weight="0.1"/>
-      <IncrementalMfd m="6.9" type="SINGLE" weight="0.1"/>
-      <IncrementalMfd m="7.3" type="SINGLE" weight="0.5"/>
+
+            <!-- Specify MFDs; only SINGLE is supported -->
+            <IncrementalMfd m="6.6" type="SINGLE" weight="0.1" />
+            <IncrementalMfd m="6.9" type="SINGLE" weight="0.1" />
+            <IncrementalMfd m="7.3" type="SINGLE" weight="0.5" />
  
-
-        <!-- Specify MFDs; only SINGLE is supported -->
-        <IncrementalMfd type="SINGLE" a="1.0" m="7.4"/>
-        <IncrementalMfd type="GR" a="1.0e-2" dMag="0.1" mMax="7.4"/>
-        
-        <!-- Then geometry ... -->
-        <Geometry dip="45.0" rake="0.0" width="14.0">
+            <!-- Then geometry ... -->
+            <Geometry dip="45.0" rake="0.0" width="14.0">
             
-            <!-- Trace must follow right-hand rule. -->
-            <!-- Individual locations specified by whitespace separated tuples of
-                 longitude,latitude,depth (NO SPACES); same as KML <coordintes/>
-                 format. -->
-            <Trace>
-                -117.0,34.0,0.0
-                -117.1,34.1,0.0
-                -117.3,34.2,0.0
-                ...
-            </Trace>
-        </Geometry>
-    </Source>
-
+                <!-- Trace must follow right-hand rule. -->
+                <!-- Individual locations specified by whitespace separated
+                     tuples of longitude,latitude,depth (NO SPACES); same as
+                     KML <coordintes/> format. -->
+                <Trace>
+                     -117.0,34.0,0.0
+                     -117.1,34.1,0.0
+                     -117.3,34.2,0.0
+                     ...
+                </Trace>
+            </Geometry>
+        </Source>
+    </Cluster>
+    
     <!-- Add more sources ... -->
-    <Source />
+    <Cluster />
     ...
 
 </ClusterSourceSet>
@@ -249,7 +247,7 @@ Cluster sources are composed of two or more fault sources that rupture independe
 <?xml version="1.0" encoding="UTF-8"?>
 <FaultSourceSet name="Source Set Name" weight="1.0">
 
-    <!-- (optional) Settings block for any data that applies to all sources. -->
+    <!-- Settings block for any data that applies to all sources. -->
     <Settings>
         
         <!-- (optional) The reference MFDs to use. -->
@@ -274,7 +272,7 @@ Cluster sources are composed of two or more fault sources that rupture independe
                   omitted. -->
         <MagUncertainty>
             <Epistemic cutoff="6.5" 
-                deltas="[-0.2, 0.0, 0.2]" weights="[0.2, 0.6, 0.2]"/>
+                deltas="[-0.2, 0.0, 0.2]" weights="[0.2, 0.6, 0.2]" />
             <Aleatory cutoff="6.5" 
                 moBalance="true" sigma="0.12" count="11" />
         </MagUncertainty>
@@ -289,8 +287,8 @@ Cluster sources are composed of two or more fault sources that rupture independe
         <!-- Specify MFDs ... 
                 - at a minimum, 'type' must be defined, assuming reference MFDs 
                   are present. -->
-        <IncrementalMfd type="SINGLE" a="1.0" m="7.4"/>
-        <IncrementalMfd type="GR" a="1.0e-2" dMag="0.1" mMax="7.4"/>
+        <IncrementalMfd type="SINGLE" a="1.0" m="7.4" />
+        <IncrementalMfd type="GR" a="1.0e-2" dMag="0.1" mMax="7.4" />
         
         <!-- Then geometry ... -->
         <Geometry dip="45.0" rake="0.0" width="14.0">
@@ -330,11 +328,11 @@ Cluster sources are composed of two or more fault sources that rupture independe
              reference MFDs greatly reduces grid source file sizes. -->
         <DefaultMfds>
             <IncrementalMfd type="GR"
-                a="0.0" b="0.8" dMag="0.1" mMax="7.0" mMin="5.0" weight="1.0"/>
+                a="0.0" b="0.8" dMag="0.1" mMax="7.0" mMin="5.0" weight="1.0" />
             <IncrementalMfd type="INCR"
                 mags="[5.05, 5.25, 5.45, 5.65, 5.85, 6.05, 6.25, 6.45, 6.65]"
                 rates="[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
-                weight="1.0"/>
+                weight="1.0" />
             ...
         </DefaultMfds>
 
@@ -376,7 +374,9 @@ Cluster sources are composed of two or more fault sources that rupture independe
 
 ##### Fault System Sources
 
-Indexed sources require two files: `sections.xml` and `sources.xml` that are placed together within a _source group_ folder.
+_TODO: corresponding grid source file_
+
+Fault system sources require two files: `sections.xml` and `sources.xml` that are placed together within a _source group_ folder.
 
 `sections.xml` defines the geometry of a fault network as a set of indexed fault sections:
 ```XML
@@ -420,12 +420,12 @@ Indexed sources require two files: `sections.xml` and `sources.xml` that are pla
     <Source>
 
         <!-- Specify MFDs ... -->
-        <IncrementalMfd a="1.0e-05" floats="false" m="6.58" type="SINGLE" weight="1.0"/>
+        <IncrementalMfd a="1.0e-05" floats="false" m="6.58" type="SINGLE" weight="1.0" />
         
         <!-- Then geometry ... 
                 - 'indices' is an array of index ranges, ordered from one end of
                   the source to the other -->
-        <Geometry indices="[[0:5],[13:22],[104:106]" rake="0.0"/>
+        <Geometry indices="[[0:5],[13:22],[104:106]" rake="0.0" />
             
     </Source>
 
@@ -442,8 +442,8 @@ Indexed sources require two files: `sections.xml` and `sources.xml` that are pla
 <?xml version="1.0" encoding="UTF-8"?>
 <SubductionSourceSet name="Source Set Name" weight="1.0">
 
-    <!-- <Settings/> block may be included; see Fault Sources and
-         Grid Sources for examples. -->
+    <!--  See Fault Sources for 'Settings' examples. -->
+    <Settings />
 
     <!-- Sources must follow Settings ... -->
     <Source name="Subduction Source Name">
