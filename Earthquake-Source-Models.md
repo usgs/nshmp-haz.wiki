@@ -8,7 +8,7 @@ Sources are representations of earthquakes that occur with some rate. They can b
 * [Common Source Elements](#common-source-elements)
     - [Magnitude-Frequency Distributions (MFDs)](#magnitude-frequency-distributions-mfds)
     - [Rupture-Scaling Relations](#rupture-scaling-relations)
-* [Source Types & Files](#source-types-&-files)
+* [Source Files & Types](#source-files-types)
     - [Area Sources](#area-sources)
     - [Cluster Sources](#cluster-sources)
     - [Fault Sources](#fault-sources)
@@ -120,9 +120,9 @@ See the [API Docs](http://usgs.github.io/nshmp-haz/index.html?org/opensha/eq/fau
 A rupture floating model manages how partial ruptures are floated across a fault source surface. See the [API Docs](http://usgs.github.io/nshmp-haz/index.html?org/opensha/eq/fault/surface/RuptureFloating.html) for details on specific models. A rupture floating model is currently applied as a model [configuration](#configuration) property.
 
 
-### Source Types & Files
+### Source Files & Types
 
-Source type files are written in [plain old XML](http://en.wikipedia.org/wiki/Plain_Old_XML). All attributes present in the examples below are required. __Exception:__ MFD's for specific sources may omit those attributes for which a reference, or default, MFD has been supplied; see examples below.
+Source files are written in [plain old XML](http://en.wikipedia.org/wiki/Plain_Old_XML). All attributes present in the examples below are required. __Exception:__ MFD's for specific sources may omit those attributes for which a reference, or default, MFD has been supplied; see examples below.
 
 _A note on value types:_ Most attribute values or element content are parsed as a `String`, `Double`, `Double[]` (array) or `Boolean`; those attribute values in ALL_CAPS are parsed as `enum` types and are case sensitive.
 
@@ -132,7 +132,7 @@ _TODO: source builders_
 
 ##### Area Sources
 
-Area sources are similar to [Grid Sources](#grid-sources) except that a single MFD applies to an entire area with rates proportionally scaled for use at all grid nodes.
+Area sources are similar to [Grid Sources](#grid-sources) except that a single MFD applies to an entire area with rates proportionally scaled for use at all grid nodes. See [API Docs](http://usgs.github.io/nshmp-haz/index.html?org/opensha/eq/model/AreaSource.GridScaling.html) for details on area source grid scaling.
 
 ```XML
 <?xml version="1.0" encoding="UTF-8"?>
@@ -144,11 +144,13 @@ Area sources are similar to [Grid Sources](#grid-sources) except that a single M
         <!-- (optional) The reference MFDs to use. -->
         <DefaultMfds>
             <IncrementalMfd type="GR"
-                a="0.0" b="0.8" dMag="0.1" mMax="7.0" mMin="5.0" weight="1.0"/>
+                a="0.0" b="0.8" dMag="0.1" mMax="7.0" mMin="5.0" weight="1.0" />
             ...
         </DefaultMfds>
 
-        <SourceProperties ruptureScaling="NSHM_FAULT_WC94_LENGTH" gridScaling="UNIFORM_0P1"/>
+        <SourceProperties 
+            ruptureScaling="NSHM_FAULT_WC94_LENGTH"
+            gridScaling="UNIFORM_0P1" />
 
    </Settings>
 
@@ -158,10 +160,13 @@ Area sources are similar to [Grid Sources](#grid-sources) except that a single M
         <!-- Specify MFDs ... 
                 - at a minimum, 'type' must be defined, assuming reference MFDs 
                   are present. -->
-        <IncrementalMfd type="SINGLE" a="1.0" m="7.4"/>
         <IncrementalMfd type="GR" a="1.0e-2" dMag="0.1" mMax="7.4"/>
 
-        <Geometry dip="45.0" rake="0.0" width="14.0">
+        <Geometry>
+
+            <!-- Border polygon. Individual locations specified by whitespace
+                 separated tuples of longitude,latitude,depth (NO SPACES); same
+                 as KML <coordintes/> format. -->
            <Border>
                 -117.0,34.0,0.0
                 -117.1,34.1,0.0
