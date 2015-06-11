@@ -32,7 +32,7 @@ One level of nested folders is permitted to facilitate logical _source groups_ a
 
 ```
 /ModelDirectory
-    config.properties
+    config.json
     /Fault                         <---------- source type
         faultSources1.xml
         faultSources2.xml
@@ -348,7 +348,9 @@ Cluster sources are composed of two or more fault sources that rupture independe
                 - 'mechMap' is a ',' separated list of focal mechanism identifiers
                   and associated wieghts.
                 - In both maps, weights must sum to 1.
-                - Use 'NaN' for unknown strike. -->
+                - Use 'NaN' for unknown strike. Note that if a strike value is 
+                  defined, sources will be implementated as FIXED_STRIKE and any
+                  configuration settings will be ignored. -->
         <SourceProperties 
             depthMap="[6.5::[5.0:1.0]; 10.0::[1.0:1.0]]"
             mechsMap="[STRIKE_SLIP:0.5,NORMAL:0.0,REVERSE:0.5]"
@@ -404,7 +406,7 @@ Fault system sources require two files: `sections.xml` and `sources.xml` that ar
         </Geometry>
     </Section>
 
-    <!-- Add mnore sections ... -->
+    <!-- Add more sections ... -->
     <Section />
 </IndexedFaultSections>
 ```
