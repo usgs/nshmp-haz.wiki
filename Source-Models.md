@@ -20,7 +20,7 @@ Sources are representations of earthquakes that occur with some rate. They can b
 
 ### Source File Structure
 
-An earthquake source model, or [HazardModel] (/pmpowers-usgs/nshmp-sha/blob/master/src/org/opensha/eq/model/HazardModel.java), is specified using XML files grouped in folders by _source type_. The currently supported source types are:
+An earthquake source model, or [HazardModel] (/pmpowers-usgs/nshmp-haz/blob/master/src/org/opensha/eq/model/HazardModel.java), is specified using XML files grouped in folders by _source type_. The currently supported source types are:
 
 ```
 [ Area, Cluster, Fault, Grid, Interface, Slab, System ]
