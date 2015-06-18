@@ -15,7 +15,7 @@ Parameter | Type | See
 
 #### Calculation Configuration Parameters
 
-Please see [[Building-&-Running]] for details on how to override a calculation configuration
+Please see [building and running](Building-&-Running) for details on how to override a calculation configuration.
 
 Parameter | Type | Default | See |
 --------- | ---- | ------- | --- |

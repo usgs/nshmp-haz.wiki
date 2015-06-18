@@ -6,7 +6,7 @@ Source files for each are written in [plain old XML](http://en.wikipedia.org/wik
 
 __A note on value types:__ Most attribute values or element content are parsed as a `String`, `Double`, `Double[]` (array) or `Boolean`; those attribute values in ALL_CAPS are parsed as `enum` types and are case sensitive, [for example](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/mfd/MfdType.html).
 
-__A note on using default MFDs:__ Default MFDs, if present, must be fully specified. Any MFD encountered in a source will map all missing attributes from the default(s) of the same `type`. If no default for an MFD `type` is present, the source MFD must be fully specified.
+__A note on using default MFDs:__ Default MFDs, if supported and present, must be fully specified. Any MFD encountered in a source will map all missing attributes from the default(s) of the same `type`. If no default for an MFD `type` is present, the source MFD must be fully specified.
 
 #### Outline
 
@@ -20,35 +20,18 @@ __A note on using default MFDs:__ Default MFDs, if present, must be fully specif
 
 ##### Area Sources
 
-Area sources are similar to [Grid Sources](#grid-sources) except that a single MFD applies to an entire area with rates proportionally scaled for use at all grid nodes. See [API Docs](http://usgs.github.io/nshmp-haz/index.html?org/opensha/eq/model/AreaSource.GridScaling.html) for details on area source grid scaling.
+Area sources are similar to [Grid Sources](#grid-sources) except that a single MFD applies to an entire area with rates proportionally scaled for use at all grid nodes. The discretization of area sources into grids may be allowed to [vary with distance](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/eq/model/AreaSource.GridScaling.html) from a site as specified by the model initialization [configuration](Configuration).
 
 ```XML
 <?xml version="1.0" encoding="UTF-8"?>
 <AreaSourceSet name="Source Set Name" weight="1.0">
 
-    <!-- Settings block for any data that applies to all sources. -->
-    <Settings>
-
-        <!-- (optional) The reference MFDs to use. -->
-        <DefaultMfds>
-            <IncrementalMfd type="GR"
-                a="0.0" b="0.8" dMag="0.1" mMax="7.0" mMin="5.0" weight="1.0" />
-            ...
-        </DefaultMfds>
-
-        <SourceProperties 
-            ruptureScaling="NSHM_FAULT_WC94_LENGTH"
-            gridScaling="UNIFORM_0P1" />
-
-   </Settings>
-
-    <!-- Sources must follow Settings ... -->
-    <Source name="Area Source Name">
+    <!-- Sources ... -->
+    <Source name="Area Source Name" id="0">
         
-        <!-- Specify MFDs ... 
-                - at a minimum, 'type' must be defined, assuming a reference MFD 
-                  is present. -->
-        <IncrementalMfd type="GR" a="1.0e-2" dMag="0.1" mMax="7.4" />
+        <!-- Specify MFDs ... -->
+        <IncrementalMfd type="GR" 
+            a="0.0" b="0.8" dMag="0.1" mMax="7.0" mMin="5.0" weight="1.0" />
 
         <Geometry>
 
@@ -71,7 +54,6 @@ Area sources are similar to [Grid Sources](#grid-sources) except that a single M
 </AreaSourceSet>
 ```
 
-
 ##### Cluster Sources
 
 Cluster sources are composed of two or more fault sources that rupture independently but very closely spaced in time. Ground motions from cluster sources are modeled as the joint probability of exceeding ground motions from each independent event.
@@ -86,8 +68,8 @@ Cluster sources are composed of two or more fault sources that rupture independe
         <!-- (optional) The reference MFD to use. 
                 - Cluster sources only support SINGLE MFDs at this time. -->
         <DefaultMfds>
-            <IncrementalMfd type="SINGLE"
-                a="0.002" floats="false" m="0.0" weight="1.0" />
+            <IncrementalMfd type="SINGLE" id="name"
+                a="0.002" floats="false" m="0.0" weight="1.0"/>
         </DefaultMfds>
 
         <!-- Although not used, a rupture scaling model is required to
@@ -97,8 +79,8 @@ Cluster sources are composed of two or more fault sources that rupture independe
     </Settings>
 
     <!-- Sources must follow Settings ... -->
-    <Cluster name="Cluster Source Name" weight="0.2">
-        <Source name="Fault Source Name">
+    <Cluster name="Cluster Source Name" id="0" weight="0.2">
+        <Source name="Fault Source Name" id="0">
 
             <!-- Specify MFDs; only SINGLE is supported -->
             <IncrementalMfd m="6.6" type="SINGLE" weight="0.1" />
@@ -140,9 +122,9 @@ Cluster sources are composed of two or more fault sources that rupture independe
         
         <!-- (optional) The reference MFDs to use. -->
         <DefaultMfds>
-            <IncrementalMfd type="SINGLE"
+            <IncrementalMfd type="SINGLE" id="name"
                 a="0.0" floats="false" m="0.0" weight="0.6667" />
-            <IncrementalMfd type="GR"
+            <IncrementalMfd type="GR" id="name"
                 a="0.0" b="0.8" dMag="0.1" mMin="5.0" mMax="7.0" weight="0.3333" />
             ...
         </DefaultMfds>
@@ -215,9 +197,9 @@ Cluster sources are composed of two or more fault sources that rupture independe
         <!-- (optional) The reference MFDs to use; although optional, using
              reference MFDs greatly reduces grid source file sizes. -->
         <DefaultMfds>
-            <IncrementalMfd type="GR"
+            <IncrementalMfd type="GR" id="name"
                 a="0.0" b="0.8" dMag="0.1" mMax="7.0" mMin="5.0" weight="1.0" />
-            <IncrementalMfd type="INCR"
+            <IncrementalMfd type="INCR" id="name"
                 mags="[5.05, 5.25, 5.45, 5.65, 5.85, 6.05, 6.25, 6.45, 6.65]"
                 rates="[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
                 weight="1.0" />
@@ -264,11 +246,9 @@ Cluster sources are composed of two or more fault sources that rupture independe
 
 ##### Fault System Sources
 
-_TODO: corresponding grid source file_
+Fault system sources require three files: `fault_sections.xml`, `fault_ruptures.xml`, and `grid_sources.xml` that are placed together within a _source group_ folder.
 
-Fault system sources require two files: `sections.xml` and `sources.xml` that are placed together within a _source group_ folder.
-
-`sections.xml` defines the geometry of a fault network as a set of indexed fault sections:
+`fault_sections.xml` defines the geometry of a fault network as a set of indexed fault sections:
 ```XML
 <?xml version="1.0" encoding="UTF-8"?>
 <IndexedFaultSections name="Source Set Name">
@@ -297,7 +277,7 @@ Fault system sources require two files: `sections.xml` and `sources.xml` that ar
 </IndexedFaultSections>
 ```
 
-`sources.xml` defines the geometry of fault sources, referencing fault sections by index:
+`fault_ruptures.xml` defines the geometry of fault sources, referencing fault sections by index:
 ```XML
 <?xml version="1.0" encoding="UTF-8"?>
 <IndexedFaultSourceSet name="Source Set Name" weight="1.0">
@@ -326,6 +306,8 @@ Fault system sources require two files: `sections.xml` and `sources.xml` that ar
 </IndexedFaultSourceSet>
 ```
 
+`grid_sources.xml` is structured and processed in the same way as a [grid source](#grid-sources).
+
 ##### Subduction Interface Sources
 
 ```XML
@@ -339,7 +321,7 @@ Fault system sources require two files: `sections.xml` and `sources.xml` that ar
     <Source name="Subduction Source Name">
 
         <!-- Specify MFDs ... -->
-        <IncrementalMfd type="SINGLE" a="1.0" m="8.2" weight="1.0"/>
+        <IncrementalMfd type="SINGLE" id="name" a="1.0" m="8.2" weight="1.0"/>
         
         <!-- Then geometry ... -->
         <Geometry rake="90.0">

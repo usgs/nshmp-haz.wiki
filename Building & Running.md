@@ -16,7 +16,7 @@ java -cp "lib/*" org.apache.tools.ant.Main
 This creates a single `dist/nshmp-haz.jar` with no dependencies for use in hazard calculations.
 
 #### Hazard Curves
-The [HazardCurve](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha/programs/HazardCurve.html) program can be used to compute hazard curves at one or more sites for a variety of periods. Computing hazard curves requires at least 1, and at most 3, arguments. For example:
+The [HazardCurve](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/programs/HazardCurve.html) program can be used to compute hazard curves at one or more sites for a variety of periods. Computing hazard curves requires at least 1, and at most 3, arguments. For example:
 
 ```bash
 java -cp nshmp-haz.jar org.opensha.programs.HazardCurve model [config [sites]]
