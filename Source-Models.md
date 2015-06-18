@@ -55,7 +55,7 @@ One level of nested folders is permitted to facilitate logical _source groups_ a
 
 #### Common Source Elements
 
-###### Magnitude-Frequency Distributions (MFDs)
+##### Magnitude-Frequency Distributions (MFDs)
  A source requires a description of the sizes and rates of all earthquakes it is capable of generating, otherwise known as a magnitude-frequency distribution. For conciseness, all source files may supply default MFDs so that individual sources need only specify those attributes that are different from the default. Types:
 
  * Single
@@ -107,7 +107,7 @@ See the [API Docs](http://usgs.github.io/nshmp-haz/index.html?org/opensha/eq/fau
 A rupture floating model manages how partial ruptures are floated across a fault source surface. See the [API Docs](http://usgs.github.io/nshmp-haz/index.html?org/opensha/eq/fault/surface/RuptureFloating.html) for details on specific models. A rupture floating model is currently applied as a model [configuration](#configuration) property.
 
 
-### Source Files & Types
+#### Source Files & Types
 
 Source files are written in [plain old XML](http://en.wikipedia.org/wiki/Plain_Old_XML). All attributes present in the examples below are required. __Exception:__ MFD's for specific sources may omit those attributes for which a reference, or default, MFD has been supplied; see examples below.
 
@@ -117,5 +117,5 @@ _A note on using default MFDs:_ Default MFDs, if present, must be fully specifie
 
 _TODO: source builders_
 
-#### Next: [[Configuration]]
+#### Next: [Configuration Files](Configuration)
 
