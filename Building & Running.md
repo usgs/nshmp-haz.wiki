@@ -26,7 +26,7 @@ At a minimum, the path to a [source model](Source-Models) zip file or directory 
 
 Alternatively, the path to a [configuration file](Configuration) may also be supplied. It may be used to override any calculation settings, but not any model initialization settings.
 
-A configuration file, whether included with a model or supplied independently, is assumed to contain the sites of interest for a calculation. For long lists of sites, it may be easier to supply a third argument: the path to a comma-delimited file of site data. The [example sites file](/pmpowers-usgs/nshmp-haz/tree/etc/examples) details the expected format. Under all approaches, if the name of a site is supplied, it will be included in the first column of any results that get created.
+A configuration file, whether included with a model or supplied independently, is assumed to contain the sites of interest for a calculation. For long lists of sites, it may be easier to supply a third argument: the path to a comma-delimited file of site data. The [example sites file](/pmpowers-usgs/nshmp-haz/tree/etc/examples) details the expected format. Under all approaches, if the name of a site is supplied, it will be included in the first column of any result files.
 
 
 
