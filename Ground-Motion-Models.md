@@ -19,3 +19,6 @@ Ground motion models (GMMs) forecast the range of ground motions that may be obs
 ### Matlab Access
 One convenient way to access the models outside this platform is via Matlab. A [sample script](/pmpowers-usgs/nshmp-haz/blob/master/etc/matlab/gmmExample.m) contains all the necessary instruction to get started.
 
+#### Next: [Configuration Files](Configuration)
+
+
