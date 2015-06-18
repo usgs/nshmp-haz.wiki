@@ -3,7 +3,7 @@ Code accordingly.
 
 ### Dependencies
 
-1. Java (JDK 7)
+1. [Java 7 JDK](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html) (or higher)
 2. [Guava](http://code.google.com/p/guava-libraries/)
 3. [GSON](https://code.google.com/p/google-gson/)
 4. [Apache Commons Math](http://commons.apache.org/proper/commons-math/)
