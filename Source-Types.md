@@ -1,8 +1,22 @@
-Source files are written in [plain old XML](http://en.wikipedia.org/wiki/Plain_Old_XML). All attributes present in the examples below are required. __Exception:__ MFD's for specific sources may omit those attributes for which a reference, or default, MFD has been supplied; see examples below.
+There are seven basic [source types](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/eq/model/SourceType.html):
+```
+[ Area, Cluster, Fault, Grid, Interface, Slab, System ]
+```
+Source files for each are written in [plain old XML](http://en.wikipedia.org/wiki/Plain_Old_XML). All attributes present in the examples below are required with the exception of MFD's for which default distributions are being used; see examples below.
 
-_A note on value types:_ Most attribute values or element content are parsed as a `String`, `Double`, `Double[]` (array) or `Boolean`; those attribute values in ALL_CAPS are parsed as `enum` types and are case sensitive, [for example](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/mfd/MfdType.html).
+__A note on value types:__ Most attribute values or element content are parsed as a `String`, `Double`, `Double[]` (array) or `Boolean`; those attribute values in ALL_CAPS are parsed as `enum` types and are case sensitive, [for example](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/mfd/MfdType.html).
 
-_A note on using default MFDs:_ Default MFDs, if present, must be fully specified. Any MFD encountered in a source will map all missing attributes from the default(s) of the same `type`. If no default for an MFD `type` is present, the source MFD must be fully specified.
+__A note on using default MFDs:__ Default MFDs, if present, must be fully specified. Any MFD encountered in a source will map all missing attributes from the default(s) of the same `type`. If no default for an MFD `type` is present, the source MFD must be fully specified.
+
+#### Outline
+
+* [Area Sources](#area-sources)
+* [Cluster Sources](#cluster-sources)
+* [Fault Sources](#fault-sources)
+* [Fault System Sources](#fault-system-sources)
+* [Grid Sources](#grid-sources)
+* [Subduction Interface Sources](#subduction-interface-sources)
+* [Subduction Intraslab Sources](#subduction-intraslab-sources)
 
 ##### Area Sources
 
