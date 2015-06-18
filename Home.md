@@ -4,18 +4,10 @@
 2. to support a variety of USGS web applications related to seismic hazards research and the dissemination of hazard data.
 
 ####Overview
-* [Getting Started](Getting-Started)
-* [Earthquake Source Models](Earthquake-Source-Models)
-* [Ground Motion Models](Ground-Motion-Models)
-* [Hazard Calculations](Hazard-Calculations)
-* [Dependencies & Development](Dependencies-&-Development)
-* [API Docs](http://usgs.github.io/nshmp-haz)
-
-* [Getting Started](Getting-Started)  
+* [Building & Running](Building-&-Running)  
 * [Source Models](Source-Models)  
-   * [&nbsp;&nbsp;– Source Types](Source-Types)  
-   * [&nbsp;&nbsp;– Ground Motion Models](Ground-Motion-Models)  
-   * [&nbsp;&nbsp;– Configuration](Configuration)  
-* [Building & Running Calculations](Building-&-Running)  
+   * [Source Types](Source-Types)  
+   * [Ground Motion Models](Ground-Motion-Models)  
+   * [Configuration](Configuration)  
 * [Dependencies & Development](Dependencies-&-Development)  
 * [API Docs](http://usgs.github.io/nshmp-haz/javadoc)  

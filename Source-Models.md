@@ -53,20 +53,8 @@ One level of nested folders is permitted to facilitate logical _source groups_ a
     ...
 ```
 
-##### Configuration
 
-TODO update to JSON format - note that config settings are (or will) not likely be tied to logic tree variants.
-
-All general properties of a Hazard Model that are not region, source type, or otherwise source specific are read from `config.properties` at the root of a model directory. If no configuration file is supplied, default values are used. Current defaults are:
-
-```
-GRIDDED_SURFACE_UNIT = 1.0
-AREA_SOURCE_SCALING = SCALED_LARGE
-RUPTURE_FLOATING_MODEL = NSHM
-```
-
-See also the [examples](TODO) directory.
-
+## Next: [[Configuration]]
 
 ### Common Source Elements
 

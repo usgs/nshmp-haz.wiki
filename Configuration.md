@@ -1,28 +1,81 @@
 A `config.json` file resides at the root of every [source model](Source-Models).
 
-This file supplies model initialization and default calculation configuration data; see the [examples directory](https://github.com/pmpowers-usgs/nshmp-haz/tree/master/etc/examples), or any [USGS generated model](https://github.com/pmpowers-usgs/nshmp-model-cous-2008), for examples. THe file must consist of well-formed [JSON](http://json.org).
+This file supplies model initialization and default calculation configuration data; see the [examples directory](https://github.com/pmpowers-usgs/nshmp-haz/tree/master/etc/examples), or any [USGS generated model](https://github.com/pmpowers-usgs/nshmp-model-cous-2008), for examples. The file must consist of well-formed [JSON](http://json.org).
 
-### Model Initialization Parameters
+#### Model Initialization Parameters
 
 Parameter | Type | See
 --------- | ---- | ---
-`name`               |String  
-`surfaceSpacing`     |Double 
+`name`               |String  |
+`surfaceSpacing`     |Double  |
 `ruptureFloating`    |String  |[RuptureFloating](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/eq/fault/surface/RuptureFloating.html)
-`ruptureVariability` |Boolean
+`ruptureVariability` |Boolean |
 `pointSourceType`    |String  |[PointSourceType](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/eq/model/PointSourceType.html)
 `areaGridScaling`    |String  |[AreaSource.GridScaling](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/eq/model/AreaSource.GridScaling.html)
 
-### Calculation Configuration Parameters
+#### Calculation Configuration Parameters
 
-Parameter | Type | See |
---------- | ---- | ---
-`exceedanceModel`   |String   |[ExceedanceModel](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/ExceedanceModel.html)
-`truncationLevel`   |Double
-`imts`  |Boolean
-`defaultImls`     |String   |[PointSourceType](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/eq/model/PointSourceType.html)
-`customImls`  |Boolean
-`deagg`     |String   |[AreaSource.GridScaling](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/eq/model/AreaSource.GridScaling.html)
-`sites`    |
+Please see [[Building-&-Running]] for details on how to override a calculation configuration
 
+Parameter | Type | Default | See |
+--------- | ---- | ------- | --- |
+`exceedanceModel`   |String   | "TRUNCATION_UPPER_ONLY" |[ExceedanceModel](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/ExceedanceModel.html)
+`truncationLevel`   |Double   | 3.0
+`imts`              |String[] | ["PGA", "SAOP2", "SA1P0"]|[Imt](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/gmm/Imt.html)
+`defaultImls`       |Double[] | [0.0025, 0.0045, 0.0075, 0.0113, 0.0169, 0.0253, 0.0380, 0.0570, 0.0854, 0.128, 0.192, 0.288, 0.432, 0.649, 0.973, 1.46, 2.19, 3.28, 4.92, 7.38]
+`customImls`        |Map<String, Double[]>  | *empty* | [example model](https://github.com/pmpowers-usgs/nshmp-haz/tree/master/etc/examples)
+`deagg`             |Object   | see Notes (1) | [Deagg](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/CalcConfig.Deagg.html)
+`sites`             |Object   | see Notes (2) | [Site](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/Site.html)
 
+#### Notes
+
+(1) The "deagg" field is mapped to data container that specifies the following default values:
+``` JSON
+"deagg": {
+    "rMin": 0.0,
+    "rMax": 100.0,
+    "Δr": 10.0,
+    "mMin": 5.0,
+    "mMax": 7.0,
+    "Δm": 0.1,
+    "εMin": -3.0,
+    "εMax": 3.0,
+    "Δε": 0.5
+  }
+```
+
+(2) The "sites" field is mapped to a [Site](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/Site.html) container and can specify an array of sites:
+```JSON
+"sites": [
+    {
+    "name": "Test Site 1",
+    "location": [-111.9, 40.75],
+    "vs30": 760,
+    "vsInf": true
+    },
+    {
+    "name": "Test Site 2",
+    "location": [-111.9, 40.75],
+    "vs30": 760,
+    "vsInf": true
+    }
+  ]
+```
+or a region:
+```JSON
+  "sites": {  
+    "region": {
+      "name": "Test Map",
+      "spacing": 0.1,
+      "border": [  
+        [-111, 40],
+        [-110, 41],
+        [-109, 40]
+      ],
+      "vs30": 459,
+      "vsInf": true,
+      "z1p0": 0.48,
+      "z2p5": 1.62
+    }
+  }
+```
