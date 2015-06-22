@@ -13,9 +13,9 @@ __Note on using default MFDs:__ Default MFDs, if supported and present, must be 
 * [Cluster Sources](#cluster-sources)
 * [Fault Sources](#fault-sources)
 * [Grid Sources](#grid-sources)
-* [(Subduction) Interface Sources](#interface-sources)
-* [(Subduction) Slab Sources](#slab-sources)
-* [(Fault) System Sources](#system-sources)
+* [Interface Sources](#interface-sources)
+* [Slab Sources](#slab-sources)
+* [System Sources](#system-sources)
 
 ##### Area Sources
 
@@ -302,16 +302,17 @@ Cluster sources are composed of two or more fault sources that rupture independe
 
 ##### Slab Sources
 
-Intraslab sources are currently specified the same way as [Grid Sources](#grid-sources).
+Subdusction intraslab sources are currently specified the same way as [Grid Sources](#grid-sources).
 
 
 ##### System Sources
 
-Fault system sources require three files:
+Fault system source sets require three files:
 * `fault_sections.xml`
 * `fault_ruptures.xml`
 * `grid_sources.xml`
-that are placed together within a _source group_ folder.
+
+that are placed together within a _source group_ folder. Fault system source sets represent a single logic-tree branch or an average over a group of branches and has a gridded (or smoothed seismicity) source component that is coupled with the fault-based rates in the model.
 
 `fault_sections.xml` defines the geometry of a fault network as a set of indexed fault sections:
 ```XML
