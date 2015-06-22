@@ -307,7 +307,11 @@ Intraslab sources are currently specified the same way as [Grid Sources](#grid-s
 
 ##### System Sources
 
-Fault system sources require three files: `fault_sections.xml`, `fault_ruptures.xml`, and `grid_sources.xml` that are placed together within a _source group_ folder.
+Fault system sources require three files:
+* `fault_sections.xml`
+* `fault_ruptures.xml`
+* `grid_sources.xml`
+that are placed together within a _source group_ folder.
 
 `fault_sections.xml` defines the geometry of a fault network as a set of indexed fault sections:
 ```XML
