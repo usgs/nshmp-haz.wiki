@@ -1,8 +1,11 @@
 A `config.json` file resides at the root of every [source model](Source-Models).
 
-This file supplies model initialization and default calculation configuration data; see the [examples directory](https://github.com/pmpowers-usgs/nshmp-haz/tree/master/etc/examples), or any [USGS generated model](https://github.com/pmpowers-usgs/nshmp-model-cous-2008), for examples. The file must consist of well-formed [JSON](http://json.org).
+This file supplies model initialization and default calculation configuration parameters; see the [examples directory](https://github.com/pmpowers-usgs/nshmp-haz/tree/master/etc/examples), or any [USGS generated model](USGS-models), for examples. The file must consist of well-formed [JSON](http://json.org).
+
 
 #### Model Initialization Parameters
+
+Model initialization parameters must be supplied.
 
 Parameter | Type | See
 --------- | ---- | ---
@@ -15,7 +18,7 @@ Parameter | Type | See
 
 #### Calculation Configuration Parameters
 
-Please see [building and running](Building-&-Running) for details on how to override a calculation configuration.
+Calculation configuration paraeters are optional (i.e. defaults are used for missing values) and overridable. Please see [building and running](Building-&-Running) for details on how to override a calculation configuration.
 
 Parameter | Type | Default | See |
 --------- | ---- | ------- | --- |
@@ -29,7 +32,7 @@ Parameter | Type | Default | See |
 
 #### Notes
 
-(1) The "deagg" field is mapped to data container that specifies the following default values:
+(1) The "deagg" field is mapped to a data container that specifies the following default values:
 ``` JSON
 "deagg": {
     "rMin": 0.0,
