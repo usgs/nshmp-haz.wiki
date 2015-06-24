@@ -1,4 +1,4 @@
-** NOTE: nshmp-haz represents a new USGS earthquake hazards codebase. It is currently under review and does NOT represent an official release or product. For official release products please see the [USGS Earthquake Hazards](http://earthquake.usgs.gov/hazards/) website. **
+**NOTE: nshmp-haz represents a new USGS earthquake hazards codebase. It is currently under review and does NOT represent an official release or product. For official release products please see the [USGS Earthquake Hazards](http://earthquake.usgs.gov/hazards/) website.**
 
 **nshmp-haz** is a Java library developed by the United States Geological Survey Earthquake Hazards Program ([USGS EHP] (http://earthquake.usgs.gov)) to conduct seismic hazard analyses (SHA) in support of the National Seismic Hazard Mapping Program ([NSHMP](http://earthquake.usgs.gov/hazards/)). The primary goals of the library are:
 
@@ -14,3 +14,4 @@
    * [USGS Models](USGS-Models)
 * [Dependencies & Development](Dependencies-&-Development)  
 * [API Docs](http://usgs.github.io/nshmp-haz/javadoc)  
+* [License](/usgs/nshmp-haz/blob/master/LICENSE)
