@@ -10,13 +10,13 @@ Sources are representations of earthquakes that occur with some rate. They can b
 
 #### Source File Structure
 
-An earthquake source model, or [HazardModel](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/eq/model/HazardModel.html) ([source](/pmpowers-usgs/nshmp-haz/blob/master/src/org/opensha/eq/model/HazardModel.java)), is specified using XML files grouped in folders by _source type_. The currently supported source types are:
+An earthquake source model, or [HazardModel](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/eq/model/HazardModel.html), is specified using XML files grouped in folders by [SourceType](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/eq/model/SourceType.html). The currently supported source types are:
 
 ```
 [ Area, Cluster, Fault, Grid, Interface, Slab, System ]
 ```
 
-One level of nested folders is permitted to facilitate logical _source groups_ and the use of different ground motion models (GMMs). Source files, except those for [Fault System Sources](Source-Types#system-sources), and nested _source group_ folders may be given any name. Ground motions are computed using the models defined in the `gmm.xml` file in each source directory. If a _source group_ does not contain `gmm.xml`, one is required in the parent _source type_ folder.
+One level of nested folders is permitted to facilitate logical 'source groups' and the use of different ground motion models ([GMMs](Ground-Motion-Models) or [model initialization](Configuration) settings. Source files, except those for [Fault System Sources](Source-Types#system-sources), and nested 'source group' folders may be given any name. Ground motions are computed using the models defined in the `gmm.xml` file in each source directory. If a 'source group' does not contain `gmm.xml`, one is required in the parent 'source type' folder. See file structure example below.
 
 ##### Sample file structure:
 
