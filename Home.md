@@ -11,5 +11,6 @@
    * [Source Types](Source-Types)  
    * [Ground Motion Models](Ground-Motion-Models)  
    * [Configuration](Configuration)  
+   * [USGS Models](USGS-Models)
 * [Dependencies & Development](Dependencies-&-Development)  
 * [API Docs](http://usgs.github.io/nshmp-haz/javadoc)  
