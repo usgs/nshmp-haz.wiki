@@ -1,4 +1,4 @@
-Sources are representations of earthquakes that occur with some rate. They can be well defined faults with a specific geometry, or point sources derived from historic earthquake catalogs for which planar pseudo-fault representations are used. In either case, there may be multiple earthquake sizes associated with a given source.
+Sources are representations of earthquakes that occur with some rate. They can be well defined faults with a specific geometry, or point sources derived from historic earthquake catalogs for which planar pseudo-fault representations may be used. In either case, there may be multiple earthquake sizes associated with a given source.
 
 #### Outline
 
@@ -16,7 +16,7 @@ An earthquake source model, or [HazardModel](http://usgs.github.io/nshmp-haz/jav
 [ Area, Cluster, Fault, Grid, Interface, Slab, System ]
 ```
 
-One level of nested folders is permitted to facilitate logical _source groups_ and the use of different ground motion models (GMMs). Source files, except those for [Fault System Sources](#fault-system-sources), and nested _source group_ folders may be given any name. Ground motions are computed using the models defined in the `gmm.xml` file in each source directory. If a _source group_ does not contain `gmm.xml`, one is required in the parent _source type_ folder.
+One level of nested folders is permitted to facilitate logical _source groups_ and the use of different ground motion models (GMMs). Source files, except those for [Fault System Sources](Source-Types#system-sources), and nested _source group_ folders may be given any name. Ground motions are computed using the models defined in the `gmm.xml` file in each source directory. If a _source group_ does not contain `gmm.xml`, one is required in the parent _source type_ folder.
 
 ##### Sample file structure:
 
