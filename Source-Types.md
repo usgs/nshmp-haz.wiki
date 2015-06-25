@@ -164,7 +164,7 @@ Cluster sources are composed of two or more fault sources that rupture independe
         <IncrementalMfd type="GR" a="1.0e-2" dMag="0.1" mMax="7.4" />
         
         <!-- Then geometry ... -->
-        <Geometry dip="45.0" rake="0.0" width="14.0">
+        <Geometry depth="1.0" dip="45.0" rake="0.0" width="14.0">
             
             <!-- Trace must follow right-hand rule. -->
             <!-- Individual locations specified by whitespace separated
@@ -282,8 +282,11 @@ Cluster sources are composed of two or more fault sources that rupture independe
                 ...
             </Trace>
 
-            <!-- Subduction sources require a lower trace to be defined,
-                 also following the right-hand-rule. -->
+            <!-- (optional) Subduction sources may specify a lower trace,
+                 also following the right-hand-rule. If a lower trace
+                 is NOT defined, the parent geometry element must include
+                 'depth', 'dip', and 'width' attributes in the same manner
+                 as a fault source. -->
             <LowerTrace>
                 -124.5,41.0,0.0
                 -124.4,44.0,0.0
