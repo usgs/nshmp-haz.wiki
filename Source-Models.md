@@ -56,35 +56,36 @@ One level of nested folders is permitted to facilitate logical 'source groups' a
 XML examples:
 ```XML
 <!-- Single magnitude MFD
-        - Used to represent the rupture of a specific size event on a
-          fault; historically this may have been referred to as a
-          'characteristic' rupture.
+        - Used to represent the rupture of a specific size event
+          on a fault; historically this may have been referred to
+          as a 'characteristic' rupture.
         - Can float on or fill source. -->
-<IncrementalMfd type="SINGLE"
-    a="1.0" floats="[true | false]" m="6.5" weight="0.25" />
+<IncrementalMfd type="SINGLE" weight="0.25" id="NAME"
+    rate="1.0" floats="[true | false]" m="6.5" />
 
 <!-- Gutenberg-Richter MFD
-        - Used to represent a range of evenly discretized magnitude events
-          with systematically varying rates.
-        - Always floats when used for a fault source; never floats for grid
-          sources.
+        - Used to represent a range of evenly discretized magnitude
+          events with systematically varying rates.
+        - Always floats when used for a fault source; never floats
+          for grid sources.
         - 'a' is the incremental log10(number of M=0 events). -->
-<IncrementalMfd type="GR"
-    a="1.0" b="1.0" dMag="0.1" mMin="5.0" mMax="7.0" weight="0.25" />
+<IncrementalMfd type="GR" weight="0.25" id="NAME"
+    a="1.0" b="1.0" dMag="0.1" mMin="5.0" mMax="7.0" />
 
 <!-- Tapered Gutenberg-Richter MFD
-        - Same as Gutenberg-Richter, above, but with an exponential taper
-          applied to the cumulative number of events with seismic moment
-          greater than M.
+        - Same as Gutenberg-Richter, above, but with an exponential
+          taper applied to the cumulative number of events with
+          seismic moment greater than M.
         - Only used for grid sources. -->
-<IncrementalMfd type="GR_TAPER"
-    a="1.0" b="1.0" dMag="0.1" mCut="6.5" mMin="5.0" mMax="7.0" weight="0.25" />
+<IncrementalMfd type="GR_TAPER" weight="0.25" id="NAME"
+    a="1.0" b="1.0" dMag="0.1" mCut="6.5" mMin="5.0" mMax="7.0" />
 
 <!-- Incremental MFD
-        - General purpose MFD that consists of varying magnitudes and rates. -->
-<IncrementalMfd type="INCR" 
+        - General purpose MFD that consists of varying magnitudes
+          and rates. -->
+<IncrementalMfd type="INCR" weight="0.25" id="NAME"
     mags="[5.05, 5.15, ...]" rates="[1.0e-2, 0.9e-2, ...]" 
-    floats="[true | false]"  weight="0.25" />
+    floats="[true | false]" />
 ```
 
 ##### Rupture Scaling Relations
@@ -92,12 +93,6 @@ XML examples:
 Fault-based sources commonly require a model that describes the geometry of partial (or floating) ruptures. Likewise, grid sources require a model of fault-length or -area when building pseudo-faults or performing point source distance corrections that consider magnitude-dependent rupture sizes with unkown strike. Such models are composed of published magnitude-length or -area relations and restrictions on aspect-ratio and/or maximum rupture width that are independent of the published model.
 
 See the [API Docs](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/eq/fault/surface/RuptureScaling.html) for details on specific model combinations and implementations. A rupture scaling model is always sepcified as an attribute of `<SourceProperties />`; see examples below.
-
-##### Rupture Floating Models
-
-TODO this is a configuration element; relocate
-
-A rupture floating model manages how partial ruptures are floated across a fault source surface. See the [API Docs](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/eq/fault/surface/RuptureFloating.html) for details on specific models. A rupture floating model is currently applied as a model [configuration](#configuration) property.
 
 #### Next: [Source Type Files](Source-Types)
 

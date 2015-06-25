@@ -1,6 +1,6 @@
 A `config.json` file resides at the root of every [source model](Source-Models).
 
-This file supplies model initialization and default calculation configuration parameters; see the [examples directory](https://github.com/pmpowers-usgs/nshmp-haz/tree/master/etc/examples), or any [USGS generated model](USGS-models), for examples. The file must consist of well-formed [JSON](http://json.org).
+This file supplies model initialization and default calculation configuration parameters; see the [examples directory](https://github.com/pmpowers-usgs/nshmp-haz/tree/master/etc/examples), or any [USGS generated model](USGS-models), for examples. The file must consist of well-formed [JSON](http://json.org). [Why JSON?](#why-use-json)
 
 
 #### Model Initialization Parameters
@@ -83,4 +83,12 @@ or a region:
   }
 ```
 A "border" element must specify at least two [lon, lat] coordinates. In the case of 2 coordinates, the coordinates are used as the corners of a rectangular lon-lat region. In the case of 3 or more coordinates, the coordinates are used to define the border of a polygonal region.
+
+#### Why Use JSON?
+Whereas sources are defined using XML, configuration files use JSON. Although one or the other formats could be used exclusively, each has unique characteristics and benefits. For instance, for long files, XML is somewhat more readable than JSON. It also permits comments inline, whereas JSON does not. Java  has a built in support for writing highly performant XML parsers, and as there is not a 1:1 relationship between source model XML and resultant Java objects in nshmp-haz, it is a bit easier to work with. XML also permits a formal structure to be imposed, and although XML schema are not presently used, they may be in the future.
+
+JSON, on the other hand, is a very simple data exchange format designed with the web in mind. The values that govern calculation settings are most likely to be exposed via web services and the job of exchanging such data is much more straightforward using a format that maps natively to Javascript objects.
+
+
+
 
