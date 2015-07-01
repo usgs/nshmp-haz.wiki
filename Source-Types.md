@@ -213,22 +213,25 @@ Cluster sources are composed of two or more fault sources that rupture independe
 
         <!-- Grid sources require attitional information about the 
              distribution of focal mechanisms and depths to use:
-               - 'depthMap' is a ';' separated list cutoff magnitudes
+               - 'magDepthMap' is a ';' separated list cutoff magnitudes
                  mapped to depths and associated weights. In the example
                  below events of M<6.5 are located at a depth of 5 km,
                  with a full weight of 1. The [depth:weight] mapping may
                  contain multiple, ',' separated values, e.g.
                  [6.5::[5.0:0.8,1.0:0.2], ...].
-               - 'mechMap' is a ',' separated list of focal mechanism
-                 identifiers and associated wieghts.
-               - In both maps, weights must sum to 1.
+               - 'maxDepth' constrains the maximum depth of any finite
+                 point source representations.
+               - 'focalMechMap' is a ',' separated list of focal
+                 mechanism identifiers and associated wieghts.
+               - In both maps above, weights must sum to 1.
                - Use 'NaN' for unknown strike. Note that if a strike
                  value is defined, sources will be implementated as
                  FIXED_STRIKE and any configuration settings will be
                  ignored. -->
         <SourceProperties 
-            depthMap="[6.5::[5.0:1.0]; 10.0::[1.0:1.0]]"
-            mechsMap="[STRIKE_SLIP:0.5,NORMAL:0.0,REVERSE:0.5]"
+            magDepthMap="[6.5::[5.0:1.0]; 10.0::[1.0:1.0]]"
+            maxDepth="14.0"
+            focalMechMap="[STRIKE_SLIP:0.5,NORMAL:0.0,REVERSE:0.5]"
             ruptureScaling="NSHM_POINT_WC94_LENGTH"
             strike="120.0" />
 

@@ -2,8 +2,6 @@ Ground motion models (GMMs) forecast the range of ground motions that may be obs
 
 ### Ground Motion Model File Structure
 
-TODO hide dual-distance support
-
 ```XML
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <GroundMotionModels>
@@ -12,14 +10,13 @@ TODO hide dual-distance support
     <Model name="CB_08" weight="0.3333"/>
     <Model name="CY_08" weight="0.3334"/>
   </ModelSet>
-  <ModelSet maxDistance="300.0">
-    <Model name="BA_08" weight="0.5"/>
-    <Model name="CB_08" weight="0.5"/>
-  </ModelSet>
 </GroundMotionModels>
 ```
-### Matlab Access
-One convenient way to access the models outside this platform is via Matlab. A [sample script](/pmpowers-usgs/nshmp-haz/blob/master/etc/matlab/gmmExample.m) contains all the necessary instruction to get started.
+Ground motion model files also provide limited support for additional epistemic uncertainty on ground motion ([example]()) and will likley support uncertainty on ground motion with the anticipated implementation of [NGA-East](http://peer.berkeley.edu/ngaeast/). The format for these uncertainty models is subject to change at any point in the future.
+
+A second distance cutoff is also supported ([example]()). The models specified at the greater distance must be a subset of the near-distance models, but may have different weights. This feature may be removed in future updates.
+
+The weights in any set of ground motion models need not sum to 1.0, but this may be enforced in the future.
 
 #### Next: [Configuration Files](Configuration)
 
