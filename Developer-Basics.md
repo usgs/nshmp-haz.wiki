@@ -7,13 +7,14 @@ The instructions below provide basic, non-comprehensive, guidance on how to set 
 * Git repositories may be created locally and pushed to Github for sharing, or they may be created on GitHub and pulled down to your local system for editing.
 
 #### Install Java 7
-Download and install the [Java 7 JDK](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html) (or higher) for your system. If you plan to build and run nshmp-haz from the command line, set a JAVA_HOME environment variable to point to the JDK directory. For instance, on OS X, this is usually something like:
-```bash
-/Library/Java/JavaVirtualMachines/jdk1.7.0_45.jdk/Contents/Home
-```
-and can be permanently set by adding:
+Download and install the [Java 7 JDK](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html) (or higher) for your system.
+
+If you plan to build and run nshmp-haz from the command line, also install [Apache Ant](http://ant.apache.org/manual/install.html) and set the JAVA_HOME, ANT_HOME, and PATH environment variables. For instance, on OS X, you might add the following:
 ```bash
 export JAVA_HOME="$(/usr/libexec/java_home -v 1.7)"
+export ANT_HOME=/usr/local/apache-ant-1.9.6
+export PATH=$PATH:$ANT_HOME/bin
+
 ```
 to one's `.bash_profile`.
 
