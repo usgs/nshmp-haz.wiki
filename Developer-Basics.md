@@ -9,14 +9,13 @@ The instructions below provide basic, non-comprehensive, guidance on how to set 
 #### Install Java 7
 Download and install the [Java 7 JDK](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html) (or higher) for your system.
 
-If you plan to build and run nshmp-haz from the command line, also install [Apache Ant](http://ant.apache.org/manual/install.html) and set the JAVA_HOME, ANT_HOME, and PATH environment variables. For instance, on OS X, you might add the following:
+If you plan to build and run nshmp-haz from the command line, also install [Apache Ant](http://ant.apache.org/manual/install.html) and set the JAVA_HOME, ANT_HOME, and PATH environment variables. For instance, on OS X, one might add the following to `.bash_profile`:
 ```bash
 export JAVA_HOME="$(/usr/libexec/java_home -v 1.7)"
 export ANT_HOME=/usr/local/apache-ant-1.9.6
 export PATH=$PATH:$ANT_HOME/bin
 
 ```
-to one's `.bash_profile`.
 
 #### Set Up Git
 Follow the instructions on [GitHub](https://help.github.com/articles/set-up-git). If on Windows or Mac, it may be easier to use the 'GitHub for Win/Mac' installer. This installs the components your system requires along with a helpful desktop application for managing communication between local repositories and GitHub. Launch the application and perform any configuration steps, using your GitHub username and email address.
@@ -46,4 +45,3 @@ The command line version of Git is also very convenient. Getting the project is 
 ```
 git clone https://github.com/pmpowers-usgs/nshmp-haz.git
 ```
-If you want to forego using Eclipse, an [example script](/pmpowers-usgs/nshmp-haz/blob/master/etc/compile.sh) details how to compile the Java source.
