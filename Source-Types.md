@@ -130,15 +130,16 @@ Cluster sources are composed of two or more fault sources that rupture independe
             ...
         </DefaultMfds>
 
-        <!-- (optional) The magnitude uncertainty model that will be
+        <!-- (optional) A magnitude uncertainty model that will be
              applied to every source:
-               - The model is only ever applied to SINGLE and GR MFDs.
-               - <Epistemic/> varies mMax and scales the rates by the
-                 supplied weights.
+               - <Epistemic/> varies mMax and scales variant rates by
+                 the supplied weights; it is only ever applied to SINGLE
+                 and GR MFDs.
                - 'cutoff' is magnitude below which uncertainty will be
                  disabled.
                - <Aleatory/> applies a (possibly moment-balanced) ±2σ
-                 Gaussian distribution to mMax.
+                 Gaussian distribution to mMax; it is only ever applied
+                 to SINGLE MFDs (possibly in conjunction with epistemic).
                - 'count' is the number of magnitude bins spanned by
                  the distribution.
                - <Aleatory/> or '<Epistemic/>', or the entire block
