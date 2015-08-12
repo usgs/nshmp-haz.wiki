@@ -15,7 +15,7 @@ and can be permanently set by adding:
 ```bash
 export JAVA_HOME="$(/usr/libexec/java_home -v 1.7)"
 ```
-to ones `.bash_profile`.
+to one's `.bash_profile`.
 
 #### Set Up Git
 Follow the instructions on [GitHub](https://help.github.com/articles/set-up-git). If on Windows or Mac, it may be easier to use the 'GitHub for Win/Mac' installer. This installs the components your system requires along with a helpful desktop application for managing communication between local repositories and GitHub. Launch the application and perform any configuration steps, using your GitHub username and email address.

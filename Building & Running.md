@@ -2,10 +2,10 @@ To build and run nshmp-haz programs, clone the repository:
 ```bash
 git clone https://github.com/pmpowers-usgs/nshmp-haz.git
 ```
-and follow the instructions below. The repository is configured as an [Eclipse](http://www.eclipse.org/) project. For basic guidance on Java, Git, GitHub, and Eclipse, see [this page](Developer-Basics).
+and follow the instructions below. The repository is configured as an [Eclipse](http://www.eclipse.org/) project but may also be built and run from the command line. For basic guidance on Java, Git, GitHub, and Eclipse, see [this page](Developer-Basics).
 
 #### Building
-The following assumes that a Java 7 JDK (or higher) has been installed and the JAVA_HOME environment variable has been set. [Huh?](Developer-Basics)
+The following assumes that a Java 7 JDK (or higher) has been installed and the JAVA_HOME, ANT_HOME, and PATH environment variables have been set. [Huh?](Developer-Basics)
 
 To build nshmp-haz, navigate to the root of the repository and issue the following command:
 
