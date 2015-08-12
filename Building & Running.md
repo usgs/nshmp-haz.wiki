@@ -7,7 +7,7 @@ and follow the instructions below. The repository is configured as an [Eclipse](
 #### Building
 The following assumes that a Java 7 JDK (or higher) has been installed and the JAVA_HOME, ANT_HOME, and PATH environment variables have been set. [Huh?](Developer-Basics)
 
-To build nshmp-haz, navigate to the root of the repository and issue the following command: `ant` (this automatically reads `build.xml`).
+To build nshmp-haz, navigate to the root of the repository and issue the following command: `ant`, which automatically reads the `build.xml` file.
 
 This creates a single `dist/nshmp-haz.jar` with no dependencies for use in hazard calculations.
 
