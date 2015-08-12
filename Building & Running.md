@@ -1,6 +1,6 @@
 To build and run nshmp-haz programs, clone the repository:
 ```bash
-git clone https://github.com/pmpowers-usgs/nshmp-haz.git
+git clone https://github.com/usgs/nshmp-haz.git
 ```
 and follow the instructions below. The repository is configured as an [Eclipse](http://www.eclipse.org/) project but may also be built and run from the command line. For basic guidance on Java, Git, GitHub, and Eclipse, see [this page](Developer-Basics).
 
@@ -25,7 +25,7 @@ Alternatively, the path to a configuration file may also be supplied. It can be 
 For long lists of sites, it may be easier to supply a third argument: the path to a comma-delimited file of site data. See the [examples](/usgs/nshmp-haz/tree/master/etc/examples) directory for more details.
 
 #### Matlab Access
-One convenient way to access the models outside this platform is via Matlab. A [sample script](/pmpowers-usgs/nshmp-haz/blob/master/etc/matlab/gmmExample.m) contains all the necessary instruction to get started.
+One convenient way to access the models outside this platform is via Matlab. A [sample script](/usgs/nshmp-haz/blob/master/etc/matlab/gmmExample.m) contains all the necessary instruction to get started.
 
 
 

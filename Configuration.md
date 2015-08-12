@@ -1,6 +1,6 @@
 A `config.json` file resides at the root of every [source model](Source-Models).
 
-This file supplies model initialization and default calculation configuration parameters; see the [examples directory](https://github.com/pmpowers-usgs/nshmp-haz/tree/master/etc/examples), or any [USGS generated model](USGS-models), for examples. The file must consist of well-formed [JSON](http://json.org). [Why JSON?](#why-use-json)
+This file supplies model initialization and default calculation configuration parameters; see the [examples directory](/usgs/nshmp-haz/tree/master/etc/examples), or any [USGS generated model](USGS-models), for examples. The file must consist of well-formed [JSON](http://json.org). [Why JSON?](#why-use-json)
 
 
 #### Model Initialization Parameters
@@ -26,7 +26,7 @@ Parameter | Type | Default | See |
 `truncationLevel`   |Double   | 3.0
 `imts`              |String[] | ["PGA", "SAOP2", "SA1P0"]|[Imt](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/gmm/Imt.html)
 `defaultImls`       |Double[] | [0.0025, 0.0045, 0.0075, 0.0113, 0.0169, 0.0253, 0.0380, 0.0570, 0.0854, 0.128, 0.192, 0.288, 0.432, 0.649, 0.973, 1.46, 2.19, 3.28, 4.92, 7.38]
-`customImls`        |Map<String, Double[]>  | *empty* | [example model](https://github.com/pmpowers-usgs/nshmp-haz/tree/master/etc/examples)
+`customImls`        |Map<String, Double[]>  | *empty* | [example model](/usgs/nshmp-haz/tree/master/etc/examples)
 `deagg`             |Object   | see Notes (1) | [Deagg](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/CalcConfig.Deagg.html)
 `sites`             |Object   | see Notes (2) | [Site](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/Site.html)
 

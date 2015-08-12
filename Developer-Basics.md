@@ -26,7 +26,7 @@ Eclipse is code development application, or integrated development environment (
 The nshmp-haz repository is configured as an [Eclipse](http://www.eclipse.org/) project. If you are interested in developing or contributing to nshmp-haz, install the [Eclipse IDE for Java developers](https://www.eclipse.org/downloads/). If you plan on developing and testing web-applications, install the [Eclipse IDE for Java EE developers](https://www.eclipse.org/downloads/) instead.
 
 #### Use Eclipse to Check Out a Project 
-* Copy this url: [https://github.com/pmpowers-usgs/nshmp-haz/](https://github.com/pmpowers-usgs/nshmp-haz/).
+* Copy this url: [https://github.com/usgs/nshmp-haz/](https://github.com/usgs/nshmp-haz/).
 * In Eclipse, select `Window > Open Perspective > Other... > Git`.
 * In Eclipse, right-click in the `Git Repositories` tab and `Paste repository path...`.
 * Next. Next. Make sure the destination on your system is to your liking. Finish
@@ -39,9 +39,9 @@ There are many ways to view and interact with code in Eclipse. The `Java Perspec
 For an alternate view of the project repository (a view that might be more helpful for non-Java projects), launch the GitHub application and `File > Add a local repository`.
 
 #### Other Ways to Check Out a Project
-The approach above is but one of a myriad of ways to get a project. One can also navigate to [nshmp-haz](https://github.com/pmpowers-usgs/nshmp-haz/) and select `Clone in Desktop` (right side). This will trigger a download via your local GitHub application. The project could then be added to Eclipse by copying the local path of the repository and pasting as in the previous example.
+The approach above is but one of a myriad of ways to get a project. One can also navigate to [nshmp-haz](https://github.com/usgs/nshmp-haz/) and select `Clone in Desktop` (right side). This will trigger a download via your local GitHub application. The project could then be added to Eclipse by copying the local path of the repository and pasting as in the previous example.
 
 The command line version of Git is also very convenient. Getting the project is as easy as:
 ```
-git clone https://github.com/pmpowers-usgs/nshmp-haz.git
+git clone https://github.com/usgs/nshmp-haz.git
 ```
