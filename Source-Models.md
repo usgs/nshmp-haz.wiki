@@ -59,7 +59,7 @@ XML examples:
         - Used to represent the rupture of a specific size event
           on a fault; historically this may have been referred to
           as a 'characteristic' rupture.
-        - Can float on or fill source. -->
+        - Can float over or fill source. -->
 <IncrementalMfd type="SINGLE" weight="0.25" id="NAME"
     rate="1.0" floats="[true | false]" m="6.5" />
 
@@ -82,7 +82,8 @@ XML examples:
 
 <!-- Incremental MFD
         - General purpose MFD that consists of varying magnitudes
-          and rates. -->
+          and rates.
+        - Can float over or fill source. -->
 <IncrementalMfd type="INCR" weight="0.25" id="NAME"
     mags="[5.05, 5.15, ...]" rates="[1.0e-2, 0.9e-2, ...]" 
     floats="[true | false]" />

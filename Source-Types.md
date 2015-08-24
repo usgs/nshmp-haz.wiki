@@ -200,9 +200,6 @@ Cluster sources are composed of two or more fault sources that rupture independe
         <!-- (optional) The reference MFDs to use; although optional,
              using reference MFDs greatly reduces grid source file
              sizes. -->
-        <!-- (optional) The reference MFDs to use; although optional,
-             using reference MFDs greatly reduces grid source file
-             sizes. -->
         <DefaultMfds>
             <IncrementalMfd type="GR" weight="1.0" id="name"
                 a="0.0" b="0.8" dMag="0.1" mMax="7.0" mMin="5.0" />
