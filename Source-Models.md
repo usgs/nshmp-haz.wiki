@@ -23,20 +23,24 @@ One level of nested folders is permitted to facilitate logical 'source groups' a
 ```
 ModelDirectory/
   ├─ config.json
-  ├─ Fault/                         <---------- source type
+  ├─ Fault/                           <─── source type
   │    ├─ faultSources1.xml
   │    ├─ faultSources2.xml
   │    ├─ ...
   │    ├─ gmm.xml
-  │    └─ FaultGroup/                <--------- source group
+  │    │
+  │    └─ FaultGroup/                 <─── source group
   │         ├─ otherFaultSources.xml
   │         └─ gmm.xml
+  │
   ├─ Grid/
   │    ├─ gridSources.xml
   │    ├─ ...
-  │    ├─ gmm.xml                    <-- uses parent GMMs --
-  │    ├─ GridGroup1/                                      |
-  │    │    └─ otherGridSources.xml                    ------
+  │    ├─ gmm.xml                     <─── uses parent GMMs ─┐
+  │    │                                                     │
+  │    ├─ GridGroup1/                                        │
+  │    │    └─ otherGridSources.xml                ──────────┘
+  │    │
   │    └─ GridGroup2/
   │         ├─ otherGridSources.xml
   │         └─ gmm.xml
