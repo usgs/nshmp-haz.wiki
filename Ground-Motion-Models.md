@@ -6,9 +6,9 @@ Ground motion models (GMMs) forecast the range of ground motions that may be obs
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <GroundMotionModels>
   <ModelSet maxDistance="150.0">
-    <Model name="BA_08" weight="0.3333"/>
-    <Model name="CB_08" weight="0.3333"/>
-    <Model name="CY_08" weight="0.3334"/>
+    <Model id="BA_08" weight="0.3333"/>
+    <Model id="CB_08" weight="0.3333"/>
+    <Model id="CY_08" weight="0.3334"/>
   </ModelSet>
 </GroundMotionModels>
 ```
