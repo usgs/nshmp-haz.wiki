@@ -25,7 +25,7 @@ Alternatively, the path to a configuration file may also be supplied. It can be 
 For long lists of sites, it may be easier to supply a third argument: the path to a comma-delimited file of site data. See the [examples](/usgs/nshmp-haz/tree/master/etc/examples) directory for more details.
 
 #### Matlab Access
-One convenient way to access the models outside this platform is via Matlab. A [sample script](/usgs/nshmp-haz/blob/master/etc/matlab/gmmExample.m) contains all the necessary instruction to get started.
+Another convenient way to use the nshmp-haz library is via Matlab. A [sample script](/usgs/nshmp-haz/blob/master/etc/matlab/) contains all the necessary instruction to get started.
 
 
 
