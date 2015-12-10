@@ -13,5 +13,6 @@
    * [Configuration](Configuration)  
    * [USGS Models](USGS-Models)
 * [Dependencies & Development](Dependencies-&-Development)  
+* [Functional PSHA](Functional-PSHA)  
 * [API Docs](http://usgs.github.io/nshmp-haz/javadoc)  
 * [License](/usgs/nshmp-haz/blob/master/LICENSE)
