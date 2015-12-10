@@ -74,10 +74,10 @@ foreach IMT {
 
 Break the traditional PSHA formulation down into discrete steps and preserve the data associated with each step:
 
-*  **[1]** Source & Site parameterization
-*  **[2]** Ground motion calculation (mean and standard deviation only)
-*  **[3]** Exceedance curve calculation (per source)
-*  **[4]** Recombine
+* **[1]** Source & Site parameterization
+* **[2]** Ground motion calculation (mean and standard deviation only)
+* **[3]** Exceedance curve calculation (per source)
+* **[4]** Recombine
 
 Whereas the traditional pipeline looks something like this:
 ![PSHA linear pipeline](http://usgs.github.io/nshmp-haz/media/psha-linear.png)
@@ -85,9 +85,9 @@ Whereas the traditional pipeline looks something like this:
 The functional pipeline can be processed stepwise:
 ![PSHA functional pipeline](http://usgs.github.io/nshmp-haz/media/psha-functional.png)
 
-*Need a deagreggation?* Revisit and parse the results of steps 1 and 2
+**Need a deagreggation?** Revisit and parse the results of steps 1 and 2
 
-*Need a response spectra?* Spawn more calculations, one for each IMT, at step 2.
+**Need a response spectra?** Spawn more calculations, one for each IMT, at step 2.
 
 #### Benefits:
 * It’s possible to build a single calculation pipeline that will handle a standard hazard curve calculation and all of its extensions without repetition.
