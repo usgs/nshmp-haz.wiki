@@ -4,7 +4,7 @@ Probabilistic seismic hazard analysis (PSHA; Cornell, 1968) is elegant in its re
 
 #### Traditional PSHA formulation (after Baker, 2013):
 
-![PSHA formula](http://usgs.github.io/nshmp-haz/media/psha.png)
+![PSHA formula](http://usgs.github.io/nshmp-haz/media/psha-formula.png)
 
 Briefly, the rate, *λ*, of exceeding an intensity measure, *IM*, level may be computed as a summation of the rate of exceeding such a level for all relevant earthquake sources (discretized in magnitude, *M*, and distance, *R*). This formulation relies on models of ground motion that give the probability that an intensity measure level of interest will be exceeded conditioned on the occurrence of a particular earthquake. Such models are commonly referred to as:
 
@@ -57,6 +57,47 @@ foreach IMT {
 }
 ```
 * Support for secondary analyses, such as deaggregation is supplied by a separate code or codes and can require repeating many of the steps performed to generate an initial hazard curve.
+
+#### What about scaleability, maintenance, and performance?
+
+* Although scaleability can be addressed for secondary products, such as maps, by distributing individual site calculations over multiple processors and threads, it is often difficult to leverage multi-core systems for individual site calculations. This hampers one’s a ability to leverage multi-core systems in the face of ever more complex source and ground motion models and their respective logic trees. 
+* A linear pipeline complicates testing, requiring end to end tests rather than tests of discrete calculations.
+* Multiple codes repeating identical tasks invite error and complicate maintenance by multiple individuals.
+
+#### Enter functional programming…
+
+* http://en.wikipedia.org/wiki/Functional_programming
+* Functional programming languages have been around for some time (e.g. Haskell, Lisp, R), and fundamental aspects of functional programming/design are common in many languages. For example, a cornerstone of the functional paradigm is the anonymous (or lambda) function; in Matlab, one may write [sqr = @(x) x.^2;].
+* In Matlab, one may pass function ‘handles’ (references) to other functions as arguments. This is also possible in Javascript, where such handles serve as callbacks. Given the rise in popularity of the functional style, Java 8 recently added constructs in the form of the function and streaming APIs, and libraries exists for other languages.
+
+#### How do PSHA and related calculations leverage such an approach?
+
+Break the traditional PSHA formulation down into discrete steps and preserve the data associated with each step:
+
+*  **[1]** Source & Site parameterization
+*  **[2]** Ground motion calculation (mean and standard deviation only)
+*  **[3]** Exceedance curve calculation (per source)
+*  **[4]** Recombine
+
+Whereas the traditional pipeline looks something like this:
+![PSHA linear pipeline](http://usgs.github.io/nshmp-haz/media/psha-linear.png)
+
+The functional pipeline can be processed stepwise:
+![PSHA functional pipeline](http://usgs.github.io/nshmp-haz/media/psha-functional.png)
+
+*Need a deagreggation?* Revisit and parse the results of steps 1 and 2
+
+*Need a response spectra?* Spawn more calculations, one for each IMT, at step 2.
+
+#### Benefits:
+* It’s possible to build a single calculation pipeline that will handle a standard hazard curve calculation and all of its extensions without repetition.
+* Pipeline performance scales with available hardware.
+* No redundant code.
+* Can add or remove transforms or data at any point in the pipeline, or build new pipelines without adversely affecting existing code.
+
+#### Drawbacks:
+* Greater memory requirements.
+* Additional (processor) work to manage the flow of calculation steps.
 
 
 #### References
