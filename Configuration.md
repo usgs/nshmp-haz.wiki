@@ -1,6 +1,6 @@
 A `config.json` file resides at the root of every [source model](Source-Models).
 
-This file supplies model initialization and default calculation configuration parameters; see the [examples directory](/usgs/nshmp-haz/tree/master/etc/examples), or any [USGS generated model](USGS-models), for examples. The file must consist of well-formed [JSON](http://json.org). [Why JSON?](#why-use-json)
+This file supplies model initialization and default calculation configuration parameters; see the [examples](/usgs/nshmp-haz/tree/master/etc/examples) directory, or any [USGS model](USGS-models), for examples. The file must consist of well-formed [JSON](http://json.org). [Why JSON?](#why-use-json)
 
 
 #### Model Initialization Parameters
