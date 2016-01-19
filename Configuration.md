@@ -27,12 +27,18 @@ Parameter | Type | Default | See |
 `imts`              |String[] | ["PGA", "SAOP2", "SA1P0"]|[Imt](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/gmm/Imt.html)
 `defaultImls`       |Double[] | [0.0025, 0.0045, 0.0075, 0.0113, 0.0169, 0.0253, 0.0380, 0.0570, 0.0854, 0.128, 0.192, 0.288, 0.432, 0.649, 0.973, 1.46, 2.19, 3.28, 4.92, 7.38]
 `customImls`        |Map<String, Double[]>  | *empty* | [example model](/usgs/nshmp-haz/tree/master/etc/examples)
-`deagg`             |Object   | see Notes (1) | [Deagg](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/CalcConfig.Deagg.html)
-`sites`             |Object   | see Notes (2) | [Site](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/Site.html)
+`optimizeGrids`     |Boolean  | see Notes (1)
+`gmmUncertainty`    |Boolean  | see Notes (2)
+`deagg`             |Object   | see Notes (3) | [Deagg](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/CalcConfig.Deagg.html)
+`sites`             |Object   | see Notes (4) | [Site](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/Site.html)
 
 #### Notes
 
-(1) The "deagg" field is mapped to a data container that specifies the following default values:
+(1) Grid optimizations are currently implemented for any non-fixed strike grid source. For any site, rates across all azimuths are aggregated in tables of distance and magnitude. 
+
+(2) If values for additional epistemic uncertainty on ground motion have been defined, this value dis/enable this feature.
+
+(3) The "deagg" field is mapped to a data container that specifies the following default values:
 ``` JSON
 "deagg": {
     "rMin": 0.0,
@@ -47,7 +53,7 @@ Parameter | Type | Default | See |
   }
 ```
 
-(2) The "sites" field is mapped to a [Site](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/Site.html) container and can specify an array of sites:
+(4) The "sites" field is mapped to a [Site](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/Site.html) container and can specify an array of sites:
 ```JSON
 "sites": [
     {
