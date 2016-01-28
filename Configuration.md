@@ -5,7 +5,7 @@ This file supplies model initialization and default calculation configuration pa
 
 ### Model Initialization Parameters
 
-Model initialization parameters must be supplied.
+Model initialization parameters *must* be supplied.
 
 Parameter | Type | See
 --------- | ---- | ---
@@ -96,6 +96,8 @@ A "border" element must specify at least two [lon, lat] coordinates. In the case
 Whereas sources are defined using XML, configuration files use JSON. Although one or the other formats could be used exclusively, each has unique characteristics and benefits. For instance, for long files, XML is somewhat more readable than JSON. It also permits comments inline, whereas JSON does not. Java  has a built in support for writing highly performant XML parsers, and as there is not a 1:1 relationship between source model XML and resultant Java objects in nshmp-haz, it is a bit easier to work with. XML also permits a formal structure to be imposed, and although XML schema are not presently used, they may be in the future.
 
 JSON, on the other hand, is a very simple data exchange format designed with the web in mind. The values that govern calculation settings are most likely to be exposed via web services and the job of exchanging such data is much more straightforward using a format that maps natively to Javascript objects.
+
+### Next: [USGS Models](USGS-Models)
 
 
 
