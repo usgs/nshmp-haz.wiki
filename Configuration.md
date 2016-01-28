@@ -3,7 +3,7 @@ A `config.json` file resides at the root of every [source model](Source-Models).
 This file supplies model initialization and default calculation configuration parameters; see the [examples](/usgs/nshmp-haz/tree/master/etc/examples) directory, or any [USGS model](USGS-models), for examples. The file must consist of well-formed [JSON](http://json.org). [Why JSON?](#why-use-json)
 
 
-#### Model Initialization Parameters
+### Model Initialization Parameters
 
 Model initialization parameters must be supplied.
 
@@ -16,7 +16,7 @@ Parameter | Type | See
 `pointSourceType`    |String  |[PointSourceType](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/eq/model/PointSourceType.html)
 `areaGridScaling`    |String  |[AreaSource.GridScaling](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/eq/model/AreaSource.GridScaling.html)
 
-#### Calculation Configuration Parameters
+### Calculation Configuration Parameters
 
 Calculation configuration paraeters are optional (i.e. defaults are used for missing values) and overridable. Please see [building and running](Building-&-Running) for details on how to override a calculation configuration.
 
@@ -32,11 +32,15 @@ Parameter | Type | Default | See |
 `deagg`             |Object   | see Notes (3) | [Deagg](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/CalcConfig.Deagg.html)
 `sites`             |Object   | see Notes (4) | [Site](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/Site.html)
 
-#### Notes
+### Notes
+***
 
-(1) Grid optimizations are currently implemented for any non-fixed strike grid source. For any site, rates across all azimuths are aggregated in tables of distance and magnitude. 
 
-(2) If values for additional epistemic uncertainty on ground motion have been defined, this value dis/enable this feature.
+##### (1) :one: optimizeGrids
+Grid optimizations are currently implemented for any non-fixed strike grid source. For any site, rates across all azimuths are aggregated in tables of distance and magnitude. 
+
+##### (2) :two: gmmUncertainty
+If values for additional epistemic uncertainty on ground motion have been defined, this value dis/enable this feature.
 
 (3) The "deagg" field is mapped to a data container that specifies the following default values:
 ``` JSON

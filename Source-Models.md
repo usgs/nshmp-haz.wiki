@@ -1,6 +1,6 @@
 Sources are representations of earthquakes that occur with some rate. They can be well defined faults with a specific geometry, or point sources derived from historic earthquake catalogs for which planar pseudo-fault representations may be used. In either case, there may be multiple earthquake sizes associated with a given source.
 
-#### Outline
+### Outline
 
 * [Source File Structure](#source-file-structure)
     - [Sample file structure](#sample-file-structure)
@@ -8,7 +8,7 @@ Sources are representations of earthquakes that occur with some rate. They can b
     - [Magnitude-Frequency Distributions (MFDs)](#magnitude-frequency-distributions-mfds)
     - [Rupture-Scaling Relations](#rupture-scaling-relations)
 
-#### Source File Structure
+### Source File Structure
 
 An earthquake source model, or [HazardModel](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/eq/model/HazardModel.html), is specified using XML files grouped in folders by [SourceType](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/eq/model/SourceType.html). The currently supported source types are:
 
@@ -18,7 +18,7 @@ An earthquake source model, or [HazardModel](http://usgs.github.io/nshmp-haz/jav
 
 One level of nested folders is permitted to facilitate logical 'source groups' and the use of different ground motion models ([GMMs](Ground-Motion-Models) or [model initialization](Configuration) settings. Source files, except those for [Fault System Sources](Source-Types#system-sources), and nested 'source group' folders may be given any name. Ground motions are computed using the models defined in the `gmm.xml` file in each source directory. If a 'source group' does not contain `gmm.xml`, one is required in the parent 'source type' folder. See file structure example below.
 
-##### Sample file structure:
+#### Sample file structure:
 
 ```
 ModelDirectory/
@@ -47,9 +47,9 @@ ModelDirectory/
   └─ ...
 ```
 
-#### Common Source Elements
+### Common Source Elements
 
-##### Magnitude-Frequency Distributions (MFDs)
+#### Magnitude-Frequency Distributions (MFDs)
  A source requires a description of the sizes and rates of all earthquakes it is capable of generating, otherwise known as a magnitude-frequency distribution. For conciseness, all source files may supply default MFDs so that individual sources need only specify those attributes that are different from the default. Standard [MFD types](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/mfd/MfdType.html):
 
  * Single
@@ -93,11 +93,11 @@ XML examples:
     floats="[true | false]" />
 ```
 
-##### Rupture Scaling Relations
+#### Rupture Scaling Relations
 
 Fault-based sources commonly require a model that describes the geometry of partial (or floating) ruptures. Likewise, grid sources require a model of fault-length or -area when building pseudo-faults or performing point source distance corrections that consider magnitude-dependent rupture sizes with unkown strike. Such models are composed of published magnitude-length or -area relations and restrictions on aspect-ratio and/or maximum rupture width that are independent of the published model.
 
 See the [API Docs](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/eq/fault/surface/RuptureScaling.html) for details on specific model combinations and implementations. A rupture scaling model is always sepcified as an attribute of `<SourceProperties />`; see examples below.
 
-#### Next: [Source Type Files](Source-Types)
+### Next: [Source Type Files](Source-Types)
 
