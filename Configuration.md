@@ -36,10 +36,10 @@ Parameter | Type | Default | See |
 ***
 
 
-##### (1) :one: optimizeGrids
+###### :one: `optimizeGrids`
 Grid optimizations are currently implemented for any non-fixed strike grid source. For any site, rates across all azimuths are aggregated in tables of distance and magnitude. 
 
-##### (2) :two: gmmUncertainty
+###### :two: `gmmUncertainty`
 If values for additional epistemic uncertainty on ground motion have been defined, this value dis/enable this feature.
 
 (3) The "deagg" field is mapped to a data container that specifies the following default values:
