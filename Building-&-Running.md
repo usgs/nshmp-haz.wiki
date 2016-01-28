@@ -15,7 +15,7 @@ To build nshmp-haz, navigate to the root of the repository and issue the followi
 This creates a single `dist/nshmp-haz.jar` with no dependencies for use in hazard calculations.
 
 ### Computing Hazard
-The [HazardCalc](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/programs/HazardCurve.html) program computes hazard curves at one or more sites for a variety of periods. Computing hazard curves requires at least 1, and at most 3, arguments. For example:
+The [HazardCalc](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/programs/HazardCalc.html) program computes hazard curves at one or more sites for a variety of periods. Computing hazard curves requires at least 1, and at most 3, arguments. For example:
 
 ```Shell
 java -cp nshmp-haz.jar org.opensha2.programs.HazardCalc model [config [sites]]
