@@ -59,7 +59,7 @@ foreach IMT {
 
 #### What about scaleability, maintenance, and performance?
 
-* Although scaleability can be addressed for secondary products, such as maps, by distributing individual site calculations over multiple processors and threads, it is often difficult to leverage multi-core systems for individual site calculations. This hampers one’s a ability to leverage multi-core systems in the face of ever more complex source and ground motion models and their respective logic trees. 
+* Although scaleability can be addressed for secondary products, such as maps, by distributing individual site calculations over multiple processors and threads, it is often difficult to leverage multi-core systems for individual site calculations. This hampers one’s ability to leverage multi-core systems in the face of ever more complex source and ground motion models and their respective logic trees. 
 * A linear pipeline complicates testing, requiring end to end tests rather than tests of discrete calculations.
 * Multiple codes repeating identical tasks invite error and complicate maintenance by multiple individuals.
 
