@@ -379,5 +379,5 @@ that are placed together within a _source group_ folder. Fault system source set
 
 `grid_sources.xml` is structured and processed in the same way as a [grid source](#grid-sources).
 
-### Next: [Ground motion models](Ground-Motion-Models)
+### Next: [Ground Motion Models](Ground-Motion-Models)
 
