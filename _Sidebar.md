@@ -7,4 +7,5 @@
 &nbsp;&nbsp;– [USGS Models](USGS-Models)  
 [Dependencies & Development](Dependencies-&-Development)  
 [Functional PSHA](Functional-PSHA)  
-[API Docs](http://usgs.github.io/nshmp-haz/javadoc)  
+[API Docs](http://usgs.github.io/nshmp-haz/javadoc) 
+[License](https://github.com/usgs/nshmp-haz/blob/master/LICENSE)
