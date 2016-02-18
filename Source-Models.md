@@ -99,5 +99,5 @@ Fault-based sources commonly require a model that describes the geometry of part
 
 See the [API Docs](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/eq/fault/surface/RuptureScaling.html) for details on specific model combinations and implementations. A rupture scaling model is always sepcified as an attribute of `<SourceProperties />`; see examples below.
 
-### Next: [Source Type Files](Source-Types)
+### Next: [Source Types](Source-Types)
 
