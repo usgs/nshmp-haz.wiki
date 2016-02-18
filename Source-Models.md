@@ -3,7 +3,7 @@ Sources are representations of earthquakes that occur with some rate. They can b
 ### Outline
 
 * [Source File Structure](#source-file-structure)
-    - [Sample file structure](#sample-file-structure)
+    - [Sample File Structure](#sample-file-structure)
 * [Common Source Elements](#common-source-elements)
     - [Magnitude-Frequency Distributions (MFDs)](#magnitude-frequency-distributions-mfds)
     - [Rupture-Scaling Relations](#rupture-scaling-relations)
@@ -18,7 +18,7 @@ An earthquake source model, or [HazardModel](http://usgs.github.io/nshmp-haz/jav
 
 One level of nested folders is permitted to facilitate logical 'source groups' and the use of different ground motion models ([GMMs](Ground-Motion-Models) or [model initialization](Configuration) settings. Source files, except those for [Fault System Sources](Source-Types#system-sources), and nested 'source group' folders may be given any name. Ground motions are computed using the models defined in the `gmm.xml` file in each source directory. If a 'source group' does not contain `gmm.xml`, one is required in the parent 'source type' folder. See file structure example below.
 
-#### Sample file structure:
+#### Sample File Structure:
 
 ```
 ModelDirectory/
