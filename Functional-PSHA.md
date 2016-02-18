@@ -12,7 +12,7 @@ Briefly, the rate, *λ*, of exceeding an intensity measure, *IM*, level may be c
 * __Ground motion prediction equations (GMPEs)__
 * __Ground motion models (GMMs)__
 
-The parameterization of modern models (e.g. NGA West II; Bozorgnia et al., 2014) extends to much more than magnitude and distance, including, but not limited to:
+The parameterization of modern models (e.g. NGA-West2; Bozorgnia et al., 2014) extends to much more than magnitude and distance, including, but not limited to:
 
 * __Multiple distance metrics__ (e.g. rJB, rRup, rX, rY)
 * __Fault geometry__ (e.g. dip, width, rupture depth, hypocentral depth)
