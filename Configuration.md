@@ -18,7 +18,7 @@ Parameter | Type | See
 
 ### Calculation Configuration Parameters
 
-Calculation configuration paraeters are optional (i.e. defaults are used for missing values) and overridable. Please see [building and running](Building-&-Running) for details on how to override a calculation configuration.
+Calculation configuration parameters are optional (i.e. defaults are used for missing values) and overridable. Please see [building and running](Building-&-Running) for details on how to override a calculation configuration.
 
 Parameter | Type | Default | See |
 --------- | ---- | ------- | --- |
