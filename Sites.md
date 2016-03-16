@@ -7,7 +7,7 @@ In the simple case where there is a single site of interest, most `nshmp-haz` pr
 For any values that are not supplied here and in the file formats below, the following defaults are used:
 
 ```
-    name: Unnamed Site
+    name: Unnamed
     vs30: 760.0
    vsInf: true
     z1p0: NaN (GMM will use default basin depth model)
