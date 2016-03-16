@@ -1,4 +1,4 @@
-The sites at which to perform hazard and related calculations may be defined in a variety of ways. Numerous examples the file formats described below are available in the [NSHM](/usgs/nshmp-haz/tree/master/etc/nshm) resource directory.
+The sites at which to perform hazard and related calculations may be defined in a variety of ways. Examples of the file formats described below are available in the [NSHM](/usgs/nshmp-haz/tree/master/etc/nshm) resource directory.
 
 ### Site String
 
@@ -52,13 +52,12 @@ A site list is expected as a `Point` `FeatureCollection`. For example:
         "z1p0": 0.048,
         "z2p5": 0.607
       }
-    },
-    ...
+    }
   ]
 }
 ```
 
-As with the CSV format, the minimum required data is a `geometry` `coordinate` array. All `properties` are optional. When using GeoJSON, the `title` property maps to the name of the site. Additional proprties, if present, are ignored by `nshmp-haz` but permitted as they may be relevant for other applications. For example, [styling properties](https://help.github.com/articles/mapping-geojson-files-on-github/#styling-features) may be used to improve rendering on GitHub and elsewhere.
+As with the CSV format, the minimum required data is a `geometry` `coordinates` array. All `properties` are optional. When using GeoJSON, the `title` property maps to the name of the site. Additional proprties, if present, are ignored by `nshmp-haz` but permitted as they may be relevant for other applications. For example, [styling properties](https://help.github.com/articles/mapping-geojson-files-on-github/#styling-features) may be used to improve rendering on GitHub and elsewhere.
 
 For a fully fledged example, see the [NSHM test sites](/usgs/nshmp-haz/blob/master/etc/nshm/sites-nshmp.geojson) file.
 

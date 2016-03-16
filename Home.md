@@ -7,10 +7,11 @@
 
 ### Overview
 * [Building & Running](Building-&-Running)  
+   * [Configuration](Configuration)  
+   * [Site Specification](Sites)  
 * [Source Models](Source-Models)  
    * [Source Types](Source-Types)  
    * [Ground Motion Models](Ground-Motion-Models)  
-   * [Configuration](Configuration)  
    * [USGS Models](USGS-Models)
 * [Dependencies & Development](Dependencies-&-Development)  
 * [Functional PSHA](Functional-PSHA)  

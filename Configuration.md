@@ -30,16 +30,19 @@ Parameter | Type | Default | See |
 `optimizeGrids`     |Boolean  | [:one:](#one-optimizegrids)
 `gmmUncertainty`    |Boolean  | [:two:](#two-gmmuncertainty)
 `deagg`             |Object   | [:three:](#three-deagg) | [Deagg](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/CalcConfig.Deagg.html)
-`sites`             |Object   | [:four:](#four-sites) | [Site](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/Site.html)
 
 ###### :one: `optimizeGrids`
+
 Grid optimizations are currently implemented for any non-fixed strike grid source. For any site, rates across all azimuths are aggregated in tables of distance and magnitude. 
 
 ###### :two: `gmmUncertainty`
+
 If values for additional epistemic uncertainty on ground motion have been defined, this value en/disables this feature.
 
 ###### :three: `deagg`
+
 The `deagg` field is mapped to a data container that specifies the following default values:
+
 ``` JSON
 "deagg": {
     "rMin": 0.0,
@@ -53,44 +56,6 @@ The `deagg` field is mapped to a data container that specifies the following def
     "Δε": 0.5
   }
 ```
-
-###### :four: `sites`
-The `sites` field is mapped to a [Site](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/Site.html) container and can specify an array of sites:
-```JSON
-"sites": [
-    {
-    "name": "Test Site 1",
-    "location": [-111.9, 40.75],
-    "vs30": 760,
-    "vsInf": true
-    },
-    {
-    "name": "Test Site 2",
-    "location": [-111.9, 40.75],
-    "vs30": 760,
-    "vsInf": true
-    }
-  ]
-```
-or a region:
-```JSON
-  "sites": {  
-    "region": {
-      "name": "Test Map",
-      "spacing": 0.1,
-      "border": [  
-        [-111, 40],
-        [-110, 41],
-        [-109, 40]
-      ],
-      "vs30": 459,
-      "vsInf": true,
-      "z1p0": 0.48,
-      "z2p5": 1.62
-    }
-  }
-```
-A "border" element must specify at least two [lon, lat] coordinates. In the case of 2 coordinates, the coordinates are used as the corners of a rectangular lon-lat region. In the case of 3 or more coordinates, the coordinates are used to define the border of a polygonal region.
 
 ### Why Use JSON?
 Whereas sources are defined using XML, configuration files use JSON. Although one or the other formats could be used exclusively, each has unique characteristics and benefits. For instance, for long files, XML is somewhat more readable than JSON. It also permits comments inline, whereas JSON does not. Java  has a built in support for writing highly performant XML parsers, and as there is not a 1:1 relationship between source model XML and resultant Java objects in nshmp-haz, it is a bit easier to work with. XML also permits a formal structure to be imposed, and although XML schema are not presently used, they may be in the future.
