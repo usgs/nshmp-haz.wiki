@@ -1,6 +1,6 @@
 Ground motion models (GMMs) forecast the range of ground motions that may be observed conditioned on the occurrence of various earthquakes. Internally, every earthquake in a `HazardModel` is parameterized as a `GMM_Input`, for which ground motions can be calculated.
 
-#### Ground Motion Model File Structure
+### Ground Motion Model File Structure
 
 ```XML
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -18,6 +18,6 @@ A second distance cutoff is also supported ([example](https://github.com/usgs/ns
 
 The weights in any set of ground motion models need not sum to 1.0, but this may be enforced in the future.
 
-### Next: [Configuration](Configuration)
+### Next: [USGS Models](USGS-Models)
 
 
