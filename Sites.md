@@ -2,7 +2,7 @@ The sites at which to perform hazard and related calculations may be defined in 
 
 ### Site String
 
-In the simple case where there is a single site of interest, most `nshmp-haz` programs accept a quoted string of the form: `"name, lon, lat[, vs30, vsInf[, z1p0, z2p5]]"`, where `vs30`, `vsInf`, `z1p0`, and `z2p5` are optional. Note that if `vs30` is supplied, so too must `vsInf`. Likewise if `z1p0` is supplied, so too must `z2p5`.
+In the simple case where there is a single site of interest, most `nshmp-haz` programs accept a comma-delimited string of the form: `name,lon,lat[,vs30,vsInf[,z1p0,z2p5]]`, where `vs30`, `vsInf`, `z1p0`, and `z2p5` are optional. Note that if `vs30` is supplied, so too must `vsInf`. Likewise if `z1p0` is supplied, so too must `z2p5`. If the string contains any spaces, escape them ot wrap the entire string in double quotes.
 
 For any values that are not supplied here and in the file formats below, the following defaults are used:
 
