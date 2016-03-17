@@ -62,7 +62,7 @@ Whereas sources are defined using XML, configuration files use JSON. Although on
 
 JSON, on the other hand, is a very simple data exchange format designed with the web in mind. The values that govern calculation settings are most likely to be exposed via web services and the job of exchanging such data is much more straightforward using a format that maps natively to Javascript objects.
 
-### Next: [Site Specification](Sites)
+### Next: [Site Specification](Site Specification)
 
 
 
