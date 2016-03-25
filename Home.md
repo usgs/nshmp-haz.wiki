@@ -18,4 +18,9 @@
 * [API Docs](http://usgs.github.io/nshmp-haz/javadoc)  
 * [License](/usgs/nshmp-haz/blob/master/LICENSE)
 
+For more information on PSHA see:
+
+* [Probabilistic Seismic Hazard Analysis, a Primer](http://www.opensha.org/sites/opensha.org/files/PSHA_Primer_v2_0.pdf) by Edward Field
+* [An Introduction to Probabilistic Seismic Hazard Analysis](http://web.stanford.edu/~bakerjw/Publications/Baker_(2015)_Intro_to_PSHA.pdf) by Jack Baker
+
 ### Next: [Building & Running](Building-&-Running)
