@@ -10,3 +10,5 @@
 [Functional PSHA](Functional-PSHA)  
 [API Docs](http://usgs.github.io/nshmp-haz/javadoc)  
 [License](https://github.com/usgs/nshmp-haz/blob/master/LICENSE)
+
+<a href="http://earthquake.usgs.gov/hazards/"><img src="https://upload.wikimedia.org/wikipedia/commons/c/cd/USGS_logo.svg" height="20%" width="20%" ></a>
