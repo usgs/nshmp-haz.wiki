@@ -5,12 +5,13 @@ This file supplies model initialization and default calculation configuration pa
 
 ### Model Initialization Parameters
 
-Model initialization parameters *must* be supplied; there are no default values. In addition, these parameters may *not* be overridden. 
+Model initialization parameters *must* be supplied; there are no default values. In addition, these parameters may *not* be overridden once a model has been initialized in memory. 
 
-`model`   | Type | See
---------- | ---- | ---
+Parameter | Type | Notes |
+--------- | ---- | ----- |
+__`model`__ |
 `.name`               |String  |
-`.surfaceSpacing`     |Double  |
+`.surfaceSpacing`     |Double  |(in km)
 `.ruptureFloating`    |String  |[RuptureFloating](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/eq/fault/surface/RuptureFloating.html)
 `.ruptureVariability` |Boolean |
 `.pointSourceType`    |String  |[PointSourceType](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/eq/model/PointSourceType.html)
@@ -20,15 +21,15 @@ Model initialization parameters *must* be supplied; there are no default values.
 
 Calculation configuration parameters are optional (i.e. defaults are used for missing values) and overridable. Please see [building and running](Building-&-Running) for details on how to override a calculation configuration.
 
-Parameter | Type | Default | See |
---------- | ---- | ------- | --- |
+Parameter | Type | Default | Notes |
+--------- | ---- | ------- | ----- |
 __`curve`__ |
 `.exceedanceModel`       |String   | `TRUNCATION_UPPER_ONLY` |[ExceedanceModel](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/ExceedanceModel.html)
 `.truncationLevel`       |Double   | `3.0`
 `.imts`                  |String[] | `[ PGA, SAOP2, SA1P0 ]`|[Imt](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/gmm/Imt.html)
 `.defaultImls`           |Double[] | `[ 0.0025, 0.0045, 0.0075, 0.0113, 0.0169, 0.0253, 0.0380, 0.0570, 0.0854, 0.128, 0.192, 0.288, 0.432, 0.649, 0.973, 1.46, 2.19, 3.28, 4.92, 7.38 ]`
-`.customImls`            |Map<String, Double[]>  | *empty* | [example model](/usgs/nshmp-haz/tree/master/etc/examples)
-`.gmmUncertainty`        |Boolean  | `false` [:one:](#one-gmmuncertainty)
+`.customImls`            |Map<String, Double[]>  | *empty* |[example](/usgs/nshmp-haz/blob/master/etc/examples/2-custom-config/config.json)
+`.gmmUncertainty`        |Boolean  | `false` |[:one:](#one-gmmuncertainty)
 `.valueType`             |String   | `ANNUAL_RATE` |[CurveValue](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/CurveValue.html)
 __`performance`__  |
 `.optimizeGrids`   |Boolean  | `true`      |[:two:](#two-optimizegrids)
@@ -36,10 +37,10 @@ __`performance`__  |
 `.systemPartition` |Integer  | `1000`      |[:four:](#four-systempartition)
 `.threadCount`     |String   | `ALL`       |[ThreadCount](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/ThreadCount.html)
 __`output`__       |
-`.directory`       |String   | `curves/` (in the current working directory)
-`.curveTypes`      |String[] | `[ TOTAL ]` | [CurveType](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/CurveType.html)
+`.directory`       |String   | `curves/` (in working directory)
+`.curveTypes`      |String[] | `[ TOTAL ]` |[CurveType](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/CurveType.html)
 `.flushLimit`      |Integer  | `5`         |[:five:](#five-flushlimit)
-__`deagg`__        |Object   | [:six:](#six-deagg)
+__`deagg`__        |Object   |             |[:six:](#six-deagg)
 
 ###### :one: `gmmUncertainty`
 
