@@ -1,11 +1,12 @@
 A `config.json` file resides at the root of every [source model](Source-Models).
 
-This file supplies model initialization and default calculation configuration parameters; see the [examples](/usgs/nshmp-haz/tree/master/etc/examples) directory, or any [USGS model](USGS-models), for examples. The file must be composed of well-formed [JSON](http://json.org). [Why JSON?](#why-use-json)
+This file supplies model initialization and default calculation configuration parameters; see the [examples](/usgs/nshmp-haz/tree/master/etc/examples) directory, or any [USGS model](USGS-models), for examples.
 
+The file must be composed of well-formed [JSON](http://json.org). [Why JSON?](#why-use-json)
 
 ### Model Initialization Parameters
 
-Model initialization parameters *must* be supplied; there are no default values. In addition, these parameters may *not* be overridden once a model has been initialized in memory. 
+Model initialization parameters *must* be supplied; there are no default values. In addition, these parameters may *not* be overridden once a model has been initialized in memory. However, one can configure parts of a model differently, [for example](/usgs/nshmp-model-cous-2014/blob/master/Western%20US/Interface/config.json).
 
 Parameter | Type | Notes |
 --------- | ---- | ----- |
