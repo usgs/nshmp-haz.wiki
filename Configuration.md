@@ -7,14 +7,14 @@ This file supplies model initialization and default calculation configuration pa
 
 Model initialization parameters *must* be supplied; there are no default values. In addition, these parameters may *not* be overridden. 
 
-Parameter | Type | See
+`model`   | Type | See
 --------- | ---- | ---
-`name`               |String  |
-`surfaceSpacing`     |Double  |
-`ruptureFloating`    |String  |[RuptureFloating](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/eq/fault/surface/RuptureFloating.html)
-`ruptureVariability` |Boolean |
-`pointSourceType`    |String  |[PointSourceType](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/eq/model/PointSourceType.html)
-`areaGridScaling`    |String  |[AreaSource.GridScaling](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/eq/model/AreaSource.GridScaling.html)
+`.name`               |String  |
+`.surfaceSpacing`     |Double  |
+`.ruptureFloating`    |String  |[RuptureFloating](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/eq/fault/surface/RuptureFloating.html)
+`.ruptureVariability` |Boolean |
+`.pointSourceType`    |String  |[PointSourceType](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/eq/model/PointSourceType.html)
+`.areaGridScaling`    |String  |[AreaSource.GridScaling](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/eq/model/AreaSource.GridScaling.html)
 
 ### Calculation Configuration Parameters
 
@@ -22,24 +22,46 @@ Calculation configuration parameters are optional (i.e. defaults are used for mi
 
 Parameter | Type | Default | See |
 --------- | ---- | ------- | --- |
-`exceedanceModel`   |String   | "TRUNCATION_UPPER_ONLY" |[ExceedanceModel](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/ExceedanceModel.html)
-`truncationLevel`   |Double   | 3.0
-`imts`              |String[] | ["PGA", "SAOP2", "SA1P0"]|[Imt](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/gmm/Imt.html)
-`defaultImls`       |Double[] | [0.0025, 0.0045, 0.0075, 0.0113, 0.0169, 0.0253, 0.0380, 0.0570, 0.0854, 0.128, 0.192, 0.288, 0.432, 0.649, 0.973, 1.46, 2.19, 3.28, 4.92, 7.38]
-`customImls`        |Map<String, Double[]>  | *empty* | [example model](/usgs/nshmp-haz/tree/master/etc/examples)
-`optimizeGrids`     |Boolean  | [:one:](#one-optimizegrids)
-`gmmUncertainty`    |Boolean  | [:two:](#two-gmmuncertainty)
-`deagg`             |Object   | [:three:](#three-deagg) | [Deagg](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/CalcConfig.Deagg.html)
+__`curve`__ |
+`.exceedanceModel`       |String   | `TRUNCATION_UPPER_ONLY` |[ExceedanceModel](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/ExceedanceModel.html)
+`.truncationLevel`       |Double   | `3.0`
+`.imts`                  |String[] | `[ PGA, SAOP2, SA1P0 ]`|[Imt](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/gmm/Imt.html)
+`.defaultImls`           |Double[] | `[ 0.0025, 0.0045, 0.0075, 0.0113, 0.0169, 0.0253, 0.0380, 0.0570, 0.0854, 0.128, 0.192, 0.288, 0.432, 0.649, 0.973, 1.46, 2.19, 3.28, 4.92, 7.38 ]`
+`.customImls`            |Map<String, Double[]>  | *empty* | [example model](/usgs/nshmp-haz/tree/master/etc/examples)
+`.gmmUncertainty`        |Boolean  | `false` [:one:](#one-gmmuncertainty)
+`.valueType`             |String   | `ANNUAL_RATE` |[CurveValue](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/CurveValue.html)
+__`performance`__  |
+`.optimizeGrids`   |Boolean  | `true`      |[:two:](#two-optimizegrids)
+`.collapseMfds`    |Boolean  | `true`      |[:three:](#three-collapsemfds)
+`.systemPartition` |Integer  | `1000`      |[:four:](#four-systempartition)
+`.threadCount`     |String   | `ALL`       |[ThreadCount](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/ThreadCount.html)
+__`output`__       |
+`.directory`       |String   | `curves/` (in the current working directory)
+`.curveTypes`      |String[] | `[ TOTAL ]` | [CurveType](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/CurveType.html)
+`.flushLimit`      |Integer  | `5`         |[:five:](#five-flushlimit)
+__`deagg`__        |Object   | [:six:](#six-deagg)
 
-###### :one: `optimizeGrids`
-
-Grid optimizations are currently implemented for any non-fixed strike grid source. For any site, rates across all azimuths are aggregated in tables of distance and magnitude. 
-
-###### :two: `gmmUncertainty`
+###### :one: `gmmUncertainty`
 
 If values for additional epistemic uncertainty on ground motion have been defined, this value en/disables this feature.
 
-###### :three: `deagg`
+###### :two: `optimizeGrids`
+
+Grid optimizations are currently implemented for any non-fixed strike grid source. For any site, rates across all azimuths are aggregated in tables of distance and magnitude. 
+
+###### :three: `collapseMfds`
+
+Some magnitude-frequency distribution logic-trees can be combined. This is currently always `true`.
+
+###### :four: `systemPartition`
+
+The number of ruptures in a fault-system source to process concurrently.
+
+###### :five: `flushLimit`
+
+The number of results to write at a time. More memory is required for higher limits.
+
+###### :six: `deagg`
 
 The `deagg` field is mapped to a data container that specifies the following default values:
 
