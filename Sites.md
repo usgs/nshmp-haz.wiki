@@ -4,7 +4,7 @@ The sites at which to perform hazard and related calculations may be defined in 
 
 In the simple case where there is a single site of interest, most `nshmp-haz` programs accept a comma-delimited string of the form: `name,lon,lat[,vs30,vsInf[,z1p0,z2p5]]`, where `vs30`, `vsInf`, `z1p0`, and `z2p5` are optional. Note that if `vs30` is supplied, so too must `vsInf`. Likewise if `z1p0` is supplied, so too must `z2p5`. If the string contains any spaces, escape them or wrap the entire string in double quotes.
 
-For any site parameter values that are not supplied on the command line or in the file formats below, the following defaults are used (see the site defaults [configuration](Configuration)):
+For any site parameter values that are not supplied on the command line or in the file formats below, the following defaults are used (see the site defaults [configuration](Configuration#calculation-configuration-parameters)):
 
 ```
     name: Unnamed
