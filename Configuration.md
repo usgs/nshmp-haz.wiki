@@ -32,16 +32,21 @@ __`curve`__ |
 `.customImls`            |Map<String, Double[]>  | *empty* |[example](/usgs/nshmp-haz/blob/master/etc/examples/2-custom-config/config.json)
 `.gmmUncertainty`        |Boolean  | `false` |[:one:](#one-gmmuncertainty)
 `.valueType`             |String   | `ANNUAL_RATE` |[CurveValue](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/CurveValue.html)
-__`performance`__  |
-`.optimizeGrids`   |Boolean  | `true`      |[:two:](#two-optimizegrids)
-`.collapseMfds`    |Boolean  | `true`      |[:three:](#three-collapsemfds)
-`.systemPartition` |Integer  | `1000`      |[:four:](#four-systempartition)
-`.threadCount`     |String   | `ALL`       |[ThreadCount](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/ThreadCount.html)
-__`output`__       |
-`.directory`       |String   | `curves/` (in working directory)
-`.curveTypes`      |String[] | `[ TOTAL ]` |[CurveType](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/CurveType.html)
-`.flushLimit`      |Integer  | `5`         |[:five:](#five-flushlimit)
-__`deagg`__        |Object   |             |[:six:](#six-deagg)
+__`siteDefaults`__  |
+`.vs30`             |Double   | `760.0`     | [Site](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/Site.html)
+`.vsInf`            |Boolean  | `true`      | 
+`.z1p0`             |Double   | `NaN`       | 
+`.z2p5`             |Double   | `NaN`       | 
+__`performance`__   |
+`.optimizeGrids`    |Boolean  | `true`      |[:two:](#two-optimizegrids)
+`.collapseMfds`     |Boolean  | `true`      |[:three:](#three-collapsemfds)
+`.systemPartition`  |Integer  | `1000`      |[:four:](#four-systempartition)
+`.threadCount`      |String   | `ALL`       |[ThreadCount](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/ThreadCount.html)
+__`output`__        |
+`.directory`        |String   | `curves/` (in working directory)
+`.curveTypes`       |String[] | `[ TOTAL ]` |[CurveType](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/CurveType.html)
+`.flushLimit`       |Integer  | `5`         |[:five:](#five-flushlimit)
+__`deagg`__         |Object   |             |[:six:](#six-deagg)
 
 ###### :one: `gmmUncertainty`
 
