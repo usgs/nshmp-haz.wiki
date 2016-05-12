@@ -2,6 +2,7 @@
 [Building & Running](Building-&-Running)  
 &nbsp;&nbsp;– [Configuration](Configuration)  
 &nbsp;&nbsp;– [Site Specification](Sites)  
+&nbsp;&nbsp;– [Examples](https://github.com/usgs/nshmp-haz/tree/master/etc/examples)  
 [Source Models](Source-Models)  
 &nbsp;&nbsp;– [Source Types](Source-Types)  
 &nbsp;&nbsp;– [Ground Motion Models](Ground-Motion-Models)  
