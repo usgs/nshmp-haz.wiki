@@ -34,7 +34,7 @@ __`curve`__ |
 `.valueType`             |String   | `ANNUAL_RATE` |[CurveValue](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/CurveValue.html)
 __`siteDefaults`__  |
 `.vs30`             |Double   | `760.0`     | [Site](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/Site.html)
-`.vsInf`            |Boolean  | `true`      | 
+`.vsInferred`       |Boolean  | `true`      | 
 `.z1p0`             |Double   | `NaN`       | 
 `.z2p5`             |Double   | `NaN`       | 
 __`performance`__   |
