@@ -25,50 +25,54 @@ Calculation configuration parameters are optional (i.e. defaults are used for mi
 Parameter | Type | Default | Notes |
 --------- | ---- | ------- | ----- |
 __`curve`__ |
-`.exceedanceModel`       |String   | `TRUNCATION_UPPER_ONLY` |[ExceedanceModel](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/ExceedanceModel.html)
+`.exceedanceModel`       |String   | `TRUNCATION_UPPER_ONLY`  |[ExceedanceModel](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/ExceedanceModel.html)
 `.truncationLevel`       |Double   | `3.0`
-`.imts`                  |String[] | `[ PGA, SAOP2, SA1P0 ]`|[Imt](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/gmm/Imt.html)
+`.imts`                  |String[] | `[ PGA, SAOP2, SA1P0 ]`  |[Imt](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/gmm/Imt.html)
 `.defaultImls`           |Double[] | `[ 0.0025, 0.0045, 0.0075, 0.0113, 0.0169, 0.0253, 0.0380, 0.0570, 0.0854, 0.128, 0.192, 0.288, 0.432, 0.649, 0.973, 1.46, 2.19, 3.28, 4.92, 7.38 ]`
-`.customImls`            |Map<String, Double[]>  | *empty* |[example](/usgs/nshmp-haz/blob/master/etc/examples/2-custom-config/config.json)
-`.gmmUncertainty`        |Boolean  | `false` |[:one:](#one-gmmuncertainty)
-`.valueType`             |String   | `ANNUAL_RATE` |[CurveValue](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/CurveValue.html)
+`.customImls`            |Map<String, Double[]>  | *empty*    |[example](/usgs/nshmp-haz/blob/master/etc/examples/2-custom-config/config.json)
+`.gmmUncertainty`        |Boolean  | `false`                  |[:one:](#one-gmmuncertainty)
+`.valueType`             |String   | `ANNUAL_RATE`            |[CurveValue](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/CurveValue.html)
 __`siteDefaults`__  |
-`.vs30`             |Double   | `760.0`     | [Site](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/Site.html)
-`.vsInferred`       |Boolean  | `true`      | 
-`.z1p0`             |Double   | `NaN`       | 
-`.z2p5`             |Double   | `NaN`       | 
+`.vs30`             |Double   | `760.0`          | [Site](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/Site.html)
+`.vsInferred`       |Boolean  | `true`           | 
+`.z1p0`             |Double   | `null` or `NaN`  | [:two:](#two-basinterms)
+`.z2p5`             |Double   | `null` or `NaN`  | [:two:](#two-basinterms)
 __`performance`__   |
-`.optimizeGrids`    |Boolean  | `true`      |[:two:](#two-optimizegrids)
-`.collapseMfds`     |Boolean  | `true`      |[:three:](#three-collapsemfds)
-`.systemPartition`  |Integer  | `1000`      |[:four:](#four-systempartition)
+`.optimizeGrids`    |Boolean  | `true`      |[:two:](#three-optimizegrids)
+`.collapseMfds`     |Boolean  | `true`      |[:three:](#four-collapsemfds)
+`.systemPartition`  |Integer  | `1000`      |[:four:](#five-systempartition)
 `.threadCount`      |String   | `ALL`       |[ThreadCount](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/ThreadCount.html)
 __`output`__        |
 `.directory`        |String   | `curves/` (in working directory)
 `.curveTypes`       |String[] | `[ TOTAL ]` |[CurveType](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/CurveType.html)
-`.flushLimit`       |Integer  | `5`         |[:five:](#five-flushlimit)
-__`deagg`__         |Object   |             |[:six:](#six-deagg)
+`.flushLimit`       |Integer  | `5`         |[:five:](#six-flushlimit)
+__`deagg`__         |Object   |             |[:six:](#seven-deagg)
 
 ###### :one: `gmmUncertainty`
 
 If values for additional epistemic uncertainty on ground motion have been defined, this value en/disables this feature.
 
-###### :two: `optimizeGrids`
+###### :two: `z1p0`, `z2p5`
+
+Basin terms may be specified as `null` or `NaN` (both unquoted). `null` is preferred as `NaN` does not conform to the JSON spec. When trying to override default values, however, a `null` term will be ignored whereas `NaN` will override any existing value.
+
+###### :three: `optimizeGrids`
 
 Grid optimizations are currently implemented for any non-fixed strike grid source. For any site, rates across all azimuths are aggregated in tables of distance and magnitude. 
 
-###### :three: `collapseMfds`
+###### :four: `collapseMfds`
 
 Some magnitude-frequency distribution logic-trees can be combined. This is currently always `true`.
 
-###### :four: `systemPartition`
+###### :five: `systemPartition`
 
 The number of ruptures in a fault-system source to process concurrently.
 
-###### :five: `flushLimit`
+###### :six: `flushLimit`
 
 The number of results to write at a time. More memory is required for higher limits.
 
-###### :six: `deagg`
+###### :seven: `deagg`
 
 The `deagg` field is mapped to a data container that specifies the following default values:
 
