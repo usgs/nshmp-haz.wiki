@@ -35,18 +35,18 @@ __`curve`__ |
 __`siteDefaults`__  |
 `.vs30`             |Double   | `760.0`          | [Site](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/Site.html)
 `.vsInferred`       |Boolean  | `true`           | 
-`.z1p0`             |Double   | `null` or `NaN`  | [:two:](#two-basinterms)
-`.z2p5`             |Double   | `null` or `NaN`  | [:two:](#two-basinterms)
+`.z1p0`             |Double   | `null` or `NaN`  | [:two:](#two-z1p0-z2p5)
+`.z2p5`             |Double   | `null` or `NaN`  | [:two:](#two-z1p0-z2p5)
 __`performance`__   |
-`.optimizeGrids`    |Boolean  | `true`      |[:two:](#three-optimizegrids)
-`.collapseMfds`     |Boolean  | `true`      |[:three:](#four-collapsemfds)
-`.systemPartition`  |Integer  | `1000`      |[:four:](#five-systempartition)
+`.optimizeGrids`    |Boolean  | `true`      |[:three:](#three-optimizegrids)
+`.collapseMfds`     |Boolean  | `true`      |[:four:](#four-collapsemfds)
+`.systemPartition`  |Integer  | `1000`      |[:five:](#five-systempartition)
 `.threadCount`      |String   | `ALL`       |[ThreadCount](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/ThreadCount.html)
 __`output`__        |
 `.directory`        |String   | `curves/` (in working directory)
 `.curveTypes`       |String[] | `[ TOTAL ]` |[CurveType](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/CurveType.html)
-`.flushLimit`       |Integer  | `5`         |[:five:](#six-flushlimit)
-__`deagg`__         |Object   |             |[:six:](#seven-deagg)
+`.flushLimit`       |Integer  | `5`         |[:six:](#six-flushlimit)
+__`deagg`__         |Object   |             |[:seven:](#seven-deagg)
 
 ###### :one: `gmmUncertainty`
 
