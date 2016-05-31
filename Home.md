@@ -17,7 +17,7 @@
 * [Dependencies & Development](Dependencies-&-Development)  
 * [Functional PSHA](Functional-PSHA)  
 * [API Docs](http://usgs.github.io/nshmp-haz/javadoc)  
-* [License](/usgs/nshmp-haz/blob/master/LICENSE)
+* [License](https://github.com/usgs/nshmp-haz/blob/master/LICENSE.md)
 
 For more information on PSHA see:
 
