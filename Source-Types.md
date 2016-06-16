@@ -69,7 +69,7 @@ Cluster sources are composed of two or more fault sources that rupture independe
              only support SINGLE MFDs at this time. -->
         <DefaultMfds>
             <IncrementalMfd type="SINGLE" weight="1.0" id="name"
-                a="0.002" floats="false" m="0.0" />
+                rate="0.002" floats="false" m="0.0" />
         </DefaultMfds>
 
         <!-- Although not used, a rupture scaling model is required
@@ -124,7 +124,7 @@ Cluster sources are composed of two or more fault sources that rupture independe
         <!-- (optional) The reference MFDs to use. -->
         <DefaultMfds>
             <IncrementalMfd type="SINGLE" weight="0.6667" id="name"
-                a="0.0" floats="false" m="0.0" />
+                rate="0.0" floats="false" m="0.0" />
             <IncrementalMfd type="GR" weight="0.3333" id="name"
                 a="0.0" b="0.8" dMag="0.1" mMin="5.0" mMax="7.0" />
             ...
@@ -161,7 +161,7 @@ Cluster sources are composed of two or more fault sources that rupture independe
         <!-- Specify MFDs ... 
                - at a minimum, 'type' must be defined, assuming
                  reference MFDs are present. -->
-        <IncrementalMfd type="SINGLE" a="1.0" m="7.4" />
+        <IncrementalMfd type="SINGLE" rate="1.0" m="7.4" />
         <IncrementalMfd type="GR" a="1.0e-2" dMag="0.1" mMax="7.4" />
         
         <!-- Then geometry ... -->
@@ -266,7 +266,7 @@ Cluster sources are composed of two or more fault sources that rupture independe
 
         <!-- Specify MFDs ... -->
         <IncrementalMfd type="SINGLE" weight="1.0" id="name"
-            a="1.0" m="8.2" />
+            rate="1.0" m="8.2" />
         
         <!-- Then geometry ... -->
         <Geometry rake="90.0">
@@ -360,7 +360,7 @@ that are placed together within a _source group_ folder. Fault system source set
     <Source>
 
         <!-- Specify MFDs ... -->
-        <IncrementalMfd a="1.0e-05" floats="false" m="6.58" type="SINGLE"
+        <IncrementalMfd rate="1.0e-05" floats="false" m="6.58" type="SINGLE"
                         weight="1.0" />
         
         <!-- Then geometry ... 
