@@ -18,5 +18,3 @@ The following are required to build and run `nshmp-haz`. Additional testing a co
 2. [Ant](http://ant.apache.org)
 3. [Guava](http://code.google.com/p/guava-libraries/)
 4. [Gson](https://code.google.com/p/google-gson/)
-
-### Next: [Functional PSHA](Functional PSHA)
