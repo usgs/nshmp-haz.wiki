@@ -1,14 +1,11 @@
-To build and run nshmp-haz programs, clone the repository:
-
-```Shell
-git clone https://github.com/usgs/nshmp-haz.git
-```
-
-and follow the instructions below. The repository is configured as an [Eclipse](http://www.eclipse.org/) project but may also be built and run from the command line. For basic guidance on Java, Git, GitHub, and Eclipse, see [this page](Developer-Basics).
+Building and running nshmp-haz programs requires prior installation of Java, Ant, and Git, and that the JAVA_HOME, ANT_HOME, and PATH environment variables have been set. See [this page](Developer-Basics) for system configuration guidance. 
 
 ### Building
+Navigate to a location on your system where you want nshmp-haz code to reside and then clone the repository:
 
-The following assumes that a Java 7 JDK (or higher) has been installed and the JAVA_HOME, ANT_HOME, and PATH environment variables have been set. [Huh?](Developer-Basics)
+```bash
+git clone https://github.com/usgs/nshmp-haz.git
+```
 
 To build nshmp-haz, navigate to the root of the repository and issue the following command: `ant`, which automatically reads the `build.xml` file.
 
@@ -17,7 +14,7 @@ This creates a single `dist/nshmp-haz.jar` with no dependencies for use in hazar
 ### Computing Hazard
 The [HazardCalc](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/HazardCalc.html) program computes hazard curves at one or more sites for a variety of intensity measures. Computing hazard curves requires at least 2, and at most 3, arguments. For example:
 
-```Shell
+```bash
 java -cp nshmp-haz.jar org.opensha2.HazardCalc model sites [config]
 ```
 
@@ -26,7 +23,6 @@ At a minimum, the [source model](Source-Models) and the [site(s)](Sites) at whic
 See the [examples](/usgs/nshmp-haz/tree/master/etc/examples) directory for more details.
 
 ### Matlab Access
-
 Another convenient way to use the nshmp-haz library is via Matlab. A [sample script](/usgs/nshmp-haz/blob/master/etc/matlab/) contains the necessary instructions.
 
 ### Next: [Configuration](Configuration)
