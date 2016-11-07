@@ -3,7 +3,7 @@ The instructions below provide basic guidance on how to set up command-line use 
 #### What are Git and GitHub?
 
 * __Git__ is a distributed version control system. The 'distributed' means that you always work and version code locally ([more](https://git-scm.com)).
-* __GitHub__ is a public hosting service that facilitates sharing and collaborative development of code and provides a home on the web for documentation and other project resources([more](https://help.github.com/categories/bootcamp/)).
+* __GitHub__ is a public hosting service that facilitates sharing and collaborative development of code and provides a home on the web for documentation and other project resources ([more](https://help.github.com/categories/bootcamp/)).
 * Git repositories may be created anywhere on your system.
 * Git repositories may be created locally and pushed to Github for sharing, or they may be created on GitHub and pulled down to your local system for editing.
 
@@ -13,7 +13,7 @@ The instructions below provide basic guidance on how to set up command-line use 
 * [Apache Ant](http://ant.apache.org/bindownload.cgi)
 * Git. Git downloads are available [here](https://git-scm.com/downloads), however, most Linux and Mac OS systems come with Git already installed. Windows users may find it most convenient to install the [GitHub Desktop](https://desktop.github.com) application, which will also provide them with additional command line utilities.
 
-_Note for Windows users:_ If using Github Desktop, open the application. Under the 'wheel' menu (upper right), select 'Options...' and select 'Git Bash' as te default shell. This will make subsequent instructions consistent with those for other platforms..
+_Note for Windows users:_ If using Github Desktop, open the application. Under the 'wheel' menu (upper right), select 'Options...' and select 'Git Bash' as the default shell. This will make subsequent instructions consistent with those for other platforms.
 
 #### Environment Variables
 
@@ -43,8 +43,6 @@ Path          ... ;%ANT_HOME%/bin  (add to end of exisiting Path value)
 
 #### Set Up Git
 Follow the instructions on [GitHub](https://help.github.com/articles/set-up-git). If on Windows or Mac, it may be easier to use [GitHub Desktop](https://desktop.github.com). This installs the components your system requires along with a helpful desktop application for managing communication between local repositories and GitHub. Launch the application and perform any configuration steps, using your GitHub username and email address.
-
-##### Return to: [Building & Running](Building-&-Running)
 
 #### For Developers (Optional)
 
