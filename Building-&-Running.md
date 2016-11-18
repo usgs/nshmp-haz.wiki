@@ -1,4 +1,9 @@
-Building and running nshmp-haz programs requires prior installation of Java, Ant, and Git, and that the JAVA_HOME, ANT_HOME, and PATH environment variables have been set. See [this page](Developer-Basics) for system configuration guidance. 
+Building and running nshmp-haz programs requires:
+
+1. Prior installation of Java, Ant, and Git
+2. Setting the JAVA_HOME, ANT_HOME, and PATH environment variables.
+
+See [this page](Developer-Basics) for system configuration guidance. 
 
 ### Building
 Navigate to a location on your system where you want nshmp-haz code to reside and clone the repository:
