@@ -1,11 +1,10 @@
-The instructions below provide basic guidance on how to set up command-line use of nshmp-haz.
+The following provides basic guidance on how to set up command-line use of nshmp-haz.
 
 #### What are Git and GitHub?
 
 * __Git__ is a distributed version control system. The 'distributed' means that you always work and version code locally ([more](https://git-scm.com)).
 * __GitHub__ is a public hosting service that facilitates sharing and collaborative development of code and provides a home on the web for documentation and other project resources ([more](https://help.github.com/categories/bootcamp/)).
-* Git repositories may be created anywhere on your system.
-* Git repositories may be created locally and pushed to Github for sharing, or they may be created on GitHub and pulled down to your local system for editing.
+* Git repositories may be created anywhere on your system. Git repositories may be created locally and pushed to Github for sharing, or they may be created on GitHub and pulled down to your local system for editing.
 
 #### Required Software
 
