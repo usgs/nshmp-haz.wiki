@@ -11,12 +11,12 @@ Model initialization parameters *must* be supplied; there are no default values.
 Parameter | Type | Notes |
 --------- | ---- | ----- |
 __`model`__ |
-&nbsp;&nbsp;&nbsp;`.name`               |String  |
-&nbsp;&nbsp;&nbsp;`.surfaceSpacing`     |Double  |(in km)
-&nbsp;&nbsp;&nbsp;`.ruptureFloating`    |String  |[RuptureFloating](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/eq/fault/surface/RuptureFloating.html)
-&nbsp;&nbsp;&nbsp;`.ruptureVariability` |Boolean |
-&nbsp;&nbsp;&nbsp;`.pointSourceType`    |String  |[PointSourceType](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/eq/model/PointSourceType.html)
-&nbsp;&nbsp;&nbsp;`.areaGridScaling`    |String  |[AreaSource.GridScaling](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/eq/model/AreaSource.GridScaling.html)
+&nbsp;&nbsp;&nbsp;`.name`               |`String`  |
+&nbsp;&nbsp;&nbsp;`.surfaceSpacing`     |`Double`  |(in km)
+&nbsp;&nbsp;&nbsp;`.ruptureFloating`    |`String`  |[RuptureFloating](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/eq/fault/surface/RuptureFloating.html)
+&nbsp;&nbsp;&nbsp;`.ruptureVariability` |`Boolean` |
+&nbsp;&nbsp;&nbsp;`.pointSourceType`    |`String`  |[PointSourceType](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/eq/model/PointSourceType.html)
+&nbsp;&nbsp;&nbsp;`.areaGridScaling`    |`String`  |[AreaSource.GridScaling](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/eq/model/AreaSource.GridScaling.html)
 
 ### Calculation Configuration Parameters
 
