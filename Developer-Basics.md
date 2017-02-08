@@ -32,7 +32,7 @@ export ANT_HOME=/usr/local/apache-ant-1.9.6
 export PATH=$PATH:$ANT_HOME/bin
 ```
 
-On Windows systems, environment variables are set through the `System Properties > Advanced > Environemnt Variables...` control panel. Depending on where Java and Ant are installed, the environment variable values might be:
+On Windows systems, environment variables are set through the `System Properties > Advanced > Environment Variables...` control panel. Depending on where Java and Ant are installed, the environment variable values might be:
 
 ```bash
 JAVA_HOME     C:\Program Files\Java\jdk1.7.0_45
