@@ -29,7 +29,7 @@ __`curve`__                                |
 &nbsp;&nbsp;&nbsp;`.truncationLevel`       |`Double`   | `3.0`
 &nbsp;&nbsp;&nbsp;`.imts`                  |`String[]` | `[ PGA, SAOP2, SA1P0 ]`  |[`Imt`](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/gmm/Imt.html)
 &nbsp;&nbsp;&nbsp;`.defaultImls`           |`Double[]` | PGA, SA = `[ 0.0025, 0.0045, 0.0075, 0.0113, 0.0169, 0.0253, 0.0380, 0.0570, 0.0854, 0.128, 0.192, 0.288, 0.432, 0.649, 0.973, 1.46, 2.19, 3.28, 4.92, 7.38 ]`
-                                           |`Double[]` | PGV = `[ 0.0100, 0.0177, 0.0312, 0.0552, 0.0976, 0.173, 0.305, 0.539, 0.953, 1.68, 2.98, 5.26, 9.30, 16.4, 29.1, 51.3, 90.8, 160, 284, 501 ]`
+&nbsp;                                     |`Double[]` | PGV = `[ 0.0100, 0.0177, 0.0312, 0.0552, 0.0976, 0.173, 0.305, 0.539, 0.953, 1.68, 2.98, 5.26, 9.30, 16.4, 29.1, 51.3, 90.8, 160, 284, 501 ]`
 &nbsp;&nbsp;&nbsp;`.customImls`            |`Map<String, Double[]>`  | *empty*    |[example](/usgs/nshmp-haz/blob/master/etc/examples/2-custom-config/config.json)
 &nbsp;&nbsp;&nbsp;`.gmmUncertainty`        |`Boolean`  | `false`                  |[:one:](#one-gmmuncertainty)
 &nbsp;&nbsp;&nbsp;`.valueType`             |`String`   | `ANNUAL_RATE`            |[`CurveValue`](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/CurveValue.html)
@@ -103,7 +103,6 @@ Whereas sources are defined using XML, configuration files use JSON. Although on
 JSON, on the other hand, is a very simple data exchange format designed with the web in mind. The values that govern calculation settings are most likely to be exposed via web services and the job of exchanging such data is much more straightforward using a format that maps natively to Javascript objects.
 
 ### Next: [Site Specification](Sites)
-
 
 
 
