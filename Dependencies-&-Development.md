@@ -6,7 +6,7 @@ This project loosely adheres to [Google Java Style](https://google.github.io/sty
     * code = __100__, although shorter lines are always prefereable.
     * comments = __80__, for readability.
 * Use of unicode representations of mathematical symbols is encouraged, e.g. `double μ = 0.4;`.
-* Static methods of common utilities need not be qualified, e.g.:
+* Static methods of only the most common utilities and preconditions need not be qualified, e.g.:
     * `java.lang.math`
     * `com.google.common.base.Preconditions`
 

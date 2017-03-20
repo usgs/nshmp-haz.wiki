@@ -37,7 +37,7 @@ On Windows systems, environment variables are set through the `System Properties
 ```bash
 JAVA_HOME     C:\Program Files\Java\jdk1.7.0_45
 ANT_HOME      C:\Program Files\Java\apache-ant-1.9.6
-Path          ... ;%ANT_HOME%/bin  (add to end of exisiting Path value)
+Path          ... ;%ANT_HOME%\bin  (add to end of exisiting Path value)
 ```
 
 #### Set Up Git
