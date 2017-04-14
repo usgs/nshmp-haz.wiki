@@ -30,13 +30,13 @@ __`hazard`__                               |
 &nbsp;&nbsp;&nbsp;`.imts`                  |`String[]` | `[ PGA, SAOP2, SA1P0 ]`  |[`Imt`](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/gmm/Imt.html)
 &nbsp;&nbsp;&nbsp;`.defaultImls`           |`Double[]` | PGA, SA = `[ 0.0025, 0.0045, 0.0075, 0.0113, 0.0169, 0.0253, 0.0380, 0.0570, 0.0854, 0.128, 0.192, 0.288, 0.432, 0.649, 0.973, 1.46, 2.19, 3.28, 4.92, 7.38 ]`<br/><br/>PGV = `[ 0.0100, 0.0177, 0.0312, 0.0552, 0.0976, 0.173, 0.305, 0.539, 0.953, 1.68, 2.98, 5.26, 9.30, 16.4, 29.1, 51.3, 90.8, 160, 284, 501 ]`
 &nbsp;&nbsp;&nbsp;`.customImls`            |`Map<String, Double[]>`  | *empty*    |[example](/usgs/nshmp-haz/blob/master/etc/examples/2-custom-config/config.json)
-&nbsp;&nbsp;&nbsp;`.gmmUncertainty`        |`Boolean`  | `false`                  |[:one:](#one-gmmuncertainty)
+&nbsp;&nbsp;&nbsp;`.gmmUncertainty`        |`Boolean`  | `false`                  |[:one:](#one-hazardgmmuncertainty)
 &nbsp;&nbsp;&nbsp;`.valueFormat`           |`String`   | `ANNUAL_RATE`            |[`ValueFormat`](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/ValueFormat.html)
 __`deagg`__                                |           |                          |[:two:](#two-deagg)
 &nbsp;&nbsp;&nbsp;`.bins`                  |`Object`   |
 &nbsp;&nbsp;&nbsp;`.contributorLimit`      |`Double`   | `0.1`
 __`rate`__                                 |
-&nbsp;&nbsp;&nbsp;`.bins`                  |`Object`   |                          |[:three:](#three-rate-bins)
+&nbsp;&nbsp;&nbsp;`.bins`                  |`Object`   |                          |[:three:](#three-ratebins)
 &nbsp;&nbsp;&nbsp;`.distance`              |`Double`   | `20` km
 &nbsp;&nbsp;&nbsp;`.distributionFormat`    |`String`   | `INCREMENTAL`            |[`DistributionFormat`](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/DistributionFormat.html)
 &nbsp;&nbsp;&nbsp;`.timespan`              |`Double`   | `30` years
@@ -44,19 +44,19 @@ __`rate`__                                 |
 __`site`__                                 |
 &nbsp;&nbsp;&nbsp;`.vs30`                  |`Double`   | `760.0`                  |[`Site`](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/Site.html)
 &nbsp;&nbsp;&nbsp;`.vsInferred`            |`Boolean`  | `true`
-&nbsp;&nbsp;&nbsp;`.z1p0`                  |`Double`   | `null` or `NaN`          |[:four:](#four-z1p0-z2p5)
-&nbsp;&nbsp;&nbsp;`.z2p5`                  |`Double`   | `null` or `NaN`          |[:four:](#four-z1p0-z2p5)
+&nbsp;&nbsp;&nbsp;`.z1p0`                  |`Double`   | `null` or `NaN`          |[:four:](#four-sitez1p0-sitez2p5)
+&nbsp;&nbsp;&nbsp;`.z2p5`                  |`Double`   | `null` or `NaN`          |[:four:](#four-sitez1p0-sitez2p5)
 __`output`__                               |
 &nbsp;&nbsp;&nbsp;`.directory`             |`String`   | `curves/` (in working directory)
 &nbsp;&nbsp;&nbsp;`.dataTypes`             |`String[]` | `[ TOTAL ]`              |[`DataType`](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/DataType.html)
-&nbsp;&nbsp;&nbsp;`.flushLimit`            |`Integer`  | `5`                      |[:five:](#five-flushlimit)
+&nbsp;&nbsp;&nbsp;`.flushLimit`            |`Integer`  | `5`                      |[:five:](#five-outputflushlimit)
 __`performance`__                          |
-&nbsp;&nbsp;&nbsp;`.optimizeGrids`         |`Boolean`  | `true`                   |[:six:](#six-optimizegrids)
-&nbsp;&nbsp;&nbsp;`.collapseMfds`          |`Boolean`  | `true`                   |[:seven:](#seven-collapsemfds)
-&nbsp;&nbsp;&nbsp;`.systemPartition`       |`Integer`  | `1000`                   |[:eight:](#eight-systempartition)
+&nbsp;&nbsp;&nbsp;`.optimizeGrids`         |`Boolean`  | `true`                   |[:six:](#six-performanceoptimizegrids)
+&nbsp;&nbsp;&nbsp;`.collapseMfds`          |`Boolean`  | `true`                   |[:seven:](#seven-performancecollapsemfds)
+&nbsp;&nbsp;&nbsp;`.systemPartition`       |`Integer`  | `1000`                   |[:eight:](#eight-performancesystempartition)
 &nbsp;&nbsp;&nbsp;`.threadCount`           |`String`   | `ALL`                    |[`ThreadCount`](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/calc/ThreadCount.html)
 
-###### :one: `gmmUncertainty`
+###### :one: `hazard.gmmUncertainty`
 
 If values for additional epistemic uncertainty on ground motion have been defined, this value en/disables this feature.
 
@@ -94,23 +94,25 @@ The `rate.bins` field is mapped to a data container that specifies the following
   }
 ```
 
-###### :four: `z1p0`, `z2p5`
+The `bins` object must be fully specified; partial overrides do not apply to nested JSON objects.
+
+###### :four: `site.z1p0`, `site.z2p5`
 
 Basin terms may be specified as `null` or `NaN` (both unquoted). `null` is preferred as `NaN` does not conform to the JSON spec. When trying to override default values, however, a `null` term will be ignored whereas `NaN` will override any existing value.
 
-###### :five: `flushLimit`
+###### :five: `output.flushLimit`
 
 The number of results to write at a time. More memory is required for higher limits.
 
-###### :six: `optimizeGrids`
+###### :six: `performance.optimizeGrids`
 
 Grid optimizations are currently implemented for any non-fixed strike grid source. For any site, rates across all azimuths are aggregated in tables of distance and magnitude. 
 
-###### :seven: `collapseMfds`
+###### :seven: `performance.collapseMfds`
 
 Some magnitude-frequency distribution logic-trees can be combined. This is currently always `true`.
 
-###### :eight: `systemPartition`
+###### :eight: `performance.systemPartition`
 
 The number of ruptures in a fault-system source to process concurrently.
 
