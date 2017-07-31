@@ -16,7 +16,7 @@ An earthquake source model, or [HazardModel](http://usgs.github.io/nshmp-haz/jav
 [ Area, Cluster, Fault, Grid, Interface, Slab, System ]
 ```
 
-One level of nested folders is permitted to facilitate logical 'source groups' and the use of different ground motion models ([GMMs](Ground-Motion-Models) or [model initialization](Configuration) settings. Source files, except those for [Fault System Sources](Source-Types#system-sources), and nested 'source group' folders may be given any name. Ground motions are computed using the models defined in the `gmm.xml` file in each source directory. If a 'source group' does not contain `gmm.xml`, one is required in the parent 'source type' folder. See file structure example below.
+One level of nested folders is permitted to facilitate logical 'source groups' and the use of different ground motion models ([GMMs](ground-motion-models) or [model initialization](configuration) settings. Source files, except those for [Fault System Sources](source-types#system-sources), and nested 'source group' folders may be given any name. Ground motions are computed using the models defined in the `gmm.xml` file in each source directory. If a 'source group' does not contain `gmm.xml`, one is required in the parent 'source type' folder. See file structure example below.
 
 #### Sample File Structure:
 
@@ -99,5 +99,5 @@ Fault-based sources commonly require a model that describes the geometry of part
 
 See the [API Docs](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/eq/fault/surface/RuptureScaling.html) for details on specific model combinations and implementations. A rupture scaling model is always sepcified as an attribute of `<SourceProperties />`; see examples in next section.
 
-### Next: [Source Types](Source-Types)
+### Next: [Source Types](source-types)
 

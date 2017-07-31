@@ -18,6 +18,6 @@ A second distance cutoff is also supported ([example](https://github.com/usgs/ns
 
 The weights in any set of ground motion models need not sum to 1.0, but this may be enforced in the future.
 
-### Next: [USGS Models](USGS-Models)
+### Next: [USGS Models](usgs-Models)
 
 

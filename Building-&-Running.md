@@ -3,7 +3,7 @@ Building and running nshmp-haz programs requires:
 1. Prior installation of Java, Ant, and Git
 2. Setting the JAVA_HOME, ANT_HOME, and PATH environment variables.
 
-See [this page](Developer-Basics) for system configuration guidance. 
+See [this page](developer-basics) for system configuration guidance. 
 
 ### Building
 Navigate to a location on your system where you want nshmp-haz code to reside and clone the repository:
@@ -30,7 +30,7 @@ See the [examples](/usgs/nshmp-haz/tree/master/etc/examples) directory for more 
 ### Matlab Access
 Another convenient way to use the nshmp-haz library is via Matlab. A [sample script](/usgs/nshmp-haz/blob/master/etc/matlab/) contains the necessary instructions.
 
-### Next: [Configuration](Configuration)
+### Next: [Configuration](configuration)
 
 
 

@@ -1,6 +1,6 @@
-A `config.json` file resides at the root of every [source model](Source-Models).
+A `config.json` file resides at the root of every [source model](source-models).
 
-This file supplies model initialization and default calculation configuration parameters; see the [examples](/usgs/nshmp-haz/tree/master/etc/examples) directory, or any [USGS model](USGS-models), for examples.
+This file supplies model initialization and default calculation configuration parameters; see the [examples](/usgs/nshmp-haz/tree/master/etc/examples) directory, or any [USGS model](usgs-models), for examples.
 
 The file must be composed of well-formed [JSON](http://json.org). [Why JSON?](#why-use-json)
 
@@ -20,7 +20,7 @@ __`model`__ |
 
 ### Calculation Configuration Parameters
 
-Calculation configuration parameters are optional (i.e. defaults are used for missing values) and overridable. Please see [building and running](Building-&-Running) for details on how to override a calculation configuration.
+Calculation configuration parameters are optional (i.e. defaults are used for missing values) and overridable. Please see [building and running](building-&-running) for details on how to override a calculation configuration.
 
 Parameter | Type | Default | Notes |
 --------- | ---- | ------- | ----- |
@@ -122,7 +122,7 @@ Whereas sources are defined using XML, configuration files use JSON. Although on
 
 JSON, on the other hand, is a very simple data exchange format designed with the web in mind. The values that govern calculation settings are most likely to be exposed via web services and the job of exchanging such data is much more straightforward using a format that maps natively to Javascript objects.
 
-### Next: [Site Specification](Sites)
+### Next: [Site Specification](sites)
 
 
 

@@ -21,7 +21,7 @@ __Note on Coordinates:__ `nshmp-haz` supports longitude and latitude values in t
 
 ### Area Sources
 
-Area sources are similar to [Grid Sources](#grid-sources) except that a single MFD applies to an entire area with rates proportionally scaled for use at all grid nodes. The discretization of area sources into grids may be allowed to [vary with distance](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/eq/model/AreaSource.GridScaling.html) from a site as specified by a model initialization [configuration](Configuration).
+Area sources are similar to [Grid Sources](#grid-sources) except that a single MFD applies to an entire area with rates proportionally scaled for use at all grid nodes. The discretization of area sources into grids may be allowed to [vary with distance](http://usgs.github.io/nshmp-haz/javadoc/index.html?org/opensha2/eq/model/AreaSource.GridScaling.html) from a site as specified by a model initialization [configuration](configuration).
 
 ```XML
 <?xml version="1.0" encoding="UTF-8"?>
@@ -381,5 +381,5 @@ that are placed together within a _source group_ folder. Fault system source set
 
 `grid_sources.xml` is structured and processed in the same way as a [grid source](#grid-sources).
 
-### Next: [Ground Motion Models](Ground-Motion-Models)
+### Next: [Ground Motion Models](ground-motion-models)
 

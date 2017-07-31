@@ -6,7 +6,7 @@ __Note on Coordinates:__ `nshmp-haz` supports longitude and latitude values in t
 
 In the simple case where there is a single site of interest, most `nshmp-haz` programs accept a comma-delimited string of the form: `name,lon,lat[,vs30,vsInf[,z1p0,z2p5]]`, where `vs30`, `vsInf`, `z1p0`, and `z2p5` are optional. Note that if `vs30` is supplied, so too must `vsInf`. Likewise if `z1p0` is supplied, so too must `z2p5`. If the string contains any spaces, escape them or wrap the entire string in double quotes.
 
-For any site parameter values that are not supplied on the command line or in the file formats below, the following defaults are used (see the site defaults [configuration](Configuration#calculation-configuration-parameters)):
+For any site parameter values that are not supplied on the command line or in the file formats below, the following defaults are used (see the site defaults [configuration](configuration#calculation-configuration-parameters)):
 
 ```
     name: Unnamed
@@ -72,4 +72,4 @@ A map region is expected as a `Polygon` `FeatureCollection`. Currently, `nshmp-h
 
 A second polygon may be used to define a map region. This polygon *must* be defined first, *must* have a feature `id` of `Extents`, and *must* be rectangular (in a mercator projection) with edges parallel to lines of latitude and longitude. This polygon is used primarily when outputting hazard curves in the USGS binary format. Any points in the 'calculation' polygon outside the 'extents' polygon are ignored; hazard values at any points within the 'extents' polygon but outside the 'calculation' polygon are set to zero. For an example, see the [NSHMP Western US](/usgs/nshmp-haz/blob/master/etc/nshm/map-wus.geojson) map site file.
 
-### Next: [Source Models](Source-Models)
+### Next: [Source Models](source-models)

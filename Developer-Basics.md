@@ -68,4 +68,4 @@ The command line version of Git is also very convenient. Getting the project is 
 git clone https://github.com/usgs/nshmp-haz.git
 ```
 
-### Return to: [Building & Running](Building-&-Running)
+### Return to: [Building & Running](building-&-running)
