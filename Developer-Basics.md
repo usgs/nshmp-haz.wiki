@@ -8,7 +8,7 @@ The following provides basic guidance on how to set up command-line use of nshmp
 
 #### Required Software
 
-* [Java 7 JDK](http://www.oracle.com/technetwork/java/javase/downloads/) (or higher) for your system.
+* [Java 8 JDK](http://www.oracle.com/technetwork/java/javase/downloads/) (or higher) for your system.
 * [Apache Ant](http://ant.apache.org/bindownload.cgi)
 * Git. Git downloads are available [here](https://git-scm.com/downloads), however, most Linux and Mac OS systems come with Git already installed. Windows users may find it most convenient to install the [GitHub Desktop](https://desktop.github.com) application, which will also provide them with additional command line utilities.
 
@@ -19,7 +19,7 @@ _Note for Windows users:_ If using Github Desktop, open the application. Under t
 To build and run nshmp-haz from the command line, the JAVA_HOME, ANT_HOME, and PATH environment variables must be set. For example, on OS X with `bash` as the default shell, one might add the following to `~/.bash_profile`:
 
 ```bash
-export JAVA_HOME="$(/usr/libexec/java_home -v 1.7)"
+export JAVA_HOME="$(/usr/libexec/java_home -v 1.8)"
 export ANT_HOME=/usr/local/apache-ant-1.9.6
 export PATH=$PATH:$ANT_HOME/bin
 ```
