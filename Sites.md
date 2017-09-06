@@ -19,12 +19,12 @@ For any site parameter values that are not supplied on the command line or in th
 
 ### Comma-Delimited Format (\*.csv)
 
-* Header row must identify columns.
-* Valid and [optional] column names are:
-   `[name,] lon, lat [, vs30] [, vsInf] [, z1p0] [, z2p5]`
-* At a minimum, `lon` and `lat` must be defined.
-* Columns can be in any order and any missing fields will be populated with the default values listed above.
-* If a site `name` is supplied, it is included in the first column of any output curve files. 
+* Header row must identify columns.  
+* Valid and [optional] column names are:  
+  `[name,] lon, lat [, vs30] [, vsInf] [, z1p0] [, z2p5]`  
+* At a minimum, `lon` and `lat` must be defined.  
+* Columns can be in any order and any missing fields will be populated with the default values listed above.  
+* If a site `name` is supplied, it is included in the first column of any output curve files.  
 
 ### GeoJSON Format (\*.geojson)
 

@@ -20,7 +20,7 @@ __`model`__ |
 
 ### Calculation Configuration Parameters
 
-Calculation configuration parameters are optional (i.e. defaults are used for missing values) and overridable. Please see [building and running](building-&-running) for details on how to override a calculation configuration.
+Calculation configuration parameters are optional (i.e. defaults are used for missing values) and overridable. Please see [building and running](building-&-running) and the [examples](/usgs/nshmp-haz/tree/master/etc/examples) for details on how to override a calculation configuration.
 
 Parameter | Type | Default | Notes |
 --------- | ---- | ------- | ----- |
