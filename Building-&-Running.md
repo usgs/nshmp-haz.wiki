@@ -11,7 +11,7 @@ cd nshmp-haz
 ./gradlew assemble
 ```
 
-This creates a single file, `build/libs/nshmp-haz.jar`, with no dependencies for use in hazard calculations.
+This creates a single file, `build/libs/nshmp-haz.jar`, with no dependencies for use in hazard calculations. `./gradlew` executes the Gradle Wrapper script (there is a `gradlew.bat` equivalent for Windows users using the native command prompt). This executes any tasks (e.g. `assemble`) after downloading all required dependencies, Gradle itself included.
 
 ### Computing Hazard
 The [HazardCalc](http://usgs.github.io/nshmp-haz/javadoc/index.html?gov/usgs/earthquake/nshmp/HazardCalc.html) program computes hazard curves at one or more sites for a variety of intensity measures. Computing hazard curves requires at least 2, and at most 3, arguments. For example:
