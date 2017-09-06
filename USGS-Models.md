@@ -8,4 +8,4 @@ Each model region and year has a dedicated repository:
 See also:  
 * [USGS Earthquake Hazards website](http://earthquake.usgs.gov/hazards/)  
 
-### Work on [examples](/usgs/nshmp-haz/tree/master/etc/examples) or return [home](home)
+### Go to the [examples](/usgs/nshmp-haz/tree/master/etc/examples) ...or return [home](home).
