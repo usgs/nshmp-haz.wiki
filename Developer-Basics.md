@@ -2,18 +2,18 @@ The following provides basic guidance on how to set up command-line use of nshmp
 
 ### What are Git and GitHub?
 
-* __Git__ is a distributed version control system ([more](https://git-scm.com)).
-* __GitHub__ is a public hosting service that facilitates sharing and collaborative development of code and provides a home on the web for documentation and other project resources ([more](https://help.github.com/categories/bootcamp/)).
-* Git repositories may be created anywhere on your system. Git repositories may be created locally and pushed to Github for sharing, or they may be created on GitHub and pulled down to your local system for editing.
+* __Git__ is a distributed version control system ([more](https://git-scm.com)).  
+* __GitHub__ is a public hosting service that facilitates sharing and collaborative development of code and provides a home on the web for documentation and other project resources ([more](https://help.github.com/categories/bootcamp/)).  
+* Git repositories may be created anywhere on your system. Git repositories may be created locally and pushed to Github for sharing, or they may be created on GitHub and pulled down to your local system for editing.  
 
 ### Required Software
 
-* Java 8 JDK: [Oracle](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) or [OpenJDK] (http://openjdk.java.net/install/)
-* [Git](https://git-scm.com/downloads)
-    - Git is included in the macOS [developer tools](https://developer.apple.com/xcode/).
-    - Windows users may want to consider [Git for Windows](https://git-for-windows.github.io) or [GitHub Desktop](https://desktop.github.com), both of which include a linux-like terminal (Git BASH) in which subsequent commands listed here will work.
+* Java 8 JDK: [Oracle](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) or [OpenJDK](http://openjdk.java.net/install/)  
+* [Git](https://git-scm.com/downloads)  
+    - Git is included in the macOS [developer tools](https://developer.apple.com/xcode/).  
+    - Windows users may want to consider [Git for Windows](https://git-for-windows.github.io) or [GitHub Desktop](https://desktop.github.com), both of which include a linux-like terminal (Git BASH) in which subsequent commands listed here will work.  
  
-Other dependencies are managed with [Gradle](https://gradle.org/), which does not require a separate installation. Gradle is clever about finding Java, but some users may have to explicitly define a `JAVA_HOME` environment variable. For example, on Unix-like systems with `bash` as the default shell, one would add the following to `~/.bash_profile`:
+Other dependencies are managed with [Gradle](https://gradle.org/), which does not require a separate installation. Gradle is clever about finding Java, but some users may have to explicitly define a `JAVA_HOME` environment variable. For example, on Unix-like systems with `bash` as the default shell, one might add the following to `~/.bash_profile`:
 
 ```bash
 # macOS
@@ -22,7 +22,7 @@ export JAVA_HOME="$(/usr/libexec/java_home -v 1.8)"
 export JAVA_HOME=/usr/lib/jvm/jdk1.8.0_144
 ```
 
-On Windows systems, environment variables are set through the `System Properties > Advanced > Environment Variables...` control panel. Depending on where Java and Ant are installed, the environment variable values might be:
+On Windows systems, environment variables are set through the `System Properties > Advanced > Environment Variables...` control panel. Depending on where Java is installed, `JAVA_HOME` might be:
 
 ```bash
 JAVA_HOME     C:\Program Files\Java\jdk1.8.0_144

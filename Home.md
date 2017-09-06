@@ -10,12 +10,12 @@
 * [Source Models](source-models)  
    * [Source Types](source-types)  
    * [Ground Motion Models](ground-motion-models)  
-   * [USGS Models](usgs-models)
+   * [USGS Models](usgs-models)  
 * [Examples](https://github.com/usgs/nshmp-haz/tree/master/etc/examples)  
 * [Dependencies & Development](dependencies-&-development)  
 * [Functional PSHA](functional-psha)  
 * [API Docs](http://usgs.github.io/nshmp-haz/javadoc)  
-* [License](https://github.com/usgs/nshmp-haz/blob/master/LICENSE.md)
+* [License](https://github.com/usgs/nshmp-haz/blob/master/LICENSE.md)  
 
 For more information on PSHA see:
 
