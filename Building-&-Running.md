@@ -1,4 +1,5 @@
-Building and running *nshmp-haz* requires prior installation of Git and Java. Please see [this page](developer-basics) for system configuration guidance. 
+Building and running *nshmp-haz* requires prior installation of Git and Java.
+Please see [this page](developer-basics) for system configuration guidance. 
 
 ### Building
 Navigate to a location on your system where you want *nshmp-haz* code to reside, clone the repository, and compile:
