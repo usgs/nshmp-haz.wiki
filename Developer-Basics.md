@@ -1,71 +1,47 @@
 The following provides basic guidance on how to set up command-line use of nshmp-haz.
 
-#### What are Git and GitHub?
+### What are Git and GitHub?
 
-* __Git__ is a distributed version control system. The 'distributed' means that you always work and version code locally ([more](https://git-scm.com)).
+* __Git__ is a distributed version control system ([more](https://git-scm.com)).
 * __GitHub__ is a public hosting service that facilitates sharing and collaborative development of code and provides a home on the web for documentation and other project resources ([more](https://help.github.com/categories/bootcamp/)).
 * Git repositories may be created anywhere on your system. Git repositories may be created locally and pushed to Github for sharing, or they may be created on GitHub and pulled down to your local system for editing.
 
-#### Required Software
+### Required Software
 
-* [Java 8 JDK](http://www.oracle.com/technetwork/java/javase/downloads/) (or higher) for your system.
-* [Apache Ant](http://ant.apache.org/bindownload.cgi)
-* Git. Git downloads are available [here](https://git-scm.com/downloads), however, most Linux and Mac OS systems come with Git already installed. Windows users may find it most convenient to install the [GitHub Desktop](https://desktop.github.com) application, which will also provide them with additional command line utilities.
-
-_Note for Windows users:_ If using Github Desktop, open the application. Under the 'wheel' menu (upper right), select 'Options...' and select 'Git Bash' as the default shell. This will make subsequent instructions consistent with those for other platforms.
-
-#### Environment Variables
-
-To build and run nshmp-haz from the command line, the JAVA_HOME, ANT_HOME, and PATH environment variables must be set. For example, on OS X with `bash` as the default shell, one might add the following to `~/.bash_profile`:
+* Java 8 JDK: [Oracle](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) or [OpenJDK] (http://openjdk.java.net/install/)
+* [Git](https://git-scm.com/downloads)
+    - Git is included in the macOS [developer tools](https://developer.apple.com/xcode/).
+    - Windows users may want to consider [Git for Windows](https://git-for-windows.github.io) or [GitHub Desktop](https://desktop.github.com), both of which include a linux-like terminal (Git BASH) in which subsequent commands listed here will work.
+ 
+Other dependencies are managed with [Gradle](https://gradle.org/), which does not require a separate installation. Gradle is clever about finding Java, but some users may have to explicitly define a `JAVA_HOME` environment variable. For example, on Unix-like systems with `bash` as the default shell, one would add the following to `~/.bash_profile`:
 
 ```bash
+# macOS
 export JAVA_HOME="$(/usr/libexec/java_home -v 1.8)"
-export ANT_HOME=/usr/local/apache-ant-1.9.6
-export PATH=$PATH:$ANT_HOME/bin
-```
-
-On a Linux system, this might look like:
-
-```bash
-export JAVA_HOME=/usr/lib/jvm/jdk1.7.0_45
-export ANT_HOME=/usr/local/apache-ant-1.9.6
-export PATH=$PATH:$ANT_HOME/bin
+# Linux
+export JAVA_HOME=/usr/lib/jvm/jdk1.8.0_144
 ```
 
 On Windows systems, environment variables are set through the `System Properties > Advanced > Environment Variables...` control panel. Depending on where Java and Ant are installed, the environment variable values might be:
 
 ```bash
-JAVA_HOME     C:\Program Files\Java\jdk1.7.0_45
-ANT_HOME      C:\Program Files\Java\apache-ant-1.9.6
-Path          ... ;%ANT_HOME%\bin  (add to end of exisiting Path value)
+JAVA_HOME     C:\Program Files\Java\jdk1.8.0_144
 ```
 
-#### Set Up Git
-Follow the instructions on [GitHub](https://help.github.com/articles/set-up-git). If on Windows or Mac, it may be easier to use [GitHub Desktop](https://desktop.github.com). This installs the components your system requires along with a helpful desktop application for managing communication between local repositories and GitHub and viewing file diffs as you make changes. Launch the application and perform any configuration steps, using your GitHub username and email address.
+### Set Up Git
 
-#### For Developers (Optional)
+Follow the instructions on [GitHub](https://help.github.com/articles/set-up-git). Some users may find it easier to use [Git for Windows](https://git-for-windows.github.io) or [GitHub Desktop](https://desktop.github.com), respectively. This installs the components your system requires along with a helpful desktop application for managing communication between local repositories and GitHub, and viewing file diffs as you make changes. Launch the application and perform any configuration steps, using your GitHub username and email address.
 
-##### Install Eclipse
-The nshmp-haz repository is also configured as an [Eclipse](http://www.eclipse.org/) project. Eclipse provides automatic compilation, syntax highlighting, and integration with Git, among other useful features. There are many ways to view and interact with code in Eclipse, and it's an incredibly useful tool, but takes some getting used to.
-
-If you are interested in developing or modifying nshmp-haz, install the [Eclipse IDE for Java developers](https://www.eclipse.org/downloads/). If you plan on developing and testing web-applications, install the [Eclipse IDE for Java EE developers](https://www.eclipse.org/downloads/) instead.
-
-##### Use Eclipse to Check Out a Project 
-* Copy this url: [https://github.com/usgs/nshmp-haz/](https://github.com/usgs/nshmp-haz/).
-* In Eclipse, select `Window > Open Perspective > Other... > Git`.
-* In Eclipse, right-click in the `Git Repositories` tab and `Paste repository path...`.
-* Next. Next. Make sure the destination on your system is to your liking. Finish
-* Right-click on the newly created repository entry and `Import Projects...`.
-* Ensure that `Import exisiting projects` is selected. Next. Finish.
-* Now, `Window > Open Perspective > Other... > Java`.
-
-#### Other Ways to Check Out a Project
-The approaches above are just a few of the ways to check out nshmp-haz. One can also navigate to [nshmp-haz](https://github.com/usgs/nshmp-haz/) and select `Clone in Desktop` (right side). This will trigger a download via the [GitHub Desktop](https://desktop.github.com) application (or prompt you to install it if you haven't already).
-
-The command line version of Git is also very convenient. Getting the project is as easy as:
-
+### Get the Code
 ```bash
+cd /directory/for/code
 git clone https://github.com/usgs/nshmp-haz.git
 ```
+
+### Eclipse Integration (Optional)
+
+Eclipse provides automatic compilation, syntax highlighting, and integration with Git, among other useful features. To build or modify *nshmp-haz* using [Eclipse](http://www.eclipse.org/), install:
+* Eclipse IDE for [Java Developers](http://www.eclipse.org/downloads/packages/eclipse-ide-java-developers/oxygenr) or [Java EE Developers](http://www.eclipse.org/downloads/packages/eclipse-ide-java-ee-developers/oxygenr), if you plan on developing web services.
+* `File > Import > Gradle > Existing Gradle Project` 
 
 ### Return to: [Building & Running](building-&-running)

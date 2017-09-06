@@ -24,7 +24,7 @@ Calculation configuration parameters are optional (i.e. defaults are used for mi
 
 Parameter | Type | Default | Notes |
 --------- | ---- | ------- | ----- |
-__`hazard`__                               |
+<a id="config-hazard"></a>__`hazard`__                               |
 &nbsp;&nbsp;&nbsp;`.exceedanceModel`       |`String`   | `TRUNCATION_UPPER_ONLY`  |[`ExceedanceModel`](http://usgs.github.io/nshmp-haz/javadoc/index.html?gov/usgs/earthquake/nshmp/calc/ExceedanceModel.html)
 &nbsp;&nbsp;&nbsp;`.truncationLevel`       |`Double`   | `3.0`
 &nbsp;&nbsp;&nbsp;`.imts`                  |`String[]` | `[ PGA, SAOP2, SA1P0 ]`  |[`Imt`](http://usgs.github.io/nshmp-haz/javadoc/index.html?gov/usgs/earthquake/nshmp/gmm/Imt.html)
@@ -32,25 +32,25 @@ __`hazard`__                               |
 &nbsp;&nbsp;&nbsp;`.customImls`            |`Map<String, Double[]>`  | *empty*    |[example](/usgs/nshmp-haz/blob/master/etc/examples/2-custom-config/config.json)
 &nbsp;&nbsp;&nbsp;`.gmmUncertainty`        |`Boolean`  | `false`                  |[:one:](#one-hazardgmmuncertainty)
 &nbsp;&nbsp;&nbsp;`.valueFormat`           |`String`   | `ANNUAL_RATE`            |[`ValueFormat`](http://usgs.github.io/nshmp-haz/javadoc/index.html?gov/usgs/earthquake/nshmp/calc/ValueFormat.html)
-__`deagg`__                                |           |                          |[:two:](#two-deagg)
+<a id="config-deagg"></a>__`deagg`__                                |           |                          |[:two:](#two-deagg)
 &nbsp;&nbsp;&nbsp;`.bins`                  |`Object`   |
 &nbsp;&nbsp;&nbsp;`.contributorLimit`      |`Double`   | `0.1`
-__`rate`__                                 |
+<a id="config-rate"></a>__`rate`__                                 |
 &nbsp;&nbsp;&nbsp;`.bins`                  |`Object`   |                          |[:three:](#three-ratebins)
 &nbsp;&nbsp;&nbsp;`.distance`              |`Double`   | `20` km
 &nbsp;&nbsp;&nbsp;`.distributionFormat`    |`String`   | `INCREMENTAL`            |[`DistributionFormat`](http://usgs.github.io/nshmp-haz/javadoc/index.html?gov/usgs/earthquake/nshmp/calc/DistributionFormat.html)
 &nbsp;&nbsp;&nbsp;`.timespan`              |`Double`   | `30` years
 &nbsp;&nbsp;&nbsp;`.valueFormat`           |`String`   |                          |[`ValueFormat`](http://usgs.github.io/nshmp-haz/javadoc/index.html?gov/usgs/earthquake/nshmp/calc/ValueFormat.html)
-__`site`__                                 |
+<a id="config-site"></a>__`site`__                                 |
 &nbsp;&nbsp;&nbsp;`.vs30`                  |`Double`   | `760.0`                  |[`Site`](http://usgs.github.io/nshmp-haz/javadoc/index.html?gov/usgs/earthquake/nshmp/calc/Site.html)
 &nbsp;&nbsp;&nbsp;`.vsInferred`            |`Boolean`  | `true`
 &nbsp;&nbsp;&nbsp;`.z1p0`                  |`Double`   | `null` or `NaN`          |[:four:](#four-sitez1p0-sitez2p5)
 &nbsp;&nbsp;&nbsp;`.z2p5`                  |`Double`   | `null` or `NaN`          |[:four:](#four-sitez1p0-sitez2p5)
-__`output`__                               |
+<a id="config-output"></a>__`output`__                               |
 &nbsp;&nbsp;&nbsp;`.directory`             |`String`   | `curves/` (in working directory)
 &nbsp;&nbsp;&nbsp;`.dataTypes`             |`String[]` | `[ TOTAL ]`              |[`DataType`](http://usgs.github.io/nshmp-haz/javadoc/index.html?gov/usgs/earthquake/nshmp/calc/DataType.html)
 &nbsp;&nbsp;&nbsp;`.flushLimit`            |`Integer`  | `5`                      |[:five:](#five-outputflushlimit)
-__`performance`__                          |
+<a id="config-performance"></a>__`performance`__                          |
 &nbsp;&nbsp;&nbsp;`.optimizeGrids`         |`Boolean`  | `true`                   |[:six:](#six-performanceoptimizegrids)
 &nbsp;&nbsp;&nbsp;`.collapseMfds`          |`Boolean`  | `true`                   |[:seven:](#seven-performancecollapsemfds)
 &nbsp;&nbsp;&nbsp;`.systemPartition`       |`Integer`  | `1000`                   |[:eight:](#eight-performancesystempartition)
@@ -118,7 +118,7 @@ The number of ruptures in a fault-system source to process concurrently.
 
 
 ### Why Use JSON?
-Whereas sources are defined using XML, configuration files use JSON. Although one or the other formats could be used exclusively, each has unique characteristics and benefits. For instance, for long files, XML is somewhat more readable than JSON. It also permits comments inline, whereas JSON does not. Java  has a built in support for writing highly performant XML parsers, and as there is not a 1:1 relationship between source model XML and resultant Java objects in nshmp-haz, it is a bit easier to work with. XML also permits a formal structure to be imposed, and although XML schema are not presently used, they may be in the future.
+Whereas sources are defined using XML, configuration files use JSON. Although one or the other formats could be used exclusively, each has unique characteristics and benefits. For instance, for long files, XML is somewhat more readable than JSON. It also permits comments inline, whereas JSON does not. Java  has a built in support for writing highly performant XML parsers, and as there is not a 1:1 relationship between source model XML and resultant Java objects in *nshmp-haz*, it is a bit easier to work with. XML also permits a formal structure to be imposed, and although XML schema are not presently used, they may be in the future.
 
 JSON, on the other hand, is a very simple data exchange format designed with the web in mind. The values that govern calculation settings are most likely to be exposed via web services and the job of exchanging such data is much more straightforward using a format that maps natively to Javascript objects.
 
