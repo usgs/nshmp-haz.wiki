@@ -12,7 +12,7 @@ This project loosely adheres to [Google Java Style](https://google.github.io/sty
 
 ### Dependencies
 
-The following are required to build and run `nshmp-haz`. Additional testing a code coverage dependencies are listed in the [license](/usgs/nshmp-haz/blob/master/LICENSE.md).
+The following are required to build and run *nshmp-haz*. Additional testing a code coverage dependencies are listed in the [license](/usgs/nshmp-haz/blob/master/LICENSE.md).
 
 1. [Java 8 JDK](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html) (or higher)
 2. [Ant](http://ant.apache.org)
