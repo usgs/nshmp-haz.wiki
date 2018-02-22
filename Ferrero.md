@@ -6,9 +6,6 @@
 
 >J: "Maintain suitable seismic hazard maps in support of building codes for structures and lifelines, including additional maps needed for performance-based design approaches."
 
-What is PSHA?
-Who uses it?
-
 #### The NSHMP produces:
 * Hazard models for the Conterminous U.S., AK, HI, PR, and other U.S. territories.
 * 1-year induced seismicity models.
@@ -64,5 +61,5 @@ Who uses it?
 * New computational platform (nshmp-haz); GitHub, testing, V&V
 * Updated web-applications, services and tools (UHT)
 
-#### Long term needs:
+#### Other long term needs:
 * Supercomputing resources: simulators, simulations, uncertainty analysis
