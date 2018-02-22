@@ -47,7 +47,7 @@ Parameter | Type | Default | Notes |
 &nbsp;&nbsp;&nbsp;`.z1p0`                  |`Double`   | `null` or `NaN`          |[:four:](#four-sitez1p0-sitez2p5)
 &nbsp;&nbsp;&nbsp;`.z2p5`                  |`Double`   | `null` or `NaN`          |[:four:](#four-sitez1p0-sitez2p5)
 <a id="config-output"></a>__`output`__                               |
-&nbsp;&nbsp;&nbsp;`.directory`             |`String`   | `curves/` (in working directory)
+&nbsp;&nbsp;&nbsp;`.directory`             |`String`   | `hazout`
 &nbsp;&nbsp;&nbsp;`.dataTypes`             |`String[]` | `[ TOTAL ]`              |[`DataType`](http://usgs.github.io/nshmp-haz/javadoc/index.html?gov/usgs/earthquake/nshmp/calc/DataType.html)
 &nbsp;&nbsp;&nbsp;`.flushLimit`            |`Integer`  | `5`                      |[:five:](#five-outputflushlimit)
 <a id="config-performance"></a>__`performance`__                          |
