@@ -13,7 +13,7 @@
 #### Oversight:
 * __Steering Committee:__ 9 member committee of science and industry experts that makes recommendations to the NSHMP and acts as technical reviewers
 
-#### How are the modles used?
+#### How are the models used?
 * What is a PSHA? (seismic source model --> ground motion model --> probable ground motions)
 * Models and associated data are used in U.S. building codes. 
 * 'Reference' models used by the risk, insurance and reinsurance industries.
@@ -44,7 +44,7 @@
 * New map production cycle (6 --> 3 years).
 
 #### How are the models distributed?
-* Static data files (hazard curves, print maps)
+* Static data files (hazard curves, print maps, publications)
 * Via web tools: invaluable to engineering community and stakeholders
 
 #### Scientific and technical requirements/burden/debt:
@@ -56,6 +56,7 @@
 	- AK, HI, PR maps over 10 years old
 * Verification & validation
 * Actively working to streamline the update process.
+* Need better QA tools
 
 #### Recent accomplishments:
 * New computational platform (nshmp-haz); GitHub, testing, V&V
