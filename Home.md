@@ -1,4 +1,4 @@
-***nshmp-haz*** is a Java library developed by the U.S. Geological Survey ([USGS](https://www.usgs.gov)) National Seismic Hazard Mapping Project ([NSHMP](http://earthquake.usgs.gov/hazards/)) to conduct probabilistic seismic hazard (PSHA) and related analyses. The primary goals of the library are to:
+***nshmp-haz*** is a Java-based platform for conducting probabilistic seismic hazard (PSHA) and related analyses. It is developed and maintained by the U.S. Geological Survey ([USGS](https://www.usgs.gov)) National Seismic Hazard Mapping Project ([NSHMP](http://earthquake.usgs.gov/hazards/)). The primary goals *nshmp-haz* are to:
 
 1. Enable high performance seismic hazard calculations required to generate detailed maps over large areas and
 2. Support a variety of USGS web services and applications related to seismic hazards research and the dissemination of hazard data.
