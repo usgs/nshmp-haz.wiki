@@ -1,12 +1,10 @@
-This project loosely adheres to [Google Java Style](https://google.github.io/styleguide/javaguide.html) and is informed by [Effective Java](http://en.wikipedia.org/wiki/Joshua_Bloch#Effective_Java). All source files and documentation are encoded using [UTF-8](https://en.wikipedia.org/?title=UTF-8).
+This project loosely adheres to [Google Java Style](https://google.github.io/styleguide/javaguide.html) and is informed by [Effective Java](http://en.wikipedia.org/wiki/Joshua_Bloch#Effective_Java). All source files and documentation are encoded using [UTF-8](https://en.wikipedia.org/?title=UTF-8). Developers should also consider the following:
 
-### Additional formatting guidance
-
-* Line lengths:
-    * code = __100__, although shorter lines are always prefereable.
-    * comments = __80__, for readability.
-* Use of unicode representations of mathematical symbols is encouraged, e.g. `double μ = 0.4;`.
-* Static methods of only the most common utilities and preconditions need not be qualified, e.g.:
+* Line lengths: 
+    * code: __100__, but shorter is better.
+    * comments: __80__, for readability.
+* Use unicode symbols where possible: `double μ = 0.4;`
+* Use static imports for only the most common utilities and preconditions:
     * `java.lang.math`
     * `com.google.common.base.Preconditions`
 
