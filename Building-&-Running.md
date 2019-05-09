@@ -71,11 +71,8 @@ docker run \
     -v /absolute/path/to/config/file:/app/config.json \
     -v /absolute/path/to/output:/app/output \
     usgs/nshmp-haz
-```
 
-Example:
-
-```bash
+# Example
 docker run \
     -e PROGRAM=hazard \
     -e MODEL=WUS-2018 \
