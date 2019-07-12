@@ -80,12 +80,11 @@ Break the traditional PSHA formulation down into discrete steps and preserve the
 
 Whereas the traditional pipeline looks something like this:
 
-[[images/psha-linear.png]]
-![PSHA linear pipeline](http://usgs.github.io/nshmp-haz/media/psha-linear.png)
+[[images/psha-linear.png|alt=PSHA linear pipeline]]
 
 The functional pipeline can be processed stepwise:
 
-![PSHA functional pipeline](http://usgs.github.io/nshmp-haz/media/psha-functional.png)
+[[images/psha-linear.png|alt=PSHA functional pipeline]]
 
 **Need a deagreggation?** Revisit and parse the results of steps 1 and 2
 
