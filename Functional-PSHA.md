@@ -4,8 +4,7 @@ Probabilistic seismic hazard analysis (PSHA; Cornell, 1968) is elegant in its re
 
 #### Traditional PSHA formulation (after Baker, 2013):
 
-![PSHA formula](http://usgs.github.io/nshmp-haz/media/psha-formula.png)
-[[images/psha-formula.png]]
+[[images/psha-formula.png|alt=PSHA formulation of Baker (2013)]]
 Briefly, the rate, *λ*, of exceeding an intensity measure, *IM*, level may be computed as a summation of the rate of exceeding such a level for all relevant earthquake sources (discretized in magnitude, *M*, and distance, *R*). This formulation relies on models of ground motion that give the probability that an intensity measure level of interest will be exceeded conditioned on the occurrence of a particular earthquake. Such models are commonly referred to as:
 
 * __Intensity measure relationships__
@@ -81,11 +80,11 @@ Break the traditional PSHA formulation down into discrete steps and preserve the
 
 Whereas the traditional pipeline looks something like this:
 
-![PSHA linear pipeline](http://usgs.github.io/nshmp-haz/media/psha-linear.png)
+[[images/psha-linear.png|alt=PSHA linear pipeline]]
 
 The functional pipeline can be processed stepwise:
 
-![PSHA functional pipeline](http://usgs.github.io/nshmp-haz/media/psha-functional.png)
+[[images/psha-functional.png|alt=PSHA functional pipeline]]
 
 **Need a deagreggation?** Revisit and parse the results of steps 1 and 2
 

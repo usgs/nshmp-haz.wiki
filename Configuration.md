@@ -49,7 +49,6 @@ Parameter | Type | Default | Notes |
 <a id="config-output"></a>__`output`__                               |
 &nbsp;&nbsp;&nbsp;`.directory`             |`String`   | `hazout`
 &nbsp;&nbsp;&nbsp;`.dataTypes`             |`String[]` | `[ TOTAL ]`              |[`DataType`](http://usgs.github.io/nshmp-haz/javadoc/index.html?gov/usgs/earthquake/nshmp/calc/DataType.html)
-&nbsp;&nbsp;&nbsp;`.flushLimit`            |`Integer`  | `5`                      |[:five:](#five-outputflushlimit)
 <a id="config-performance"></a>__`performance`__                          |
 &nbsp;&nbsp;&nbsp;`.optimizeGrids`         |`Boolean`  | `true`                   |[:six:](#six-performanceoptimizegrids)
 &nbsp;&nbsp;&nbsp;`.collapseMfds`          |`Boolean`  | `true`                   |[:seven:](#seven-performancecollapsemfds)
