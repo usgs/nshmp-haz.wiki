@@ -56,6 +56,18 @@ Another convenient way to use the nshmp-haz library is via Matlab. A [sample scr
 ### Build Requirments
 - [Docker](https://docs.docker.com/install/)
 
+### Getting Latest Docker Image
+To ensure you are on the latest nshmp-haz update, pull the image from Docker:
+
+```bash
+docker pull usgs/nshmp-haz
+```
+
+### Docker Memory on Mac
+By default, Docker Desktop for Mac is set to use 2 GB runtime memory. To run nshmp-haz, the 
+memory available to Docker must be [increased](https://docs.docker.com/docker-for-mac/#advanced)
+to a minimum of 4 GB.
+
 ### Running
 The nshmp-haz application may be run as a Docker container which mitigates the need to install
 Git, Java, or other dependencies besides Docker. A public image is available on 
