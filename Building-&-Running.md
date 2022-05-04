@@ -60,7 +60,7 @@ Another convenient way to use the nshmp-haz library is via Matlab. A [sample scr
 To ensure you are on the latest nshmp-haz update, pull the image from Docker:
 
 ```bash
-docker pull usgs/nshmp-haz
+docker pull usgs/nshmp-haz-legacy
 ```
 
 ### Docker Memory on Mac
@@ -71,7 +71,7 @@ to a minimum of 4 GB.
 ### Running
 The nshmp-haz application may be run as a Docker container which mitigates the need to install
 Git, Java, or other dependencies besides Docker. A public image is available on 
-Docker hub at [https://hub.docker.com/r/usgs/nshmp-haz](https://hub.docker.com/r/usgs/nshmp-haz)
+Docker hub at <https://hub.docker.com/r/usgs/nshmp-haz-legacy>
 which can be run with:
 
 ```bash
@@ -82,7 +82,7 @@ docker run \
     -v /absolute/path/to/sites/file:/app/sites.<geojson | csv> \
     -v /absolute/path/to/config/file:/app/config.json \
     -v /absolute/path/to/output:/app/output \
-    usgs/nshmp-haz
+    usgs/nshmp-haz-legacy
 
 # Example
 docker run \
@@ -91,7 +91,7 @@ docker run \
     -v $(pwd)/sites.geojson:/app/sites.geojson \
     -v $(pwd)/config.json:/app/config.json \
     -v $(pwd)/hazout:/app/output \
-    usgs/nshmp-haz
+    usgs/nshmp-haz-legacy
 ```
 
 Where:
@@ -131,7 +131,7 @@ docker run \
     -e JAVA_XMS=<JAVA_XMS> \
     -e JAVA_XMX=<JAVA_XMX> \
     ...
-    usgs/nshmp-haz
+    usgs/nshmp-haz-legacy
 ```
 
 Where:
@@ -141,7 +141,5 @@ Where:
 
 * `JAVA_XMX` is the maximum memory for the JVM
   * Default: 8g
-
-
 
 ### Next: [Configuration](configuration)
